@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-ga-flow="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10121a">
+  <meta name="apple-mobile-web-app-title" content="Mind Atlas">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="An experimental cognitive science campaign with 18 investigations and a playable field finale.">
+  <title>Mind Atlas · Field Station</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/mind-180.png">
+  <link rel="icon" href="icons/mind-192.png">
+  <link rel="stylesheet" href="field.css">
+  <script defer src="ga-kernel.js"></script>
+  <script defer src="rules.js"></script>
+  <script defer src="learning/content.js"></script>
+  <script defer src="learning/core.js"></script>
+  <script defer src="learning/review.js"></script>
+  <script defer src="learning/atlas.js"></script>
+  <script defer src="learning/benches.js"></script>
+  <script defer src="learning/research.js"></script>
+  <script defer src="learning/teaching.js"></script>
+  <script defer src="learning/museum.js"></script>
+  <script defer src="field.js"></script>
+</head>
+<body>
+  <a href="#scene" class="skip">Skip to the experiment</a>
+  <header class="top"><div class="shell top-inside">
+    <button class="brand" type="button" data-ui="home" aria-label="Mind Atlas home"><span aria-hidden="true">✳</span><strong>Mind Atlas</strong></button>
+    <div class="top-meta" id="top-progress"></div>
+    <button type="button" data-ui="install" class="top-install">Install app <span aria-hidden="true">↓</span></button>
+  </div></header>
+  <p id="save-warning" role="alert" hidden>Device storage is unavailable. Keep this page open to continue this session.</p>
+  <main class="shell" id="scene" tabindex="-1"></main>
+  <section data-ga-history-container hidden class="run-record"></section>
+  <nav class="dock" aria-label="Game navigation">
+    <div class="shell">
+      <button type="button" data-ui="home"><span aria-hidden="true">✳</span>Atlas</button>
+      <button type="button" data-ui="journal"><span aria-hidden="true">▤</span>Notebook</button>
+      <button type="button" data-ui="review"><span aria-hidden="true">↻</span>Review<i id="review-count" hidden></i></button>
+      <button type="button" data-ui="manual"><span aria-hidden="true">◇</span>Guide</button>
+    </div>
+  </nav>
+  <dialog id="install" aria-labelledby="install-title">
+    <div class="dialog-copy">
+      <form method="dialog"><button class="icon-button" aria-label="Close install instructions">×</button></form>
+      <h2 id="install-title">Install Mind Atlas</h2>
+      <ol>
+        <li>Open this page in <strong>Safari</strong> on your iPhone.</li>
+        <li>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+        <li>Turn on <strong>Open as Web App</strong> if Safari shows it, then tap <strong>Add</strong>.</li>
+      </ol>
+      <p>Open Mind Atlas once from your Home Screen while online. The app will save the campaign on this device for offline play.</p>
+      <p class="install-state" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

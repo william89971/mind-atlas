@@ -1,0 +1,287 @@
+{
+  "id": "mind-atlas-field-station",
+  "title": "Mind Atlas",
+  "tagline": "Run experiments at the cognitive science field station.",
+  "version": "0.5.0",
+  "entry": "game/index.html",
+  "domain": "cognitive science",
+  "genre": "experimental research campaign",
+  "knowledgeGoal": "Design controlled contrasts that separate competing explanations, then deploy an intervention justified by the evidence.",
+  "minutes": 65,
+  "engine": "plain",
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "presentation": "dom",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "i18n": {
+    "locales": [
+      "en"
+    ],
+    "default": "en",
+    "dir": "game/i18n"
+  },
+  "notext": {
+    "textDriven": true,
+    "endings": "single"
+  },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": false,
+    "loss": "event"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 48,
+    "idleEpisodes": 3,
+    "maxSteps": 32
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "screen"
+      ],
+      "properties": {
+        "screen": {
+          "type": "string"
+        },
+        "active": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "credits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "target": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "posterior": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "rates",
+              "cost"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "cost": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              },
+              "rates": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "size",
+              "n",
+              "counts"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "size": {
+                "enum": [
+                  "standard",
+                  "extended"
+                ]
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 14,
+                "maximum": 36
+              },
+              "counts": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 36
+                }
+              }
+            }
+          }
+        },
+        "cleared": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contrastsTarget": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 3
+        }
+      }
+    },
+    "actionSpace": {
+      "idle": {},
+      "withdraw": {},
+      "return-map": {},
+      "retry-case": {},
+      "open-relay": {},
+      "dispatch": {},
+      "next-shift": {},
+      "refit-shift": {},
+      "open-psych-1": {},
+      "open-psych-2": {},
+      "open-psych-3": {},
+      "open-neuro-1": {},
+      "open-neuro-2": {},
+      "open-neuro-3": {},
+      "open-ling-1": {},
+      "open-ling-2": {},
+      "open-ling-3": {},
+      "open-anthro-1": {},
+      "open-anthro-2": {},
+      "open-anthro-3": {},
+      "open-phil-1": {},
+      "open-phil-2": {},
+      "open-phil-3": {},
+      "open-ai-1": {},
+      "open-ai-2": {},
+      "open-ai-3": {},
+      "study-0-standard": {},
+      "study-0-extended": {},
+      "study-1-standard": {},
+      "study-1-extended": {},
+      "study-2-standard": {},
+      "study-2-extended": {},
+      "study-3-standard": {},
+      "study-3-extended": {},
+      "study-4-standard": {},
+      "study-4-extended": {},
+      "file-0": {},
+      "file-1": {},
+      "file-2": {},
+      "kit-0": {},
+      "kit-1": {},
+      "kit-2": {},
+      "kit-3": {},
+      "kit-4": {},
+      "kit-5": {},
+      "revise-report": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 1,
+      "splits": {
+        "train": {
+          "from": 110000,
+          "to": 119999
+        },
+        "heldout": {
+          "from": 410000,
+          "to": 419999
+        },
+        "showcase": {
+          "from": 610000,
+          "to": 619999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "evidence-budgeting",
+        "description": "Choose cost-effective distinct contrasts and make a calibrated intervention with limited samples.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Change hidden ground truth and future sample randomness while holding all evidence already collected and legal actions fixed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+[
+  "index.html",
+  "field.css",
+  "manifest.webmanifest",
+  "ga-kernel.js",
+  "rules.js",
+  "learning/content.js",
+  "learning/core.js",
+  "learning/review.js",
+  "learning/atlas.js",
+  "learning/benches.js",
+  "learning/research.js",
+  "learning/teaching.js",
+  "learning/museum.js",
+  "field.js",
+  "atlas-art.webp",
+  "atlas-serif.woff2",
+  "icons/mind-180.png",
+  "icons/mind-192.png",
+  "icons/mind-512.png",
+  "GAME-ANYTHING-LICENSE.txt",
+  "INSTRUMENT-SERIF-OFL.txt"
+]

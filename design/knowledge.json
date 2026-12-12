@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "goal": "Spend a limited research budget on tests that distinguish causal hypotheses, then transfer that evidence to an intervention.",
+  "player": "Curious players ready for an introductory college-level investigation.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "Compare study schedules and operationalize memory as delayed recall.",
+      "kind": "skill",
+      "boundary": "fictionalised",
+      "boundaryNote": "Case situations and binomial rates are invented. The qualitative distinctions and research methods are grounded in the source.",
+      "misconception": "Perfect immediate rehearsal establishes later retention.",
+      "misconceptionSource": "hypothesised",
+      "sourceId": "psych",
+      "section": "Learning strategies, recall and distributed practice",
+      "dependsOn": [],
+      "mechanic": "The learner compares alternative predictions, buys a contrast and files an intervention using the resulting evidence.",
+      "verification": "requirements.json R1"
+    },
+    {
+      "id": "K2",
+      "statement": "Vary inputs and perturb components to distinguish candidate circuit mechanisms.",
+      "kind": "skill",
+      "boundary": "fictionalised",
+      "boundaryNote": "Case situations and binomial rates are invented. The qualitative distinctions and research methods are grounded in the source.",
+      "misconception": "One repeat of the observing condition determines which component makes the response.",
+      "misconceptionSource": "hypothesised",
+      "sourceId": "neuro",
+      "section": "Exci­tation, inhibition and summation",
+      "dependsOn": [],
+      "mechanic": "The learner compares alternative predictions, buys a contrast and files an intervention using the resulting evidence.",
+      "verification": "requirements.json R2"
+    },
+    {
+      "id": "K3",
+      "statement": "Use controlled context, prosody, or paraphrase to probe grammatical and pragmatic readings.",
+      "kind": "skill",
+      "boundary": "fictionalised",
+      "boundaryNote": "Case situations and binomial rates are invented. The qualitative distinctions and research methods are grounded in the source.",
+      "misconception": "One response preference proves an expression has only one viable reading.",
+      "misconceptionSource": "hypothesised",
+      "sourceId": "ling",
+      "section": "Prepositional phrase attachment",
+      "dependsOn": [],
+      "mechanic": "The learner compares alternative predictions, buys a contrast and files an intervention using the resulting evidence.",
+      "verification": "requirements.json R3"
+    },
+    {
+      "id": "K4",
+      "statement": "Vary shared tools, timing, and conventions and observe which coordination relationships change.",
+      "kind": "skill",
+      "boundary": "fictionalised",
+      "boundaryNote": "Case situations and binomial rates are invented. The qualitative distinctions and research methods are grounded in the source.",
+      "misconception": "The same cue or score has the same role for everyone.",
+      "misconceptionSource": "hypothesised",
+      "sourceId": "anthro",
+      "section": "Distributed cognition and participant-level practices",
+      "dependsOn": [],
+      "mechanic": "The learner compares alternative predictions, buys a contrast and files an intervention using the resulting evidence.",
+      "verification": "requirements.json R4"
+    },
+    {
+      "id": "K5",
+      "statement": "Design an intervention that gives rival explanations different observable predictions.",
+      "kind": "skill",
+      "boundary": "fictionalised",
+      "boundaryNote": "Case situations and binomial rates are invented. The qualitative distinctions and research methods are grounded in the source.",
+      "misconception": "A perfect demonstration alone determines which mechanism produced it.",
+      "misconceptionSource": "hypothesised",
+      "sourceId": "phil",
+      "section": "Underdetermination of theory by evidence",
+      "dependsOn": [],
+      "mechanic": "The learner compares alternative predictions, buys a contrast and files an intervention using the resulting evidence.",
+      "verification": "requirements.json R5"
+    },
+    {
+      "id": "K6",
+      "statement": "Evaluate held-out contrasts and dissociate environmental shifts from changes of a threshold.",
+      "kind": "skill",
+      "boundary": "fictionalised",
+      "boundaryNote": "Case situations and binomial rates are invented. The qualitative distinctions and research methods are grounded in the source.",
+      "misconception": "A high score on the original batch establishes transfer.",
+      "misconceptionSource": "hypothesised",
+      "sourceId": "ai",
+      "section": "Decision thresholds and false alarms",
+      "dependsOn": [],
+      "mechanic": "The learner compares alternative predictions, buys a contrast and files an intervention using the resulting evidence.",
+      "verification": "requirements.json R6"
+    }
+  ]
+}

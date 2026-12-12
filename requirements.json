@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Make this a app I can download on my phone and make it more. Why is it so simple and I barely learned anything. This is currenty some basic ass stuff, I thought repo was good or did you not use it to its fullest ability.\n[phone]\niPhone",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "A controlled contrast updates model weights in learning strategies, recall and distributed practice.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-psych-1",
+          "study-0-standard"
+        ],
+        "expect": "s.mission.credits === 5 && s.mission.evidence.length === 1 && s.mission.evidence[0].n === 14 && s.mission.evidence[0].counts.every(x => x >= 0 && x <= 14)"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "A controlled contrast updates model weights in exci­tation, inhibition and summation.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-neuro-1",
+          "study-0-standard"
+        ],
+        "expect": "s.mission.credits === 5 && s.mission.evidence.length === 1 && s.mission.evidence[0].n === 14 && s.mission.evidence[0].counts.every(x => x >= 0 && x <= 14)"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "A controlled contrast updates model weights in prepositional phrase attachment.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-ling-1",
+          "study-0-standard"
+        ],
+        "expect": "s.mission.credits === 5 && s.mission.evidence.length === 1 && s.mission.evidence[0].n === 14 && s.mission.evidence[0].counts.every(x => x >= 0 && x <= 14)"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "A controlled contrast updates model weights in distributed cognition and participant-level practices.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-anthro-1",
+          "study-0-standard"
+        ],
+        "expect": "s.mission.credits === 5 && s.mission.evidence.length === 1 && s.mission.evidence[0].n === 14 && s.mission.evidence[0].counts.every(x => x >= 0 && x <= 14)"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "A controlled contrast updates model weights in underdetermination of theory by evidence.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-phil-1",
+          "study-0-standard"
+        ],
+        "expect": "s.mission.credits === 5 && s.mission.evidence.length === 1 && s.mission.evidence[0].n === 14 && s.mission.evidence[0].counts.every(x => x >= 0 && x <= 14)"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "A controlled contrast updates model weights in decision thresholds and false alarms.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-ai-1",
+          "study-0-standard"
+        ],
+        "expect": "s.mission.credits === 5 && s.mission.evidence.length === 1 && s.mission.evidence[0].n === 14 && s.mission.evidence[0].counts.every(x => x >= 0 && x <= 14)"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "The broad app includes 18 independent investigation entry points.",
+      "source": "user",
+      "quote": "make it more",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-ai-3"
+        ],
+        "expect": "s.active === 'ai-3' && s.mission.credits === 4"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "A premature intervention cannot clear a case.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 31,
+        "script": [
+          "open-ling-1",
+          "study-0-standard",
+          "file-0"
+        ],
+        "expect": "s.screen === 'report' && !s.mission.outcome.defensible && !s.mission.outcome.cleared"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "psych",
+      "publisher": "Dunlosky et al.",
+      "url": "https://journals.sagepub.com/doi/10.1177/1529100612453266",
+      "summary": "Learning strategies, recall and distributed practice",
+      "date": "2026-12-11",
+      "scope": "public"
+    },
+    {
+      "id": "neuro",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/2-4-mechanisms-of-neural-signaling",
+      "summary": "Exci­tation, inhibition and summation",
+      "date": "2026-12-11",
+      "scope": "public"
+    },
+    {
+      "id": "ling",
+      "publisher": "BYU linguistics course notes",
+      "url": "https://linguistics.byu.edu/classes/Ling654dl/c-mg3b.pdf#page=5",
+      "summary": "Prepositional phrase attachment",
+      "date": "2026-12-11",
+      "scope": "public"
+    },
+    {
+      "id": "anthro",
+      "publisher": "Edwin Hutchins",
+      "url": "https://paris.pias.science/article/a-new-cognitive-ethnography/",
+      "summary": "Distributed cognition and participant-level practices",
+      "date": "2026-12-11",
+      "scope": "public"
+    },
+    {
+      "id": "phil",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/scientific-realism/#UndeTheoEvid",
+      "summary": "Underdetermination of theory by evidence",
+      "date": "2026-12-11",
+      "scope": "public"
+    },
+    {
+      "id": "ai",
+      "publisher": "Google Developers",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "summary": "Decision thresholds and false alarms",
+      "date": "2026-12-11",
+      "scope": "public"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<title>Mind Atlas · First lesson</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2e9;--ink:#202d29;--muted:#4f6059;--line:#bcbdb1;--green:#204e42;--white:#fffdf7;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans)}
+header,main,aside{width:min(100% - 36px,40rem);margin-inline:auto;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--ink);padding:1.5rem 0 .8rem;font:1.25rem var(--serif);letter-spacing:-.04em;display:flex;align-items:center;gap:.5rem}
+header i{width:.85rem;height:.85rem;border:1.5px solid var(--green);border-radius:50%;box-shadow:inset .3rem 0 var(--green);transform:rotate(-32deg)}
+main{padding:clamp(1.5rem,5.5vw,3.5rem) 0 4rem}
+h1{max-width:16em;font:normal clamp(2rem,calc(1.45rem + 3vw),3.8rem)/1.04 var(--serif);letter-spacing:-.045em;margin:0 0 1.1rem;text-wrap:balance}
+h1:focus{outline:none}
+h2{font:normal 1.35rem/1.2 var(--serif);margin:1.4rem 0 .6rem}
+p{margin:0 0 1rem}
+p.intro{max-width:36em;font-size:1.08rem}
+small,.note{display:block;color:var(--muted);font-size:.9rem}
+button,textarea,input{font:inherit}
+button{color:var(--ink);cursor:pointer;touch-action:manipulation;text-align:left;min-height:48px;line-height:1.35}
+.actions{display:grid;gap:.55rem;margin:1.25rem 0}
+button.choice{background:var(--white);border:1px solid var(--line);padding:.85rem 1rem;width:100%;border-radius:.35rem}
+button.choice:hover{border-color:var(--green);background:#efeee3}
+button.go{background:var(--green);color:white;border:0;border-radius:.35rem;padding:.75rem 1.15rem;font-weight:600}
+button.quiet{background:none;border:0;text-decoration:underline;padding:.5rem .65rem}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #126882;outline-offset:3px}
+textarea,input{width:100%;background:var(--white);color:var(--ink);border:1px solid #828e81;border-radius:.35rem;padding:.75rem}
+label{display:block;font-weight:600;margin:1.25rem 0 .45rem}
+textarea{resize:vertical;min-height:6.5rem}
+form button{margin:.8rem .15rem 0 0}
+table{border-collapse:collapse;font-size:.97rem;width:100%;margin:1.2rem 0}
+caption{text-align:left;font-weight:600;margin-bottom:.45rem}
+td,th{text-align:left;vertical-align:top;padding:.55rem .3rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-weight:600}
+td:first-child,th:first-child{padding-left:0}
+a{color:var(--green);text-underline-offset:.15em}
+details{margin:1.25rem 0}
+summary{cursor:pointer;color:var(--green);min-height:44px;padding:.55rem 0}
+blockquote,.card{background:var(--white);border-left:3px solid var(--green);margin:1rem 0;padding:.8rem 1rem;overflow-wrap:anywhere}
+blockquote{white-space:pre-wrap}
+.card dl{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:.45rem 1rem}
+.card dd{margin:0}
+aside:not(:empty){padding:.8rem 0;color:#713e12;font-size:.9rem}
+@media (max-height:480px) and (min-width:560px){
+  header{padding:.5rem 0}
+  main{padding:1rem 0 2rem}
+  h1{font-size:2rem}
+  .actions{margin:.65rem 0}
+}
+</style>
+</head>
+<body>
+<header><i aria-hidden="true"></i>Mind Atlas</header>
+<aside id="notice" role="status"></aside>
+<div id="app"></div>
+<noscript><main>Enable JavaScript to make a prediction and save your work on this device.</main></noscript>
+<script>
+'use strict';
+const key = 'mind-atlas.first-lesson.v1';
+const week = 7 * 24 * 60 * 60 * 1000;
+const study = {
+  read: { label: 'Read all four periods', short: 'Four reading periods', five: 83, seven: 40 },
+  recall: { label: 'Read for one period, recall for three', short: 'One reading period, three recall periods', five: 71, seven: 61 },
+  source: 'https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf#page=4'
+};
+const drawers = [['Juniper', '6'], ['Rowan', '3'], ['Willow', '8']];
+const approaches = { reread:'Look at the card again', cover:'Try a number from memory', finish:'Start sorting' };
+const app = document.querySelector('#app');
+const notice = document.querySelector('#notice');
+let record = {};
+let persistent = true;
+let alarm;
+function safeText(value) {
+  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function restore(saved) {
+  const valid = {};
+  if (!saved || !['read','recall'].includes(saved.prediction)) return valid;
+  valid.prediction = saved.prediction;
+  if (saved.openedApplication !== true) return valid;
+  valid.openedApplication = true;
+  const keepDraft = limit => {
+    if (typeof saved.draft === 'string') valid.draft = saved.draft.slice(0,limit);
+    return valid;
+  };
+  if (typeof saved.application !== 'string' || !saved.application.trim() ||
+      !Number.isSafeInteger(saved.committedAt) || saved.committedAt <= 0 ||
+      !Number.isFinite(new Date(saved.committedAt + week).getTime())) return keepDraft(2000);
+  valid.application = saved.application.slice(0,2000);
+  valid.committedAt = saved.committedAt;
+  if (['yes','part','no'].includes(saved.rating)) valid.rating = saved.rating;
+  if (saved.cardRead !== true) return valid;
+  valid.cardRead = true;
+  if (typeof saved.method !== 'string' || !Object.hasOwn(approaches,saved.method)) return valid;
+  valid.method = saved.method;
+  if (saved.method === 'cover') {
+    if (typeof saved.practiceAnswer !== 'string') return keepDraft(40);
+    valid.practiceAnswer = saved.practiceAnswer.slice(0,40);
+  }
+  if (saved.method !== 'finish') {
+    if (saved.finishedPractice !== true) return valid;
+    valid.finishedPractice = true;
+  }
+  if (typeof saved.answer !== 'string') return keepDraft(40);
+  valid.answer = saved.answer.slice(0,40);
+  return valid;
+}
+function load() {
+  if (!persistent) return;
+  try {
+    const raw = localStorage.getItem(key);
+    try {
+      record = restore(JSON.parse(raw));
+    } catch {
+      record = {};
+      notice.textContent = 'The saved lesson could not be read. You can start again here.';
+    }
+  } catch { offlineSaveWarning(); }
+}
+function offlineSaveWarning() {
+  persistent = false;
+  notice.textContent = 'This browser could not use your saved record. You can do the lesson in this tab, but a return visit may start over.';
+}
+function save(fields) {
+  if (!Object.hasOwn(fields,'draft')) delete record.draft;
+  Object.assign(record,fields);
+  if (persistent) {
+    try { localStorage.setItem(key,JSON.stringify(record)); } catch { offlineSaveWarning(); }
+  }
+}
+function stage() {
+  if (record.answer !== undefined) return 'done';
+  if (record.method === 'cover' && record.practiceAnswer === undefined) return 'covered';
+  if (record.method === 'cover' && !record.finishedPractice) return 'checked';
+  if (record.method === 'reread' && !record.finishedPractice) return 'rereading';
+  if (record.method) return 'answer';
+  if (record.cardRead) return 'practice';
+  if (record.committedAt && Date.now() >= record.committedAt + week) return 'followup';
+  if (record.rating) return 'waiting';
+  if (record.committedAt) return 'selfcheck';
+  if (record.openedApplication) return 'apply';
+  if (record.prediction) return 'evidence';
+  return 'prediction';
+}
+function button(action,label,style='go') {
+  return '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
+}
+function choices(entries) {
+  return '<div class="actions">'+entries.map(([action,label])=>button(action,label,'choice')).join('')+'</div>';
+}
+function card() {
+  return '<div class="card"><dl>'+drawers.map(([name,num])=>'<dt>'+name+'</dt><dd>Drawer '+num+'</dd>').join('')+'</dl></div>';
+}
+function question(id,topic,action) {
+  return '<form data-form="'+action+'"><label for="'+id+'">Which drawer holds '+topic+'?</label><input type="text" autocomplete="off" inputmode="numeric" id="'+id+'" required maxlength="40"><button class="go" data-action="'+action+'">Check my answer</button>'+button(action+'-unknown','I don’t remember','quiet')+'</form>';
+}
+function answerMatches(answer,num) {
+  return new RegExp('^(?:drawer\\s*)?0*'+num+'[.!]?$','i').test(answer.trim());
+}
+function feedback(answer,[name,num]) {
+  const prefix = answer === '' ? 'You chose “I don’t remember.”' : 'Your first answer was “'+safeText(answer)+'.”';
+  return '<p>'+prefix+' '+name+' belongs in drawer <strong>'+num+'</strong>.</p>';
+}
+function render(focus=false) {
+  clearTimeout(alarm);
+  const current = stage();
+  let title, body;
+  switch(current) {
+    case 'prediction':
+      title='What will help you remember next week?';
+      body='<p class="intro">You have four practice periods today to prepare for a talk. In a week you’ll explain the material without notes. Pick a plan to see how students did in a real study.</p>'+choices([['predict-read',study.read.label],['predict-recall',study.recall.label]]);
+      break;
+    case 'evidence':
+      title='The winner changed with the clock.';
+      body='<p>You picked <strong>'+study[record.prediction].short.toLowerCase()+'</strong>. In a real study, students prepared with a short passage. Here’s how much of it two groups could write down from memory.</p>'+
+      '<table><caption>Average share of passage ideas recalled</caption><thead><tr><th scope="col">Practice</th><th scope="col">5 minutes later</th><th scope="col">1 week later</th></tr></thead><tbody>'+
+      [study.read,study.recall].map(s=>'<tr><th scope="row">'+s.short+'</th><td>'+s.five+'%</td><td>'+s.seven+'%</td></tr>').join('')+
+      '</tbody></table><p>Rereading helped on the quick test. After a week, students who had practiced bringing the ideas to mind could produce more of them. That effort to produce an idea without looking is called <strong>retrieval practice</strong>. An open page can make a sentence feel familiar even when you couldn’t explain it with the page closed.</p>'+
+      '<details><summary>How the study worked</summary><p>In Experiment 2, college students had four practice periods. They had five minutes to read in a study period and ten minutes to write from memory in a recall period. They could reread within a study period. They received no feedback during recall. Separate groups took the final test after five minutes or one week. The table compares two of the three practice schedules.</p><p>The researchers scored individual ideas from the passage. The recall group had more practice time overall. These results don’t tell us the exact benefit for a fixed number of minutes or for giving a talk.</p><a href="'+study.source+'" target="_blank" rel="noopener">Read Roediger &amp; Karpicke (2006), Experiment 2 · PDF</a></details>'+button('apply','Try it in a new situation');
+      break;
+    case 'apply':
+      title='A week from now, the manual stays home.';
+      body='<p class="intro">You’re showing a new volunteer how to open a community workshop. You have the opening checklist today. At the handover next week, you’ll have to explain the steps yourself.</p><form data-form="commit"><label for="application">How would you spend ten minutes preparing today, and why?</label><textarea id="application" required maxlength="2000"></textarea><button class="go" data-action="commit">Keep my first answer</button></form>';
+      break;
+    case 'selfcheck':
+      title='Compare your plan.';
+      body='<blockquote>'+safeText(record.application)+'</blockquote><p>One workable plan is to read the checklist, turn it over, and talk a volunteer through the opening. Look back for missed steps and try those again. The part that practices recall is producing the steps while the list is hidden.</p><p>Did your plan include a genuine attempt without the checklist <em>and</em> explain why that would help next week?</p>'+choices([['mark-yes','Yes, I included both'],['mark-part','I included one'],['mark-no','I included neither']])+'<small>You judge your own explanation here.</small>';
+      break;
+    case 'waiting': {
+      title='Come back in a week.';
+      const due = new Date(record.committedAt + week);
+      body='<p class="intro">Your next task opens <time datetime="'+due.toISOString()+'">'+safeText(due.toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}))+'</time>.</p><p class="note">'+(persistent?'Open this same file in this browser on this device. Your first answer and self-check are saved here.':'Keep this tab open if you want to return to the task. Saving is unavailable here.')+'</p>';
+      break;
+    }
+    case 'followup':
+      title='A shift at the seed library.';
+      body='<p class="intro">Three seed packets arrived. Learn their drawer numbers from the filing card. You’ll put a packet away when you get to the sorting desk.</p>'+card()+button('card-read','Put the card down');
+      break;
+    case 'practice':
+      title='Before you start sorting…';
+      body='<p class="intro">You have a moment at the counter. What would you like to do?</p>'+choices(Object.entries(approaches));
+      break;
+    case 'rereading':
+      title='The filing card.';
+      body=card()+button('finish-practice','Put it down and start sorting');
+      break;
+    case 'covered':
+      title='The card is face down.';
+      body=question('practice-answer',drawers[1][0],'check-practice');
+      break;
+    case 'checked':
+      title='Check the filing card.';
+      body=feedback(record.practiceAnswer,drawers[1])+button('finish-practice','Go to the sorting desk');
+      break;
+    case 'answer':
+      title='At the sorting desk.';
+      body=question('first-answer',drawers[2][0],'submit-answer');
+      break;
+    case 'done': {
+      const accurate = answerMatches(record.answer,drawers[2][1]);
+      title=accurate?'Filed in the right drawer.':'Check the drawer before you file.';
+      const behavior = {reread:'You chose to look at the card again.',finish:'You chose to go straight to the desk.',cover:'You chose to try a drawer number with the card hidden.'};
+      body=feedback(record.answer,drawers[2])+'<h2>Your week-later check</h2><p>'+behavior[record.method]+' '+(record.method==='cover'?'That was retrieval practice.':'Trying to name a drawer before checking the card would give you retrieval practice.')+'</p><p class="note">This records one study choice and one immediate memory check. The drawer question measures what you remembered from today’s card.</p>';
+      break;
+    }
+  }
+  app.innerHTML='<main data-stage="'+current+'"><h1 tabindex="-1">'+title+'</h1>'+body+'</main>';
+  const field=app.querySelector('textarea,input');
+  if (field && record.draft) field.value=record.draft;
+  if ((current==='waiting'||current==='selfcheck') && record.committedAt) alarm=setTimeout(()=>render(true), Math.min(week,Math.max(1,record.committedAt+week-Date.now())));
+  if (focus) { app.querySelector('h1').focus({preventScroll:true}); window.scrollTo(0,0); }
+}
+function act(action) {
+  const visible=app.querySelector('main').dataset.stage;
+  load();
+  if (stage()!==visible) { render(true); return; }
+  let update;
+  if (visible==='prediction' && ['predict-read','predict-recall'].includes(action)) update={prediction:action.slice(8)};
+  if (visible==='evidence' && action==='apply') update={openedApplication:true};
+  if (visible==='apply' && action==='commit') {
+    const field=document.querySelector('#application');
+    if (!field.value.trim()) { field.setCustomValidity('Write your plan first.'); field.reportValidity(); return; }
+    update={application:field.value.trim(),committedAt:Date.now()};
+  }
+  if (visible==='selfcheck' && ['mark-yes','mark-part','mark-no'].includes(action)) update={rating:action.slice(5)};
+  if (visible==='followup' && action==='card-read') update={cardRead:true};
+  if (visible==='practice' && Object.hasOwn(approaches,action)) update={method:action};
+  if (['rereading','checked'].includes(visible) && action==='finish-practice') update={finishedPractice:true};
+  if (visible==='covered' || visible==='answer') {
+    const practice=visible==='covered', command=practice?'check-practice':'submit-answer';
+    if (action===command || action===command+'-unknown') {
+      const field=document.querySelector('input');
+      const value=action===command ? field.value.trim() : '';
+      if (action===command && !value) { field.setCustomValidity('Enter a number or choose “I don’t remember.”'); field.reportValidity(); return; }
+      update=practice?{practiceAnswer:value}:{answer:value};
+    }
+  }
+  if (update) { save(update); render(true); }
+}
+app.addEventListener('submit',event=>{event.preventDefault();act(event.target.dataset.form);});
+app.addEventListener('click',event=>{const b=event.target.closest('button[type="button"]');if(b) act(b.dataset.action);});
+app.addEventListener('input',event=>{
+  event.target.setCustomValidity('');
+  const visible=app.querySelector('main').dataset.stage;
+  load();
+  if (stage()!==visible) { render(); return; }
+  save({draft:event.target.value});
+});
+function refresh() {
+  const previous=app.querySelector('main')?.dataset.stage;
+  load();
+  if (previous!==stage()) render();
+}
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null) refresh();});
+window.addEventListener('pageshow',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
+load();
+render();
+</script>
+</body>
+</html>
