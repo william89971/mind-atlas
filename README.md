@@ -1,6 +1,6 @@
 # Mind Atlas
 
-**0.15.0 development checkpoint** · [Schools and programs](game/study/index.html#schools) · [Berkeley preparation](game/study/index.html#preparation) · [Offline downloads](game/study/index.html#downloads) · [Status](docs/PROJECT_STATUS.md)
+**0.15.0 development checkpoint** · [Schools and programs](game/study/index.html#schools) · [Berkeley preparation](game/study/index.html#preparation) · [Offline downloads](game/study/index.html#downloads) · [Status](docs/PROJECT_STATUS.md) · [Install and verify](docs/CHECKPOINT-015.md)
 
 Study a [research seminar](game/study/index.html#research/signal), investigate a case in [human decision-making](game/study/index.html#pathway/decision) or explore an [economics specialization](game/study/index.html#specialize/economics). Written cases unlock a different problem after seven days. Projects require a human reader. Save a separate JSON backup of your notebook. Twelve course designs have bounded internal acceptance. Nine courses and all school expansions remain partial.
 

@@ -2,6 +2,10 @@
 
 Start with one learning objective or a reproducible problem. Check [current status](docs/PROJECT_STATUS.md) and [priorities](docs/ROADMAP.md) as needed. For teaching changes, use the [educational standards](docs/EDUCATIONAL_STANDARDS.md), [curriculum](docs/CURRICULUM.md) and [worked example](docs/DEVELOPMENT.md#worked-contribution-pattern). For software, see [engineering contracts](docs/DEVELOPMENT.md) or the [field guide](RUN.md). Record references and reuse decisions in the [source register](docs/ACADEMIC_SOURCES.md#resource-register).
 
+## University evidence
+
+Use the [course decisions](docs/COMPLETION-015.md) and [subject inventory](docs/subjects.json) to identify a performance that needs work. Submit one worked derivation, an error that exposes a specific misunderstanding, a repair, a changed independent problem and a delayed test. Specify what a reader must reject. Include scientific references, data rights, a reproducible check and accessibility evidence. Record prior exposure and help separately from correctness. When an item changes meaning, preserve the original scoring logic under its existing version and add a migration fixture. Cross-agent checks count as internal review. See [the checkpoint](docs/CHECKPOINT-015.md) for test and packaging commands.
+
 ## Prepare a contribution
 
 1. Identify the population, prerequisite knowledge, target behavior and evidence of understanding. Include one plausible wrong inference. Explain what a learner should be able to do with unfamiliar evidence.
