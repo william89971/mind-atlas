@@ -1,0 +1,591 @@
+{
+  "repository": "william89971/mind-atlas",
+  "branch": "codex/mind-atlas-university",
+  "baseline": {
+    "release": "0.14.0",
+    "commit": "7157a7ef61eda57b88edcd0989dc8c7d3876b861",
+    "archiveSha256": "594fbca132b434b56137f2e163dc073800a0d071f654bb66da30aad014d3a43d",
+    "manifest": "docs/handoff/SHA256SUMS",
+    "program": "1.7.0",
+    "saveSchema": 2
+  },
+  "phase": "Protect learner history and assessment validity before revising courses",
+  "nextAction": "Reproduce D1–D3 against the frozen baseline. Write migration fixtures and failing D1 tests before editing course structures. Implement and verify the fixes, then reaudit the two bounded courses and finish the remaining 19.",
+  "instructions": "HANDOFF.md",
+  "approvedDefaults": [
+    "Keep focused courses and combine them into increasingly comprehensive academic sequences. Keep the original learning objectives intact.",
+    "Deliver verified improvements in stages, prioritizing all 21 original courses. Continue through subsequent milestones.",
+    "Keep a guided investigation as the first Academy experience, with access to the school catalog, Berkeley preparation and Field Station.",
+    "Make Human Decision-Making the first end-to-end interdisciplinary integration test. All seven programs stay in scope.",
+    "Preserve the existing offline core. Provide optional downloadable academic packs and a download-everything option.",
+    "Retain authored offline mentorship. Investigate optional grounded assistance separately. No mandatory generative AI integration."
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "status": "reproduced-open",
+      "title": "Historical backups can be rejected after course expansion",
+      "source": "game/study/core.js",
+      "evidence": "docs/handoff/baseline-evidence.json#/rejected"
+    },
+    {
+      "id": "D2",
+      "status": "reproduced-open",
+      "title": "All 82 lesson diagnostics exhaust their prompt pool",
+      "source": "game/study/assessment.js",
+      "evidence": "docs/handoff/baseline-evidence.json#/diagnostics"
+    },
+    {
+      "id": "D3",
+      "status": "reproduced-open",
+      "title": "Correct answers coincide with misconception answers",
+      "source": "game/study/assessment.js",
+      "evidence": "docs/handoff/baseline-evidence.json#/collisions"
+    }
+  ],
+  "courseEvidence": "docs/COMPLETION-014.md",
+  "courses": [
+    {
+      "id": "signal",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "rates",
+        "criterion",
+        "sampling",
+        "bayes",
+        "learning",
+        "inquiry"
+      ],
+      "teachingGap": "Derive continuous probabilities from densities, explain non-normal models and dependence. Teach unequal costs and boundary corrections before interpretation.",
+      "assessmentGap": "Estimate uncertainty from new observer records, compare criteria and competing mechanisms. Extend Heeger and CS109 with a documented psychophysics dataset."
+    },
+    {
+      "id": "memory",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "savings",
+        "decay",
+        "fit",
+        "plasticity",
+        "transfer"
+      ],
+      "teachingGap": "Need retrieval versus storage experiments, multiple memory systems, model identifiability and individual-level residuals.",
+      "assessmentGap": "Challenge a held-out curve across participants and connect to physiology. Add participant-level sources beyond the published savings series."
+    },
+    {
+      "id": "intro",
+      "status": "bounded-internal-acceptance-reaudit-required",
+      "units": [
+        "crossroads",
+        "symbols",
+        "levels"
+      ]
+    },
+    {
+      "id": "neuro",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "ions",
+        "impulses",
+        "vesicles",
+        "circuits",
+        "localize"
+      ],
+      "teachingGap": "Current balance strengthened. Need membrane capacitance from units, channel kinetics, transmitter diversity, pathways and spatial measurement limits.",
+      "assessmentGap": "Distinguish a circuit intervention from a successful decoder on empirical data. Pair Byrne with methods for population recordings."
+    },
+    {
+      "id": "language",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "phonology",
+        "structure",
+        "meaning"
+      ],
+      "teachingGap": "Minimal-pair reasoning strengthened. Need articulatory transcription, morphology, compositional semantics and acquisition evidence across languages.",
+      "assessmentGap": "Annotate new speech, assess disagreement and distinguish labeling from discrimination. Add a licensed corpus to Essentials of Linguistics."
+    },
+    {
+      "id": "mind",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "logicform",
+        "rolesmind",
+        "awareness"
+      ],
+      "teachingGap": "Added valuations and probabilistic reverse inference. Need quantifier proof, intentionality, physicalism and charitable reconstruction of objections.",
+      "assessmentGap": "Write and defend a sustained argument against a counterexample from neuroscience. Pair SEP surveys with primary texts and a second reader."
+    },
+    {
+      "id": "culture",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "categories",
+        "conventions",
+        "artifacts"
+      ],
+      "teachingGap": "Expanded coding validity. Need sampling frames, consent and positionality, longitudinal social networks and historical context.",
+      "assessmentGap": "Recode ambiguous field cases with a competing interpretation. Add community-authorized case material to Nelson before any supervised practice."
+    },
+    {
+      "id": "psych",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "selection",
+        "control",
+        "monitor"
+      ],
+      "teachingGap": "Deadline selection now explicit. Need psychometric reliability, factorial design, development and speed–accuracy tradeoffs.",
+      "assessmentGap": "Analyze held-out participant data by item and person. Link attention to language. Extend Friedrich with primary data and replication critique."
+    },
+    {
+      "id": "computation",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "features",
+        "optimize",
+        "explore"
+      ],
+      "teachingGap": "XOR proof and Python practice available. Need functions as abstractions, recursion, complexity proofs, multidimensional optimization and sequential evaluation.",
+      "assessmentGap": "Build and test an agent on untouched conditions. Compare human errors. Expand MIT 6.0001 toward algorithms and policy evaluation literature."
+    },
+    {
+      "id": "calculuslab",
+      "status": "bounded-internal-acceptance-reaudit-required",
+      "units": [
+        "functions",
+        "slope",
+        "tangent",
+        "integral"
+      ]
+    },
+    {
+      "id": "informationlab",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "partition",
+        "inverse",
+        "surprise",
+        "mutual"
+      ],
+      "teachingGap": "Establish independent versus conditional events, logarithm laws and finite-sample bias.",
+      "assessmentGap": "Derive an entropy identity and test an unseen linguistic code. Extend CS109 with an information theory text."
+    },
+    {
+      "id": "vectors",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "dotread",
+        "nullspace",
+        "gradient",
+        "stepbound"
+      ],
+      "teachingGap": "Need systems of equations, bases, rank, directional derivatives and curvature beyond scalar steps.",
+      "assessmentGap": "Prove a decoder ambiguity and test it under a coordinate change. Use MIT 18.06SC with an applied neural design matrix."
+    },
+    {
+      "id": "neuralmath",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "relax",
+        "euler",
+        "stability",
+        "hebb"
+      ],
+      "teachingGap": "Need exponential differentiation, differential equation existence assumptions, coupled systems and eigenvalue stability.",
+      "assessmentGap": "Test convergence against an exact solution and compare competing plasticity rules. Extend MIT 9.40 with reusable traces."
+    },
+    {
+      "id": "decisions",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "drift",
+        "bounds",
+        "censoring",
+        "identify"
+      ],
+      "teachingGap": "Teach stochastic increments, time scaling, boundary crossing and parameter recovery.",
+      "assessmentGap": "Fit latency and choice jointly on unseen trials. Add an empirical benchmark and distinguish threshold from attention effects."
+    },
+    {
+      "id": "estimation",
+      "status": "partial",
+      "priority": 1,
+      "units": [
+        "mixture",
+        "standardize",
+        "assignment",
+        "paired"
+      ],
+      "teachingGap": "Paired variance now derived. Need sampling distributions, small-sample inference, attrition and a causal identification proof.",
+      "assessmentGap": "Compare coverage under clustering, defend an estimand for a real cohort. NIST and UCI support description. Add a preregistered study with its analysis plan."
+    },
+    {
+      "id": "collective",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "edges",
+        "conserve",
+        "period",
+        "witnesses"
+      ],
+      "teachingGap": "Need transition matrices, stationary distributions and a convergence proof with counterexamples.",
+      "assessmentGap": "Diagnose a new network from partial observations. Add social network data and contrast model averaging with the actual Lorenz measures."
+    },
+    {
+      "id": "parsinglab",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "constituent",
+        "treecount",
+        "chartwork"
+      ],
+      "teachingGap": "Need recursion, induction, ambiguous formal grammars and cost analysis with multiple categories.",
+      "assessmentGap": "Implement a parser and test unusual tokenizations and ambiguous trees against an annotated corpus. Extend NLTK exercises with error analysis."
+    },
+    {
+      "id": "choice",
+      "status": "partial",
+      "priority": 2,
+      "units": [
+        "valuation",
+        "equivalent",
+        "independence"
+      ],
+      "teachingGap": "Need explicit preference axioms, elicitation error, proof of representation limits and probabilistic conditioning.",
+      "assessmentGap": "Defend a counterexample under reframing. Add primary decision experiments and a parallel philosophical defense."
+    },
+    {
+      "id": "decode",
+      "status": "partial",
+      "priority": 3,
+      "units": [
+        "columns",
+        "readout",
+        "slices",
+        "pathslope",
+        "shrink"
+      ],
+      "teachingGap": "Needs accepted vector and computation chains, Jacobians, batched gradients and confounded recordings.",
+      "assessmentGap": "Train and evaluate out of sample against a simpler model. Add population data and benchmark splits beyond the scalar network."
+    },
+    {
+      "id": "inferences",
+      "status": "partial",
+      "priority": 3,
+      "units": [
+        "reconstruct",
+        "resampling",
+        "backdoor",
+        "collide",
+        "preempt"
+      ],
+      "teachingGap": "Need sampling consistency, graphical separation, positivity failures and a fuller account of actual causation.",
+      "assessmentGap": "Audit an observational paper against a prespecified causal graph and a rival account. Add missing-data sensitivity and a second identification source."
+    },
+    {
+      "id": "origins",
+      "status": "partial",
+      "priority": 3,
+      "units": [
+        "habituate",
+        "boundaries",
+        "copyroutes",
+        "inheritance"
+      ],
+      "teachingGap": "Need longitudinal design, morphological learning, population genetics and cultural transmission under structured sampling.",
+      "assessmentGap": "Compare models on held-out development or transmission data. Add cross-community evidence and distinguish social inheritance from biological selection."
+    }
+  ],
+  "directive": [
+    {
+      "id": "M1",
+      "title": "Preserve and complete the original Mind Atlas curriculum",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M2",
+      "title": "Establish an expanded academic institution",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M3",
+      "title": "Update permanent project documentation",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M4",
+      "title": "Benchmark the institution against leading universities",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M5",
+      "title": "Complete Cognitive Science",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M6",
+      "title": "Build a comprehensive School of Psychology",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M7",
+      "title": "Build a comprehensive School of Microeconomics",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M8",
+      "title": "Build a comprehensive School of Game Theory",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M9",
+      "title": "Build a comprehensive School of Persuasion and Communication",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M10",
+      "title": "Build a comprehensive School of Ethics and Philosophy",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M11",
+      "title": "Build a comprehensive School of Mathematics and Statistics",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M12",
+      "title": "Build a comprehensive School of Computer Science and Artificial Intelligence",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M13",
+      "title": "Establish major interdisciplinary programs",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M14",
+      "title": "Build interconnected intellectual pathways",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M15",
+      "title": "Apply the complete Mind Atlas teaching philosophy",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M16",
+      "title": "Transform lessons into exceptional educational experiences",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M17",
+      "title": "Establish complete prerequisite pathways",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M18",
+      "title": "Develop the universal academic mentor",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M19",
+      "title": "Build sophisticated mastery and assessment systems",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M20",
+      "title": "Develop world-class academic laboratories",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M21",
+      "title": "Build an Economics Laboratory",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M22",
+      "title": "Build a Strategic Intelligence Laboratory",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M23",
+      "title": "Build a Communication and Argumentation Laboratory",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M24",
+      "title": "Expand the scientific computing environment",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M25",
+      "title": "Continuously research credible academic web resources",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M26",
+      "title": "Continuously research open-source GitHub repositories",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M27",
+      "title": "Preserve and extend the academic design system",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M28",
+      "title": "Develop a personal academic operating system",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M29",
+      "title": "Preserve accessibility and open education",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M30",
+      "title": "Establish a comprehensive academic scope",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M31",
+      "title": "Apply a strict academic completion contract",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M32",
+      "title": "Create a self-directed execution system",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M33",
+      "title": "Follow a substantial execution sequence",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M34",
+      "title": "Independently verify scientific, mathematical and academic correctness",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M35",
+      "title": "Verify every consequential application workflow",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M36",
+      "title": "Conduct adversarial institutional review",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M37",
+      "title": "Update permanent documentation and release evidence",
+      "status": "pending-audit"
+    },
+    {
+      "id": "M38",
+      "title": "Final completion directive",
+      "status": "pending-audit"
+    }
+  ],
+  "refinements": [
+    {
+      "id": "R1",
+      "requirement": "Complete all 21 original courses under the established academic completion contract. Reaudit the two courses currently meeting bounded internal acceptance criteria and resolve the deficiencies in the remaining 19. Do not allow expansion into new disciplines to displace this requirement.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R2",
+      "requirement": "Establish explicit academic completion criteria for every newly added school. Develop a comprehensive curriculum matrix mapping every major subject in the original master directive to its instructional content, prerequisites, worked examples, independent assignments, assessments, academic references and verification status.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R3",
+      "requirement": "Ensure that every academic school eventually supports a coherent progression from beginner foundations through intermediate and advanced instruction. Do not classify a school as complete because it contains one introductory course or a single interdisciplinary pathway.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R4",
+      "requirement": "Build a university-inspired shared core curriculum in mathematics, statistics, logic, programming, scientific methodology, critical reasoning and academic communication. These foundations should prepare learners for advanced study across all eight schools.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R5",
+      "requirement": "Develop substantial independent academic assignments appropriate to each discipline, including mathematical proofs, economic analysis, strategic reasoning, scientific experiments, computational projects, philosophical essays, argument construction, negotiation exercises and research reports.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R6",
+      "requirement": "Ensure that academic completeness reflects genuine instructional depth. Do not confuse competency mapping, functioning pages, passing software tests or large content counts with a comprehensive education.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R7",
+      "requirement": "Integrate specific high-quality lectures, YouTube videos, textbook chapters, scientific illustrations, interactive explanations and primary research directly into appropriate learning sequences. Continue actively researching credible academic websites and open-source GitHub repositories throughout development.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R8",
+      "requirement": "Support both interdisciplinary education and individual academic specialization. A learner should be able to pursue comprehensive study in economics, psychology, computer science, mathematics or another school while benefiting from shared foundations and interdisciplinary connections.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R9",
+      "requirement": "Preserve the established teaching philosophy throughout the actual implementation. Combine direct instruction, Socratic questioning, mastery learning, experiential learning, cognitive apprenticeship, constructivist instruction, scientific inquiry and productive intellectual difficulty.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R10",
+      "requirement": "Preserve and extend the editorial educational design. Make the expanded institution visually coherent, intuitive, welcoming and academically sophisticated. Prioritize the learning material rather than decorative dashboards.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R11",
+      "requirement": "Thoroughly verify the academic registry, storage migrations, historical learner records, offline expansion packs, computational environments and original Field Station before accepting consequential architectural changes.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R12",
+      "requirement": "Continue autonomously through every implementation milestone. Completing an individual course, a flagship pathway or a working preliminary release is not sufficient reason to stop. Reevaluate outstanding requirements and continue implementing them wherever responsibly possible.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R13",
+      "requirement": "Maintain a persistent, machine-readable completion register and execution record so that work can resume without losing context if additional development sessions become necessary. Record actual acceptance evidence, unresolved requirements and next actions.",
+      "status": "pending-audit"
+    },
+    {
+      "id": "R14",
+      "requirement": "Before concluding, conduct a requirement-by-requirement audit against the original master directive. Resolve remaining consequential deficiencies wherever feasible. Distinguish genuinely completed academic resources from partially implemented or planned resources.",
+      "status": "pending-audit"
+    }
+  ],
+  "execution": [
+    {
+      "scope": "0.14.0 baseline",
+      "commit": "7157a7ef61eda57b88edcd0989dc8c7d3876b861",
+      "passed": [
+        "sha256sum -c docs/handoff/SHA256SUMS",
+        "npm test",
+        "python3 agents/solutions-014.py",
+        "node docs/handoff/check-baseline.mjs ."
+      ],
+      "limitations": "Diagnostic success confirms the historical defects. No browser rerun, independent academic review or learning outcome study in this handoff."
+    }
+  ]
+}
