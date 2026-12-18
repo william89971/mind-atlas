@@ -54,7 +54,7 @@
     function step(phase = 'recall') {
       const id = session.queue[session.position];
       const attempts = recordOf(id)?.attempts || 0;
-      draft = { id, phase, variant: recordOf(id)?.lastCorrect && recordOf(id).dueAt<=Date.now() && [0,1].includes(recordOf(id).baselineVariant) ? 1-recordOf(id).baselineVariant : attempts % content[id].scenarios.length,
+      draft = { id, phase, variant: core.nextVariant(recordOf(id), Date.now()),
         order: core.orderFor(id, attempts), choice: null, confidence: null, note: '', outcome: null };
       view = 'session';
     }

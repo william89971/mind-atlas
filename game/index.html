@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en" data-ga-flow="off">
 <head>
+  <script>
+    // Keep standalone files and campaign links in the original station.
+    if (/^https?:$/.test(location.protocol) && !location.search && !location.hash) location.replace('study/#academy');
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10121a">
+  <meta name="theme-color" content="#0d0e18">
   <meta name="apple-mobile-web-app-title" content="Mind Atlas">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,21 +32,22 @@
 <body>
   <a href="#scene" class="skip">Skip to the experiment</a>
   <header class="top"><div class="shell top-inside">
-    <button class="brand" type="button" data-ui="home" aria-label="Mind Atlas home"><span aria-hidden="true">✳</span><strong>Mind Atlas</strong></button>
-    <div class="top-meta" id="top-progress"></div>
-    <button type="button" data-ui="install" class="top-install">Install app <span aria-hidden="true">↓</span></button>
+    <button class="brand" type="button" data-ui="home" aria-label="Mind Atlas home"><svg class="icon orbit" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="4.5" ry="11" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="11" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="11" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="11" transform="rotate(135 12 12)"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg><strong>Mind Atlas</strong></button>
+    <nav class="dock" aria-label="Game navigation">
+      <div class="dock-items">
+        <button type="button" data-ui="home"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="m16 8-2.4 5.6L8 16l2.4-5.6Z"/></svg>Atlas</button>
+        <button type="button" data-ui="journal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Notebook</button>
+        <button type="button" data-ui="review"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10a8.7 8.7 0 1 1 1.6 7M3 4v6h6M12 7v5l3 2"/></svg>Review<i id="review-count" hidden></i></button>
+        <button type="button" data-ui="manual"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3 3 0 1 1 4.8 2.4C12.2 12.5 12 13 12 14M12 17h.01"/></svg>Guide</button>
+      </div>
+    </nav>
+    <a class="study-link" href="study/">Study ↗</a>
+    <div role="group" class="top-meta" id="top-progress"></div>
+    <button type="button" data-ui="install" class="top-install" aria-label="Install app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Install app</span></button>
   </div></header>
   <p id="save-warning" role="alert" hidden>Device storage is unavailable. Keep this page open to continue this session.</p>
   <main class="shell" id="scene" tabindex="-1"></main>
   <section data-ga-history-container hidden class="run-record"></section>
-  <nav class="dock" aria-label="Game navigation">
-    <div class="shell">
-      <button type="button" data-ui="home"><span aria-hidden="true">✳</span>Atlas</button>
-      <button type="button" data-ui="journal"><span aria-hidden="true">▤</span>Notebook</button>
-      <button type="button" data-ui="review"><span aria-hidden="true">↻</span>Review<i id="review-count" hidden></i></button>
-      <button type="button" data-ui="manual"><span aria-hidden="true">◇</span>Guide</button>
-    </div>
-  </nav>
   <dialog id="install" aria-labelledby="install-title">
     <div class="dialog-copy">
       <form method="dialog"><button class="icon-button" aria-label="Close install instructions">×</button></form>
@@ -52,7 +57,7 @@
         <li>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
         <li>Turn on <strong>Open as Web App</strong> if Safari shows it, then tap <strong>Add</strong>.</li>
       </ol>
-      <p>Open Mind Atlas once from your Home Screen while online. The app will save the campaign on this device for offline play.</p>
+      <p>Open Mind Atlas once from your Home Screen while online. The app will save the campaign on this device for offline play. To finish an update, close all Mind Atlas tabs and installed windows, then reopen.</p>
       <p class="install-state" aria-live="polite"></p>
     </div>
   </dialog>

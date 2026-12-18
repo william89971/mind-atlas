@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mind Atlas lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "stage",
+    "objective",
+    "hook",
+    "predict",
+    "challenge",
+    "formula",
+    "takeaway",
+    "status",
+    "write",
+    "rubric",
+    "requires",
+    "lab",
+    "refs",
+    "code",
+    "ideas",
+    "tasks"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "hook": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "predict": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "challenge": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "takeaway": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "write": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "rubric": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "minItems": 0
+    },
+    "lab": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "minItems": 1
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 2
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          }
+        ],
+        "items": false,
+        "minItems": 3
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

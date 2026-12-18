@@ -1,4 +1,10 @@
-(() => {
+(function installTeaching() {
+  // Deferred scripts can fail independently. Let the entry point retry the
+  // missing source before enumerating lessons or restoring any saved state.
+  if (!window.AtlasResearch) {
+    window.AtlasInstallTeaching = installTeaching;
+    return;
+  }
   // Short, case-specific lessons shown beside the learner's first observations.
   const ideas = {
     'psych-1':'Seeing the answer can make it feel available. Remembering later requires producing it when the page, the teacher or the familiar cue is gone. That is why this bench tests both crews after a delay.',
@@ -27,10 +33,65 @@
   const button = (key,value,label,style='secondary',extra='') =>
     '<button type="button" class="button '+style+'" data-'+key+'="'+value+'" '+extra+'>'+label+'</button>';
 
-  function library() {
-    return '<section class="paper-library" id="research-library"><div class="section-heading"><h2>Inside the research</h2><p>Take the researcher’s seat. Make a prediction, inspect the evidence and design a follow-up.</p></div><div class="paper-grid">'+keys.map(key=>{
-      const lesson=lessons[key];
-      return button('reading',key,'<small>'+disciplines[key]+'</small><strong>'+lesson.title+'</strong><span>'+lesson.method+' →</span>','paper-tile');
+  // Each plate uses the same ink as its discipline. Draw once, even on repeated visits.
+  const repeat = (n,draw) => Array.from({length:n},(_,i)=>draw(i)).join('');
+  function plate(key) {
+    const line = (path,alpha=1,width=1) =>
+      `<path d="${path}" opacity="${alpha}" stroke-width="${width}"/>`;
+    const dot = (x,y,r=1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+    const arc = (x,y,w,h,angle) =>
+      `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" transform="rotate(${angle} ${x} ${y})"/>`;
+    let ink='';
+    switch (key) {
+      case 'psych':
+        ink=repeat(27,i=>line(`M-8 ${89+i} Q52 ${103-2*i} 110 ${60+i}
+          C188 ${-34+6*i} 196 ${140-i} 261 ${65-i}
+          S371 ${34+4*i} 410 ${41+1.7*i}`,.84-i*.019,.9));
+        ink+=line('M110 60V120M261 65V120M110 60H261',.35)+dot(110,60,3)+dot(261,65,3);
+        break;
+      case 'neuro': {
+        // Reproducible branching dendrites with a taper towards the tips.
+        const branch=(x,y,a,length,depth)=>{
+          const u=Math.round(x+length*Math.cos(a)), v=Math.round(y+length*.64*Math.sin(a));
+          const path=line(`M${x} ${y} Q${u} ${y} ${u} ${v}`,.45+depth*.09,.5+depth*depth*.13);
+          if (!depth) return path+dot(u,v,.9);
+          const turn=.38+.3*Math.sin(u+v);
+          return path+branch(u,v,a+turn,length*.67,depth-1)+branch(u,v,a-turn,length*.79,depth-1);
+        };
+        ink=repeat(8,i=>branch(220,64,i*.785+.28,52+12*Math.sin(i*3),4))+
+          dot(220,64,8)+arc(220,64,13,11,34)+arc(220,64,63,63,0);
+        break;
+      }
+      case 'ling':
+        ink=repeat(99,i=>{
+          const h=2+Math.pow(Math.sin(i*.14),2)*(12+36*Math.pow(Math.sin(i*.05),2))*Math.abs(Math.cos(i*1.61));
+          return line(`M${i*4+4} ${67-h}v${h*2}`,.8,1.6);
+        })+repeat(6,i=>line(`M0 67Q65 ${75+i} 96 67C160 ${-45+i*20} 190 ${188-i*22} 245 67S326 ${92-i*8} 400 67`,.55));
+        break;
+      case 'anthro':
+        ink=repeat(22,i=>arc(130+i*4,69,49+i*3,24+i*1.5,i*7-45));
+        break;
+      case 'phil':
+        ink=repeat(24,i=>arc(200,63,92,14+i*.95,i*7.5));
+        break;
+      case 'ai':
+        ink=repeat(4,i=>repeat(5,j=>repeat(5,k=>
+          line(`M${54+i*73} ${17+j*23}l73 ${(k-j)*23}`,.28))+
+          dot(54+i*73,17+j*23,3)+dot(346,17+j*23,3)));
+        break;
+    }
+    return '<svg class="plate" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor">'+ink+'</svg>';
+  }
+
+  const plates=Object.fromEntries(keys.map(key=>[key,plate(key)]));
+  function library(records) {
+    return '<section class="paper-library" id="research-library"><div class="section-heading"><h2>Inside the research</h2>'+
+      '<a href="#pathways">Explore the atlas ↓</a></div><div class="paper-grid">'+keys.map(key=>{
+      const lesson=lessons[key], record=records[key];
+      const color=window.AtlasChapters.find(ch=>ch.id===key).color;
+      const status=record?.checked?'Review design':record?.revealed?'Continue reading':lesson.method;
+      return button('reading',key,plates[key]+'<small>'+disciplines[key]+'</small><strong>'+lesson.title+
+        '</strong><span>'+status+' <b aria-hidden="true">→</b></span>','paper-tile','style="--lens:'+color+'"');
     }).join('')+'</div></section>';
   }
 

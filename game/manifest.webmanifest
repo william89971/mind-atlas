@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Mind Atlas · Field Station",
+  "name": "Mind Atlas · Academy of Inquiry",
   "short_name": "Mind Atlas",
-  "description": "Investigate 18 cognitive science cases and run the Signal Relay operation.",
+  "description": "Study cognitive science through guided inquiry, field investigations and research.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10121a",
-  "theme_color": "#10121a",
+  "background_color": "#faf9f3",
+  "theme_color": "#faf9f3",
   "lang": "en",
   "icons": [
     {"src":"icons/mind-192.png","sizes":"192x192","type":"image/png","purpose":"any"},

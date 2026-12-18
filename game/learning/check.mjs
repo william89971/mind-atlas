@@ -53,6 +53,15 @@ for (const [index, gap] of [3, 7, 14, 30, 30].entries()) {
   assert.equal(result.delayed, index + 1);
   assert.equal(result.dueAt - now, gap * day);
 }
+// Early practice can change the parity of attempts without changing the scheduled example.
+const initial = core.record(null, right, t0);
+const early = core.record(initial, {...right, variant:1}, t0+1000);
+const scheduled = core.nextVariant(early, early.dueAt);
+assert.equal(scheduled,1);
+const missed = core.record(early, {...wrong, variant:scheduled}, early.dueAt);
+assert.equal(core.nextVariant(missed, early.dueAt+1),0);
+assert.equal(core.nextVariant(missed, missed.dueAt),0);
+
 const lapse = result.dueAt;
 result = core.record(result, wrong, lapse);
 assert.equal(result.interval, 0);

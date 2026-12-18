@@ -10,21 +10,29 @@ const mobile=process.argv.includes('--webkit');
 const files=process.env.ATLAS_STATIC ? resolve(process.env.ATLAS_STATIC) : fileURLToPath(new URL('../game/',import.meta.url)).replace(/\/$/,'');
 const standalone=process.env.ATLAS_HTML;
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.css':'text/css','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
-const server=createServer(async(req,res)=>{
+const serve=async(req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   try { const file=resolve(files,'.'+(pathname==='/'?'/index.html':pathname));
     if(!file.startsWith(files+'/')) throw Error();
     res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');res.end(await readFile(file));
   } catch {res.statusCode=404;res.end();}
-});
-await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const url='http://127.0.0.1:'+server.address().port+'/';
+};
+async function listen() {
+  const server=createServer(serve);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  return server;
+}
+const stop=server=>new Promise(resolve=>server.close(resolve));
+const origin=server=>'http://127.0.0.1:'+server.address().port+'/';
+let server=await listen();
+const url=origin(server);
 let browser;
 try {
- browser=await (mobile?webkit:chromium).launch(mobile?{}:{channel:'chrome'});
+ const desktop = process.env.ATLAS_CHROMIUM ? {executablePath:process.env.ATLAS_CHROMIUM} : {channel:'chrome'};
+ browser=await (mobile?webkit:chromium).launch(mobile?{}:desktop);
  const size=mobile?{...devices['iPhone 13']}:{viewport:{width:1440,height:900}};
  const ctx=await browser.newContext(size), p=await ctx.newPage(), errors=[];
- p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
  p.setDefaultTimeout(15000);
  const click=selector=>p.locator(selector).first().click();
  const nav=id=>click('nav [data-ui="'+id+'"]');
@@ -39,7 +47,7 @@ try {
  const mode=mobile?'webkit':'chrome';
  const screenshot=async label=>{if(process.env.ATLAS_SHOTS) await p.screenshot({path:resolve(process.env.ATLAS_SHOTS,mode+'-'+label+'.png'),animations:'disabled'});};
  const started=Date.now();
- await p.goto(url);
+ await p.goto(url+'?field');
  await screenshot('arrival');
  await click('[data-arrive="2"]');
  const runButton=p.locator('[data-ga-action="study-0-standard"]');
@@ -48,6 +56,13 @@ try {
  await runButton.click();await p.locator('.data-result').waitFor();
  console.log('First observations in',Date.now()-started,'ms (automated); run control bottom',bounds.y+bounds.height);
  await click('[data-claim="2"]');assert.match(await p.locator('.reason').innerText(),/Revisit/);
+ await click('[data-test]');
+ const studyHeading=await p.locator('.laboratory h2').boundingBox();
+ assert(studyHeading.y>=0 && studyHeading.y+studyHeading.height<p.viewportSize().height-60,'Next study scrolled off screen');
+ assert.equal(await p.locator('.laboratory h2').evaluate(el=>el===document.activeElement),true);
+ await click('.case-status');
+ await click('[data-study-log="0"]');
+ assert.equal(await p.locator('#protocol').inputValue(),'0');
  await nav('journal');const note='Matched practice time <b>and cues</b>';
  await p.locator('textarea[data-note]').fill(note);await p.reload();
  assert.equal(await p.locator('textarea[data-note]').inputValue(),note);
@@ -79,9 +94,37 @@ try {
  await click('[data-ui="install"]');await p.locator('#install[open]').waitFor();await click('#install button');
  await p.evaluate(()=>navigator.serviceWorker.ready);
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
- await ctx.setOffline(true);await p.reload();await nav('home');await openConcept('neuro-1');
+ // Linux WebKit's offline switch blocks navigation before the service worker can respond.
+ // Shut down this origin and use a separate port for the fresh-browser checks.
+ if (mobile) {
+   const online=await listen();
+   await stop(server);
+   server=online;
+ } else await ctx.setOffline(true);
+ await p.evaluate(()=>history.replaceState(null,'','?source=home'));
+ const cached=await p.reload();
+ assert(cached.fromServiceWorker(),'Offline navigation must be served by the worker');
+ await nav('home');await openConcept('neuro-1');
  assert.equal(await p.locator('#protocol').inputValue(),'2');
- const used=await p.evaluate(()=>caches.keys());assert(used.some(name=>name==='mind-atlas-field-0.5.0'));
+ const used=await p.evaluate(()=>caches.keys());
+ assert(used.some(name=>name.startsWith('mind-atlas-field-')));
+ const pocket=await browser.newPage({viewport:{width:320,height:568},reducedMotion:'reduce'});
+ await pocket.goto(origin(server)+'?field');
+ const fits=async selector=>pocket.locator(selector).evaluate(el=>{
+   const rect=el.getBoundingClientRect();
+   return document.documentElement.scrollWidth<=innerWidth && rect.top>=0 && rect.bottom<=document.querySelector('.dock').getBoundingClientRect().top;
+ });
+ assert(await fits('[data-arrive="2"]'),'Opening prediction obscured');
+ await pocket.locator('[data-arrive="2"]').click();
+ assert(await fits('[data-ga-action=study-0-standard]'),'First run obscured on a small phone');
+ await pocket.locator('nav [data-ui=home]').click();
+ await pocket.locator('.by-discipline summary').click();
+ await pocket.locator('.by-discipline [data-concept=psych-3]').click();
+ await pocket.locator('.specimen [data-open=psych-3]').click();
+ await pocket.selectOption('#protocol','4');
+ await pocket.locator('.bench-detail summary').click();
+ assert.match(await pocket.locator('.bench-detail .caution').innerText(),/too few credits/);
+ await pocket.close();
  if(!mobile) {
    // Exhaustive browser sweep, rerendering each actual case and resetting its budget between independent trials.
    const sweep=await p.evaluate(()=>{
@@ -138,13 +181,18 @@ try {
      const faults=(await kernel()).state.relay.faults[i];
      if(i===0){const wrong=[0,1,2,3,4,5].find(k=>!faults.some(f=>f.upgrade===k));await click('[data-ga-action="kit-'+wrong+'"]');await click('[data-ga-action="kit-'+faults[0].upgrade+'"]');await click('[data-ga-action=dispatch]');await click('[data-ga-action=refit-shift]');}
      for(const f of faults)await click('[data-ga-action="kit-'+f.upgrade+'"]');
+     const before=(await kernel()).state.relay;
+     await nav('home');
+     if(i===1) {await openConcept('psych-1');await p.reload();await nav('home');}
+     await click('[data-open=relay]');
+     assert.deepEqual((await kernel()).state.relay,before,'Reopening Signal Relay must preserve the full shift');
      await click('[data-ga-action=dispatch]');await click('[data-ga-action=next-shift]');
    }
    assert.equal((await kernel()).state.screen,'ending');await click('[data-ga-action=return-map]');
  }
  // Recover a genuine legacy-shaped campaign record, then verify a second load is idempotent.
  const migration=await browser.newContext(size), old=await migration.newPage();
- await old.goto(url);
+ await old.goto(origin(server)+'?field');
  const oldDue=await old.evaluate(()=>{
    __GA__.step('open-neuro-1');__GA__.step('study-1-standard');
    const snapshot=__GA__.snapshot();
@@ -214,4 +262,4 @@ try {
  await fileCtx.close();
  }
  console.log(mode,'passed navigation, notebook, interruption, due review, packaged offline and responsive checks.');
-} finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
+} finally {await browser?.close();await stop(server);}

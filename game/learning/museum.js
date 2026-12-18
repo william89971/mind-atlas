@@ -1,5 +1,5 @@
 (() => {
-  const {byId, samePredictions} = window.AtlasField;
+  const {byId, samePredictions, evidenceCount, requiredContrasts, thresholds} = window.AtlasField;
   const {routes,cards} = window.AtlasCatalog;
   const concepts = window.AtlasLearning;
   const chapters = window.AtlasChapters;
@@ -37,14 +37,21 @@
       const stamps=milestones.filter(([,at])=>at).map(([label,at])=>'<li>'+label+' · '+date(at)+'</li>').join('');
       const resumed = ['lab','relay'].includes(s.screen) || s.mission?.outcome?.provisional;
       const fresh = !Object.keys(store.entries).length && !s.cleared.length && !review.recordOf('psych-1') && !resumed;
-      const hero=fresh ? '<section class="exhibit hero" data-ga-art-stage data-ga-world><div class="hero-copy"><span class="kicker">Opening experiment · Memory</span><h1>What survives<br><em>a week?</em></h1><p>Two crews practice for the same 30 minutes. Which will remember more seven days later?</p><div class="arrival">'+
-        ['One long session','About the same','Three short sessions'].map((l,i)=>btn('arrive',i,l)).join('')+'</div><small>Make a prediction to enter the lab, or <a href="#research-library">start with real research</a>.</small></div></section>' :
-        '<section class="exhibit hero" data-ga-art-stage data-ga-world><div class="hero-copy"><span class="kicker">Your field station</span><h1>Mind <em>Atlas</em></h1><p>'+
-        (resumed ? 'Your investigation is ready where you left it.' : due ? 'A concept you practiced is ready for a delayed check.' : 'Follow the next idea on your selected pathway.')+'</p><div class="actions">'+
-        (resumed ? btn('ui','resume','Resume '+(s.active ? byId[s.active].title : 'Signal Relay'),'primary') : due ? btn('transfer',due,'Recall '+title(due),'primary') : btn('open',next,'Investigate '+title(next),'primary'))+'</div></div></section>';
-      const node = (i,index) => btn('concept',i,'<span class="node-point" aria-hidden="true">'+(index+1)+'</span><span class="node-body"><small>'+chapters[byId[i].chapterIndex].name+'</small><strong>'+title(i)+'</strong><small>'+level(i)+'</small></span>',
+      const opening = '<span class="kicker">Opening experiment <i></i> Memory</span>'+
+        '<h1>What survives<br><em>a week?</em></h1>'+
+        '<p>Two crews each practice for 30 minutes. Which will remember more seven days later?</p>'+
+        '<div class="predict-label">Make your prediction</div><div class="arrival" role="group" aria-label="Predict which crew remembers more">'+
+        ['One long session','About the same','Three short sessions'].map((label,i)=>
+          btn('arrive',i,'<span class="timing" aria-hidden="true"><i></i><i></i><i></i></span>'+label)).join('')+'</div>';
+      const returning = '<span class="kicker">Your field station</span><h1>Mind <em>Atlas</em></h1><p>'+
+        (resumed ? 'Continue your investigation where you left off.' : due ? 'A concept you practiced is ready for a delayed check.' : 'Follow the next idea on your selected pathway.')+'</p><div class="actions">'+
+        (resumed ? btn('ui','resume','Resume '+(s.active ? byId[s.active].title : 'Signal Relay')+' →','primary') : due ? btn('transfer',due,'Recall '+title(due),'primary') : btn('open',next,'Investigate '+title(next)+' →','primary'))+'</div>';
+      const hero='<section class="exhibit hero" data-ga-art-stage data-ga-world><div class="hero-copy">'+
+        (fresh ? opening : returning)+'</div></section>';
+      const node = (i,index) => btn('concept',i,'<span class="node-point" aria-hidden="true">'+(index+1)+'</span><span class="node-body"><small>'+chapters[byId[i].chapterIndex].name+'</small><strong>'+title(i)+'</strong><small>'+(s.cleared.includes(i)?'✓ Cleared · ':'')+level(i)+'</small></span>',
         'route-node',' aria-pressed="'+(id===i)+'" style="--lens:'+chapters[byId[i].chapterIndex].color+'"');
-      return hero+window.AtlasTeaching.library()+'<section class="atlas-section"><header class="section-heading"><h2>Knowledge atlas</h2><p>Choose a question to follow through the six disciplines.</p></header><div class="route-tabs">'+
+      const course='<a class="pathway-link" href="study/"><span class="kicker">Study pathway</span><strong>Signal &amp; noise</strong><span>Explore perception, probability and decision-making in six lessons.</span><b>Open course ↗</b></a>';
+      return hero+course+window.AtlasTeaching.library(store.readings)+'<section class="atlas-section" id="pathways"><header class="section-heading"><h2>Knowledge atlas</h2><p>Choose a question to follow through the six disciplines.</p></header><div class="route-tabs">'+
         routes.map((r,i)=>btn('path',i,r[0],'route-tab',' aria-pressed="'+(path===i)+'"')).join('')+'</div>'+
         '<div class="atlas-layout"><section class="map-pane"><span class="kicker">Learning pathway</span><h3>'+pathName+'</h3><p>'+description+'</p><div class="route-map" aria-label="Concepts on this pathway">'+ids.map(node).join('')+'</div></section>'+
         '<article class="specimen" style="--lens:'+chap.color+'"><span class="kicker">'+chap.name+' · '+level(id)+'</span><h2>'+title(id)+'</h2><p>'+entry.question+'</p>'+btn('open',id,'Enter experiment →','primary')+
@@ -68,6 +75,19 @@
       const comparison='For A and B, '+leader+' predicts '+strongest+'. '+runner+' predicts '+alternative+'.';
       return {choices,answer,explanation,comparison};
     }
+    // Keep the cheapest remaining informative studies within reach, even on advanced cases.
+    function budgetAfter(entry,mission,index,extra=0) {
+      const test=entry.tests[index];
+      const left=mission.credits-test.cost-extra;
+      if (left<0) return 'Not enough credits. Choose a cheaper protocol or review your evidence.';
+      const needed=requiredContrasts(mission.difficulty)-evidenceCount(mission,entry)-Number(!samePredictions(test));
+      if (needed<=0) return '';
+      const costs=entry.tests.flatMap((other,i)=>i!==index && !samePredictions(other) &&
+        !mission.evidence.some(e=>e.index===i) ? [other.cost] : []).sort((a,b)=>a-b);
+      const reserve=costs.slice(0,needed).reduce((sum,cost)=>sum+cost,0);
+      return left<reserve || costs.length<needed ? 'This leaves too few credits to collect the required contrasts.' : '';
+    }
+
     function study(entry,mission,index,run,legal) {
       const t=entry.tests[index], res=mission.evidence.find(e=>e.index===index), log=run?.studies.find(e=>e.index===index);
       const pred=log?.pick, first=entry.id==='psych-1' && index===0;
@@ -76,11 +96,15 @@
       const arms='<div class="conditions">'+t.arms.map((a,i)=>'<div><b>'+('AB'[i])+'</b>'+a+'</div>').join('')+'</div>';
       let task='';
       if (!res) {
+        const warning=extra=>{
+          const message=budgetAfter(entry,mission,index,extra);
+          return message?'<p class="caution">'+message+'</p>':'';
+        };
         task=arms+'<p>'+t.method+'</p><span class="kicker">Your prediction · '+entry.metric+'</span><div class="modes">'+labels.map((l,i)=>btn('predict',i,l,'segment',' aria-pressed="'+(pred===i)+'"')).join('')+'</div><div class="actions">'+
-          runButton('standard',first?'Run the seven-day test →':'Run study →')+'</div><small>'+window.AtlasField.samples.standard+' simulated trials per condition · '+t.cost+' credit'+(t.cost===1?'':'s')+' · '+mission.credits+' available</small>'+
+          runButton('standard',first?'Run the seven-day test →':'Run study →')+'</div><small>'+window.AtlasField.samples.standard+' simulated trials per condition · '+t.cost+' credit'+(t.cost===1?'':'s')+' · '+mission.credits+' available</small>'+warning(0)+
           '<details class="bench-detail"><summary>Compare models and sample sizes</summary><p>These are illustrative event rates for A and B. Each candidate makes a different set of assumptions.</p>'+
           entry.models.map((m,i)=>'<p><b>'+m.name+'</b> · '+t.rates[i].map(x=>Math.round(x*100)+'%').join(' → ')+'<br>'+m.signature+'</p>').join('')+
-          runButton('extended','Run 36 trials per condition · '+(t.cost+1)+' credits')+'</details>';
+          runButton('extended','Run 36 trials per condition · '+(t.cost+1)+' credits')+warning(1)+'</details>';
       } else {
         const a=reading(entry,res), delta=(res.counts[1]-res.counts[0])/res.n;
         const observed=Math.abs(delta)<=.10?1:delta>0?2:0;
@@ -88,14 +112,22 @@
         const support=window.AtlasField.posterior(entry,mission.evidence);
         const [firstModel,secondModel]=[0,1,2].sort((a,b)=>support[b]-support[a]);
         const candidates=entry.tests.map((test,i)=>({i,gap:test.rates[firstModel].reduce((n,p,j)=>n+Math.abs(p-test.rates[secondModel][j]),0)/test.cost}))
-          .filter(({i})=>!samePredictions(entry.tests[i]) && legal.has('study-'+i+'-standard')).sort((a,b)=>b.gap-a.gap);
+          .filter(({i})=>!samePredictions(entry.tests[i]) && !budgetAfter(entry,mission,i) && legal.has('study-'+i+'-standard')).sort((a,b)=>b.gap-a.gap);
         const nextIndex=candidates[0]?.i ?? -1;
-        task='<div class="data-result" data-ga-feedback><span class="kicker">Simulated observations · '+entry.metric+'</span>'+t.arms.map((arm,i)=>'<div class="count-line"><span>'+arm+'</span><strong>'+res.counts[i]+' / '+res.n+'</strong><i style="--count:'+100*res.counts[i]/res.n+'%"></i></div>').join('')+
-          '<p>'+(Number.isInteger(pred)?'You predicted <b>'+labels[pred]+'</b>. ':'')+'Observed <b>'+labels[observed]+'</b>. “About equal” means a gap of at most ten percentage points in this display.</p>'+
+        const ready=evidenceCount(mission,entry)>=requiredContrasts(mission.difficulty) &&
+          support[firstModel]>=thresholds[mission.difficulty-1];
+        const board=btn('board',ready?'report':'evidence',ready?'Choose an intervention →':'Review evidence →',ready||nextIndex<0?'primary':'secondary');
+        const compare=nextIndex<0?'':btn('test',nextIndex,'Compare models · '+entry.tests[nextIndex].title+' →',ready?'secondary':'primary');
+        const verdict=!Number.isInteger(pred) ? 'Observed' : pred===observed ? 'Prediction matched' : 'Different from your prediction';
+        task='<div class="data-result" data-ga-feedback><span class="kicker">Simulated observations · '+entry.metric+'</span>'+t.arms.map((arm,i)=>'<div class="count-line"><span><b>'+('AB'[i])+'</b> '+arm+'</span><strong>'+res.counts[i]+' / '+res.n+' · '+Math.round(100*res.counts[i]/res.n)+'%</strong><i style="--count:'+100*res.counts[i]/res.n+'%"></i></div>').join('')+
+          '<div class="comparison"><strong>'+verdict+'</strong><span>'+(Number.isInteger(pred)?'You chose '+labels[pred]+' · ':'')+'Observed '+labels[observed]+'</span></div>'+
+          '<small>“About equal” means a gap of 10 percentage points or less.</small>'+
           '<p>'+a.comparison+'</p><div class="concept-lesson"><span class="kicker">The idea behind the experiment</span><h3>'+title(entry.id)+'</h3><p>'+window.AtlasTeaching.ideas[entry.id]+'</p></div>'+
           '<h3>What do these counts support?</h3><div class="claim-list">'+[0,1,2].map(i=>{const k=(i+index+entry.chapterIndex)%3;return btn('claim',k,a.choices[k],'choice',' aria-pressed="'+(explanation===k)+'"')}).join('')+'</div>'+
-          (Number.isInteger(explanation)?'<div class="reason" role="status"><strong>'+(explanation===a.answer?'Supported by these counts':'Revisit that interpretation')+'</strong><p>'+a.explanation+'</p><p>Controlled comparison · '+t.method+'</p>'+noteBox+'</div>'+
-          '<div class="actions">'+(nextIndex>=0?btn('test',nextIndex,'Compare the leading models →','primary'):'')+btn('transfer',entry.id,'Apply the idea →')+btn('reading',chapters[entry.chapterIndex].id,'Inside the research →')+'</div>':'')+'</div>';
+          (Number.isInteger(explanation)?'<div class="reason '+(explanation===a.answer?'right':'miss')+'" role="status"><strong>'+(explanation===a.answer?'Supported by these counts':'Revisit that interpretation')+'</strong><p>'+a.explanation+'</p><p>'+t.lesson+'</p>'+noteBox+'</div>'+
+          '<p class="next-step">'+(ready?'You have enough evidence to file a report. Choose the intervention that fits your findings.' :
+            nextIndex>=0?'Test another prediction. The suggested study compares '+entry.models[firstModel].name+' and '+entry.models[secondModel].name+'.' :
+            'Check the evidence board before filing your report.')+'</p><div class="actions">'+(ready?board+compare:compare+board)+btn('transfer',entry.id,'Apply the idea →')+btn('reading',chapters[entry.chapterIndex].id,'Inside the research →')+'</div>':'')+'</div>';
       }
       return '<section class="panel laboratory" data-ga-world><span class="kicker">'+(res?'Interpret the evidence':'Prediction & experiment')+'</span><h2>'+t.title+'</h2>'+task+'</section>';
     }

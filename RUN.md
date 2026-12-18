@@ -4,7 +4,7 @@ Mind Atlas is an English-language cognitive science campaign with 18 seeded inve
 
 ## Run
 
-Serve the contents of `game/` from a static HTTPS host. Open the URL in Safari on iPhone, use **Share → Add to Home Screen**, turn on **Open as Web App** if shown, and add it. Launch the app once while online so it can cache the campaign. Progress saves on that device.
+Serve the contents of `game/` from a static HTTPS host. The root opens the Academy. Choose Field Station or append `?field` to enter the campaign. A standalone file retains the field entry. Open the URL in Safari on iPhone, use **Share → Add to Home Screen**, turn on **Open as Web App** if shown, and add it. Launch the app once while online so it can cache the campaign. Progress saves on that device.
 
 From the Game-Anything checkout, run `node harness/cli/ga.mjs serve /absolute/path/to/mind-atlas-field` for local play. This package uses Game-Anything's browser and headless kernel from commit `7c16186727f937c0a5867d16f800a1b27e39d1a5`.
 
@@ -37,7 +37,7 @@ ga verify . --only launch,render,spec,env --trusted-package
 
 The Game-Anything launch, render, eight requirements, and environment suites passed. Twelve environment tasks covered three difficulties, the difficulty-window and hidden-state checks passed, and the browser and headless engines matched for 40 steps. The separate evidence-aware policy cleared 532 of 540 trials. A random policy cleared 123. Scrambling the experimental signal reduced the informed policy to 173 clears. These are simulation checks.
 
-With Playwright installed and a local Chrome or Playwright WebKit available, run `node agents/browser-check.mjs` and `node agents/browser-check.mjs --webkit`. The script serves only on loopback. Optionally set `ATLAS_STATIC` to an extracted web-app package, `ATLAS_HTML` to the standalone file, and `ATLAS_PLAYWRIGHT` to a Playwright module path. Set `ATLAS_SHOTS` to an existing directory to save screenshots. The suite covers actual controls, all study protocols and sample sizes, both transfer scenarios per concept, interrupted work, legacy saves, offline use, and the finale.
+With Playwright installed and a local Chrome or Playwright WebKit available, run `node agents/browser-check.mjs` and `node agents/browser-check.mjs --webkit`. The script serves only on loopback. Set `ATLAS_CHROMIUM` to a Chromium executable path to use it in place of Google Chrome. The Chromium suite uses offline emulation. The WebKit suite stops the test server and checks that the service worker handles the reload. Optionally set `ATLAS_STATIC` to an extracted web-app package, `ATLAS_HTML` to the standalone file, and `ATLAS_PLAYWRIGHT` to a Playwright module path. Set `ATLAS_SHOTS` to an existing directory to save screenshots. The suite covers actual controls, all study protocols and sample sizes, both transfer scenarios per concept, interrupted work, legacy saves, offline use, and the finale.
 
 ## Inside the research
 
