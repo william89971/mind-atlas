@@ -1,5 +1,9 @@
 # Teaching philosophy
 
+## Written reasoning and changed cases
+
+Ask for a forecast before a contrast. Offer the worked derivation and explicitly teach any missing prerequisite. A failed practice calculation shows the explanation, followed by a fresh attempt. In the [seminars](COMPLETION-015.md) ask learners to identify what their model would get wrong and compare against the repair. Follow with a different written problem after seven days. The waiting period is a scheduling convention. Confidence, familiarity, assistance and reopening belong beside the response. When the problem is locked, offer procedural help. Readers should document their objections and look for a defensible revision before drawing conclusions about understanding.
+
 Mind Atlas teaches people to reach conclusions they can justify, test and revise. A learner should eventually be able to reason scientifically, mathematically, computationally and philosophically when nobody has supplied the method or the answer.
 
 Combine rigorous direct instruction with Socratic questioning, guided discovery, scientific inquiry and learning through experience. Apply these principles wherever learners make decisions, from a reading prompt or a line of code to a laboratory investigation or a research defense. A lesson can be Socratic without a conversation or a dedicated tutoring feature.

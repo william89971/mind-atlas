@@ -14,18 +14,19 @@
         return label(115+211*j,21,(j?'┄ ':'━ ')+name,col)+'<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+(j?'5 4':'none')+'" points="'+rows.map(r=>X(r[0])+','+Y(r[j+1])).join(' ')+'"/>';
       }).join('')+label(65,205,round(start))+label(237,205,xname)+label(411,205,round(end))+'</svg>';
   }
-  function register(id,title,pillar,ref,controls,limit,headers,fn,labels,describe,extra) {
-    function run(p) {
+  function register(id,title,pillar,ref,controls,limit,headers,fn,labels,describe,extra,legacy) {
+    function checked(p,compute) {
       for(const [k,[,min,max,step]] of Object.entries(controls)) {
         const v=p[k],i=(v-min)/step;
         if(!Number.isFinite(v)||v<min||v>max||Math.abs(Math.round(i)-i)>1e-6) throw RangeError(k);
       }
-      const r=fn(p);
+      const r=compute(p);
       if(!r.rows.every(a=>a.every(Number.isFinite))) throw RangeError('Unstable trajectory');
       return r;
     }
-    labs[id]={title,pillar,ref,controls,limit,run,summary:describe,csv:headers.join(','),plot:true,
+    labs[id]={title,pillar,ref,controls,limit,run:p=>checked(p,fn),summary:describe,csv:headers.join(','),plot:true,
       figure:(p,r)=>(extra?extra(r,p):'')+plot(r.rows,headers[0],labels)+'<details><summary>Read values and units</summary>'+Retention.table(headers,r.rows)+'</details>'};
+    if(legacy) labs[id].legacyRun=p=>checked(p,legacy);
   }
   register('curve','Reading a changing rate','Calculus','calculus',{
     a:['Initial rate · events/s',2,20,1,10],b:['Acceleration term · events/s³',0,4,.25,1],t:['Tangent time · s',0,4,.25,2],h:['Forward step · s',.05,1,.05,.5]},
@@ -72,8 +73,13 @@
     },['Hebb length','Oja length'],r=>'Final weight lengths '+r.rows.at(-1).slice(1,3).map(round).join(' vs '));
   const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
   const variance=xs=>{const m=mean(xs);return xs.reduce((s,x)=>s+(x-m)**2,0)/(xs.length-1);};
-  function diffusion({drift,bound,noise,n,seed}) {
+  function diffusion({drift,bound,noise,n,seed},legacy=false) {
     const uniform=random(seed),trials=[],dt=.01;
+    // A noiseless step is an integer number of thousandths of evidence.
+    // Repeated addition used to miss exact crossings, even at the deadline.
+    // Keep drawing innovations on every tick for paired trials and legacy replay.
+    const exact=noise===0&&!legacy;
+    const step=Math.round(10*drift),threshold=exact?Math.round(10*bound)/10:bound;
     let rows=[];
     for(let i=0;i<n;i++) {
       let x=0,choice=0,t=0;
@@ -82,8 +88,9 @@
         const z=Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
         if(!choice) {
           t=j*dt;
-          x+=drift*dt+noise*Math.sqrt(dt)*z;
-          choice=x>=bound?1:x<=-bound?-1:0;
+          if(exact)x=step*j/1000;
+          else x+=drift*dt+noise*Math.sqrt(dt)*z;
+          choice=x>=threshold?1:x<=-threshold?-1:0;
           if(!i) rows.push([t,x,drift*t]);
         }
       }
@@ -94,7 +101,7 @@
   register('diffusion','Evidence to a decision','Cognitive psychology','diffusionpaper',{
     drift:['Drift · units/s',-2,2,.1,.6],bound:['Boundary magnitude',.2,2,.1,1],noise:['Noise · units/√s',0,2,.1,1],n:['Trials',20,400,20,100],seed:['Seed',1,1000,1,42]},
     'Gaussian drift diffusion from zero, 10 ms steps, symmetric bounds, 3 s deadline. The first trial is shown with unbounded noiseless drift. Grid crossings bias latency upward. Timeouts count as 3 s and never as upper choices.',
-    ['seconds','trial_one','free_drift'],diffusion,['First path','Free drift'],r=>'Upper by deadline '+round(r.upper)+' · mean capped time '+round(r.rt)+' s · '+r.timeout+' timeouts');
+    ['seconds','trial_one','free_drift'],diffusion,['First path','Free drift'],r=>'Upper by deadline '+round(r.upper)+' · mean capped time '+round(r.rt)+' s · '+r.timeout+' timeouts',undefined,p=>diffusion(p,true));
   register('strata','The composition of a sample','Causal inference','design',{
     a:pct('Experienced among trained',20),b:pct('Experienced among controls',80),low:['Novice control success · %',10,40,5,30],high:['Experienced control success · %',50,85,5,70],gain:['Training gain · points',-10,15,5,10]},
     'Imaginary binary responses. Both strata share an additive training gain. Solid sweeps the trained group mix with fixed controls. Dashed standardizes both groups to the same mix. Causal interpretation requires comparability within strata and support in both conditions.',

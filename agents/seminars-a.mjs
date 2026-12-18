@@ -253,3 +253,63 @@ for(const [name,total,errors] of [['Peirce',1125,332],['Jastrow',1975,451]]) {
 }
 assert(97/504>12/196&&97/504<340/1123);
 console.log('Internal calculation review · 96 market cases, all equal-size integer budgets, six covariance matrices and both exercise tables passed.');
+
+// Second-reader verification of the deferred comparisons and added defenses.
+function visible(passage,...parts) {
+  for (const x of parts) assert(passage.includes(String(x)),'Expected reader comparison '+x);
+}
+for(const id of ['signal','estimation','informationlab','decisions','inferences']) {
+  const {project,followup,rubric}=courses[id];
+  assert(followup.trim() && !project.includes(followup));
+  assert(rubric.trim());
+}
+assert(!courses.informationlab.project.includes('(3,5,12)'));
+assert(!courses.decisions.project.includes('(16,4)'));
+assert(!courses.decisions.project.includes('p = .8 then .4'));
+assert(!units.reconstruct.investigate.includes('.168'));
+
+// Binomial dimensions and held-out losses checked via the probability of
+// the entire ordered label sequence.
+for(const [n,m] of [[706,270],[1123,340]]) {
+  const labels=Array.from({length:n},(_,i)=>Number(i>=m));
+  const se=Math.sqrt(variance(labels)/n);
+  visible(courses.signal.rubric,(n-m)+'/'+n,se.toFixed(4).slice(1));
+}
+const meanPenalty=(pred,truth)=>-Math.log(truth.reduce((prod,y)=>prod*(y?pred:1-pred),1))/truth.length;
+const logistic=w=>Math.exp(w)/(1+Math.exp(w));
+visible(courses.signal.rubric,meanPenalty(logistic(.2),[1,0]).toFixed(3).slice(1));
+keyed('learning','solution',meanPenalty(.75,[1,1,1,0]),3);
+keyed('learning','standard',meanPenalty(logistic(.4),[1,0]),3);
+close(.8-(-.5),1.1-(-.2));
+close(.4-(-.8),.1-(-1.1));
+visible(units.criterion.standard,'−1.1','1.2');
+const labValues=[.6,.1],labs=labValues.flatMap((x,i)=>Array(i?80:20).fill(x));
+close(avg(labValues),.35);
+close(avg(labs),.2);
+const complete=Array.from({length:121},(_,i)=>(sum(labs)-60+i)/110);
+close(Math.min(...complete),-40/110);
+close(Math.max(...complete),80/110);
+visible(courses.estimation.rubric,'−40/110','80/110',(2/2**5).toFixed(4).slice(1));
+const trainCorpus=[[12,6,2],[2,6,12]],validationCorpus=[[3,5,12],[12,5,3]];
+const choose=(matrix,col)=>Number(matrix[0][col]<matrix[1][col]);
+const correct=(fitting,cases)=>sum(cases[0].map((_,j)=>cases[choose(fitting,j)][j]));
+assert.deepEqual([correct(trainCorpus,trainCorpus),correct(trainCorpus,validationCorpus),correct(validationCorpus,validationCorpus)],[30,11,29]);
+visible(courses.informationlab.rubric,'= 30','= 11','29/40',bits(trainCorpus).toFixed(3).slice(1),bits(validationCorpus).toFixed(3).slice(1));
+const tickCounts=[6,3,1],ticks=tickCounts.flatMap((n,j)=>Array(n).fill(Math.min(j+1,2)));
+close(avg(ticks),1.4);
+keyed('censoring','solution',avg(ticks),1);
+for(const y of probabilities(...best))visible(courses.decisions.rubric,y*80);
+visible(courses.decisions.rubric,'−61.678','−58.327');
+const quantile=(xs,p)=>xs.toSorted((a,b)=>a-b)[Math.ceil(p*xs.length)-1];
+const means=[.4,.24,.6,.52,.48,.32,.68,.36,.56,.44];
+for(const p of [.1,.9])keyed('resampling','solution',quantile(means,p),2);
+const hits=score[1][1],falseNegative=score[0][1],total=sum(score.flat());
+assert.equal(hits+score[0][0],568);
+assert.equal(hits+falseNegative,549);
+assert.equal(total,649);
+const diffuse=added=>hits/sum(score[1])-(falseNegative+added)/(sum(score[0])+20);
+const risksByCompletion=Array.from({length:21},(_,i)=>diffuse(i));
+for(const contrast of [hits/sum(score[1])-falseNegative/sum(score[0]),Math.min(...risksByCompletion),Math.max(...risksByCompletion)]) {
+  visible(courses.inferences.rubric,contrast.toFixed(3).slice(1));
+}
+console.log('Second review · revised written keys, empirical sensitivity calculations and deferred project exemplars passed.');

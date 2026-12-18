@@ -1,4 +1,7 @@
 globalThis.CourseReadings={
+  "external15": ["Jonathan Gruber · MIT 14.01, Externalities", "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-24-externalities/"],
+  "auction15": ["Ben Polak · Yale ECON 159, Asymmetric Information, Auctions and the Winner’s Curse", "https://oyc.yale.edu/economics/econ-159/lecture-24"],
+  "coverage15": ["Adhikari, DeNero and Wagner · Computational and Inferential Thinking §13.3", "https://inferentialthinking.com/chapters/13/3/confidence-intervals/index.html"],
   "rest14": ["John H. Byrne · Resting Potentials and Action Potentials", "https://nba.uth.tmc.edu/neuroscience/m/s1/chapter01.html"],
   "network14": ["Google · Neural networks, nodes and hidden layers", "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"],
   "attention14": ["Frances Friedrich · Attention", "https://nobaproject.com/modules/attention"],

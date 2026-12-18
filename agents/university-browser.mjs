@@ -67,6 +67,11 @@ try{
   await el('#pack-reader summary').click();
   assert.equal(await page.locator('#pack-reader tbody tr').count(),8);
   await pack('markets','verified and saved');
+  await pack('psychophysics','verified and saved');
+  await el('#pack-reader summary').click();
+  assert.equal(await page.locator('#pack-reader tbody tr').count(),7);
+  await el('[data-note=analysis-v1-psychophysics]').fill('A held-out prediction');
+  await audit('evidence');
   await go('course/signal');
   await el('a[href="#research/signal"]').click();
   await page.waitForSelector('main[data-page=research]');
@@ -111,6 +116,9 @@ try{
   await submit('assisted');
   assert.match(await el('main').innerText(),/Practice · reopened/);
   await audit('defense');
+  await go('review');
+  await page.waitForSelector('.uni-records');
+  await audit('review');
   await go('school/economics');
   await el('[data-model] button').click();
   assert.match(await el('#observations').innerText(),/prediction/);
@@ -151,7 +159,30 @@ try{
   assert.match(await el('main').innerText(),/Reported independent/);
   await go('pathway/decision');
   await page.fill('[data-note=hypothesis-v1-decision]','A rival explanation.');
+  await el('#policy button').click();
+  assert.match(await el('#policy-result').innerText(),/Expected savings · 145/);
+  await el('#policy-0').fill('1');
+  await el('#policy button').click();
+  assert.match(await el('#policy-result').innerText(),/Expected savings · -51/);
   await audit('decision');
+  await go('lab/diffusion');
+  await el('[data-note=hyp-diffusion]').fill('A noiseless crossing exactly at the deadline.');
+  await page.evaluate(()=>{
+    for(const [key,v] of Object.entries({drift:.5,noise:0,bound:1.5})){
+      const input=document.querySelector('[data-param="'+key+'"]');
+      input.value=v;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+  });
+  await el('[data-action=record]').click();
+  assert.match(await el('#record-status').innerText(),/Rounding changed/);
+  for(const [id,earlier] of [['csv-0',false],['oldcsv-0',true]]){
+    const pending=page.waitForEvent('download');
+    await el('[data-action="'+id+'"]').click();
+    const attachment=await pending;
+    const csv=await readFile(await attachment.path(),'utf8');
+    assert.equal(+csv.trim().split('\n').at(-1).split(',')[1]===1.5,!earlier);
+  }
   await go('preparation');
   await page.setViewportSize({width:320,height:780});
   // Run all sections through real hash navigation and read the resulting text.

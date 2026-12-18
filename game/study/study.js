@@ -128,11 +128,21 @@
     }).join('')+'</div>';
   }
   const settings=p=>Object.entries(p).map(([k,v])=>k+'='+v).join(', ');
-  const describe=r=>summary(r.lab,labs[r.lab].run(r.params));
+  // Saved lab runs store settings. No timestamp reliably identifies the old algorithm.
+  const compareLegacy=r=>r.lab==='diffusion'&&r.params.noise===0;
+  const describe=r=>{
+    const current=summary(r.lab,labs[r.lab].run(r.params));
+    if(!compareLegacy(r))return current;
+    const old=summary(r.lab,labs[r.lab].legacyRun(r.params));
+    return 'Exact grid · '+current+' · Earlier floating-point replay · '+old+
+      (old===current?'':' · Rounding changed a boundary crossing. The saved settings do not identify the original algorithm.');
+  };
+  const csvTools=(r,i)=>(labs[r.lab].run(r.params).rows?button('csv-'+i,compareLegacy(r)?'Current CSV':'Export CSV'):'')+
+    (compareLegacy(r)?button('oldcsv-'+i,'Earlier algorithm · CSV'):'');
   function history() {
     const runs=data.runs.map((r,i)=>({...r,i})).filter(r=>r.lab===lab&&(!unit||unit.id===r.unit));
     return runs.slice(-4).reverse().map(r=>'<article class="run"><b>Run '+(r.i+1)+' · '+esc(describe(r))+'</b><p>'+esc(settings(r.params))+'</p>'+
-      '<small>'+esc(r.prediction)+'</small><div class="actions">'+button('restore-'+r.i,'Replay')+(labs[lab].run(r.params).rows?button('csv-'+r.i,'Export CSV'):'')+'</div></article>').join('')||'<p>No saved runs here yet. Changes preview immediately. Record two settings to compare.</p>';
+      '<small>'+esc(r.prediction)+'</small><div class="actions">'+button('restore-'+r.i,'Replay')+csvTools(r,r.i)+'</div></article>').join('')||'<p>No saved runs here yet. Changes preview immediately. Record two settings to compare.</p>';
   }
   const isPlotted=k=>labs[k].plot||['retention','replay','membrane','junction','grammar','transmit','selection','policy','sound','xor'].includes(k);
   function renderLab() {
@@ -360,8 +370,8 @@
       if(store?.rollback()) rollback='<p>The first pre-upgrade Study file remains on this device. Use that copy with its original app. Later work stays in your current backup.</p>'+button('rollback','Download pre-upgrade JSON');
     } catch {warning.hidden=false;}
     return title('Local archive','Research notebook','Review your evidence and save a copy before clearing this browser. The field station has its own notebook and separate saved progress.')+
-      '<div class="actions">'+link('transcript','View transcript →','btn')+link('today','Today →')+'</div><div class="layout"><div>'+box('Written work',Object.entries(data.notes).filter(([k,v])=>v.trim()&&visibleNote(k)).map(([k,v])=>details(k.replaceAll('-',' '),field(k,'Edit note',5))).join('')||'<p>Predictions, critiques and project drafts will appear here as you write.</p>')+
-      box('Run log',data.runs.map((r,i)=>details('#'+(i+1)+' · '+labs[r.lab].title+' · '+date(r.at),'<p>'+esc(r.prediction)+'</p><p>'+esc(settings(r.params))+'</p><p>'+esc(describe(r))+'</p>'+button('restore-'+i,'Replay in lab')+(labs[r.lab].run(r.params).rows?button('csv-'+i,'Export CSV'):''))).reverse().join('')||'<p>Record a run in a lesson or lab.</p>')+
+      '<div class="actions">'+link('review','Reader review →','btn')+link('transcript','View transcript →','btn')+link('today','Today →')+'</div><div class="layout"><div>'+box('Written work',Object.entries(data.notes).filter(([k,v])=>v.trim()&&visibleNote(k)).map(([k,v])=>details(k.replaceAll('-',' '),field(k,'Edit note',5))).join('')||'<p>Predictions, critiques and project drafts will appear here as you write.</p>')+
+      box('Run log',data.runs.map((r,i)=>details('#'+(i+1)+' · '+labs[r.lab].title+' · '+date(r.at),'<p>'+esc(r.prediction)+'</p><p>'+esc(settings(r.params))+'</p><p>'+esc(describe(r))+'</p>'+button('restore-'+i,'Replay in lab')+csvTools(r,i))).reverse().join('')||'<p>Record a run in a lesson or lab.</p>')+
       box('Calculation history',units.map(u=>{
         const s=progress(data,u);
         return '<p>'+link('unit/'+u.id,u.title)+' · '+s.status+(s.due?' · '+date(s.due):'')+'</p>';
@@ -378,7 +388,7 @@
     if(el('mentor').open)el('mentor').close();
     const [route,k,c,section]=location.hash.slice(1).split('/');
     const pages={
-      specialize:()=>specialization.view(k),schools:university.schools,preparation:university.prep,school:()=>university.school(k),
+      review:university.review,specialize:()=>specialization.view(k),schools:university.schools,preparation:university.prep,school:()=>university.school(k),
       research:()=>university.coursePage(k),reading:()=>university.reading(k),response:()=>university.response(k,c),
       pathway:()=>university.pathway(k),downloads:university.downloads,
       defense:()=>faculty.defense(k),academy:inquiry.home,inquiry:()=>inquiry.read(k),trial:()=>inquiry.trial(k),paths:mentor.paths,work:()=>depth.view(k,c,section),standards:depth.standards,campus:campus.campus,program:campus.program,contribute:campus.contribute,challenge:campus.challenge,profile:()=>campus.profile(k),coverage:campus.coverage,bench:bench.view,compute:()=>compute.view(k,c),practicum:()=>Practicum.render(k,ui),today:()=>daily.today()+university.queue(),catalog:daily.catalog,questions:daily.questions,transcript:daily.transcript,milestone:()=>daily.milestone(k),...Object.fromEntries(Object.entries(academy).map(([name,fn])=>[name,()=>fn(k)])),builder:()=>Builder.render(k,ui,assignment),recall:()=>Recall.render(data.recalls,ui),search:()=>SearchStudy.render(data.searches,button,esc),course:overview,unit:lesson,lab:labPage,exam,library,paper,code:codePage,project,notebook};
@@ -392,7 +402,7 @@
     lab=unit?.lab||(page==='work'&&Object.hasOwn(Workshops,k)?Workshops[k].lab:selection(labs,k));
     params={...(data.params[lab]||defaults(lab))};
     if(unit&&(data.notes.resume!==unit.id||!text('seen-'+unit.id))) {data.notes['seen-'+unit.id]='opened';data.notes.resume=unit.id;save();}
-    const active=({specialize:'catalog',research:'catalog',reading:'catalog',response:'catalog',schools:'catalog',school:'catalog',pathway:'catalog',defense:'catalog',paths:'catalog',work:'campus',standards:'campus',program:'today',challenge:'campus',coverage:'campus',contribute:'campus',profile:'today',bench:'lab',compute:'code',practicum:'catalog',course:'catalog',questions:'catalog',milestone:'catalog',transcript:'today',guide:'today',assessment:'today',check:'today',history:'atlas',seminar:'seminar',inquiry:'academy',trial:'academy',builder:'project',recall:'lab',search:'lab',unit:'catalog',exam:'catalog',paper:'library'})[page]||page;
+    const active=({review:'today',specialize:'catalog',research:'catalog',reading:'catalog',response:'catalog',schools:'catalog',school:'catalog',pathway:'catalog',defense:'catalog',paths:'catalog',work:'campus',standards:'campus',program:'today',challenge:'campus',coverage:'campus',contribute:'campus',profile:'today',bench:'lab',compute:'code',practicum:'catalog',course:'catalog',questions:'catalog',milestone:'catalog',transcript:'today',guide:'today',assessment:'today',check:'today',history:'atlas',seminar:'seminar',inquiry:'academy',trial:'academy',builder:'project',recall:'lab',search:'lab',unit:'catalog',exam:'catalog',paper:'library'})[page]||page;
     nav.innerHTML=['academy','catalog','lab','atlas','seminar','today'].map(k=>'<a href="#'+k+'"'+(active===k?' aria-current="page"':'')+'>'+({academy:'Academy',catalog:'Courses',lab:'Labs',atlas:'Knowledge Atlas',seminar:'Seminar',today:'My study'}[k])+'</a>').join('');
     main.dataset.page=page;
     // Do not expose a new form just because the previous answer was submitted.
@@ -627,6 +637,7 @@
       if(!Builder.valid(a)) {el('assignment-status').textContent='Enter a question and two distinct settings within range.';return;}
       download('assignment.json',JSON.stringify(a,null,2),'application/json');return;
     }
+    if(action==='case-report')download('written-assessments.txt',university.report(),'text/plain');
     if(action==='figure') download(lab+'.svg',el('plot').querySelector('svg').outerHTML,'image/svg+xml');
     if(action.startsWith('recallcsv-')) download('recall.csv',Recall.csv(data.recalls[Number(action.slice(10))]),'text/csv');
     if(action==='yes'||action==='no') {
@@ -655,6 +666,13 @@
       data.params[r.lab]={...r.params}; save();
       if(page==='notebook') location.hash='lab/'+r.lab;
       else {params={...r.params};updateControls();el('controls').scrollIntoView();}
+    }
+    if(action.startsWith('oldcsv-')){
+      const i=Number(action.slice(7)),r=data.runs[i];
+      if(r&&compareLegacy(r)){
+        const model=labs[r.lab];
+        download('run-'+(i+1)+'-earlier.csv',model.csv+'\n'+model.legacyRun(r.params).rows.map(x=>x.join(',')).join('\n'),'text/csv');
+      }
     }
     if(action.startsWith('csv-')) {
       const r=data.runs[Number(action.slice(4))];

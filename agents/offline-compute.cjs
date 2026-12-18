@@ -40,7 +40,11 @@ const server=http.createServer((req,res)=>{
    await ctx.setOffline(true);
    await change('compute/python');await run('python');
    await change('compute/science');assert.equal(await run('science'),online);
-   for(const [key,pattern] of Object.entries({samples:/Seconds 0\.5/,selectrt:/Eligible 3/,contracts:/Rate 0\.75/,tally:/Transitions .* 3/,arrays:/Loss 0\.52265625/,areas:/Ratio 4/,grades:/649 0\.5069337.*1\.820756[^\n]*\nSensitivity 634 0\.686119/,recording:/280\.6299.*2501\.687/,updating:/Final prediction 0\.1875/,alarms:/None/,neuro:/shortfall/,psych:/Two-sided p/,computation:/Max update error/,mind:/Reverse countermodels 0/,language:/0.3333/,culture:/RMS discrepancy/,readout:/Decoded degrees 45/,shrink:/Stationary weights/,reconstruct:/Maximum disagreement/,resampling:/Whole-person target/,backdoor:/Equal strata/,habituate:/Peak contrast/,boundaries:/Conditional rows/,inheritance:/One-step check/})){
+   for(const [key,pattern] of Object.entries({
+     incidence:/Fee and daily surplus 10 90\.0/,
+     equilibrium:/Regrets \[0\.0, 0\.25\]\nEquilibrium \(0, 1\)\nEquilibrium \(1, 1\)\nEquilibrium \(1, 2\)/,
+     coverage:/Adjusted coverage [^\n]*\nMaximum simulation SE 0\.00790569/,
+     samples:/Seconds 0\.5/,selectrt:/Eligible 3/,contracts:/Rate 0\.75/,tally:/Transitions .* 3/,arrays:/Loss 0\.52265625/,areas:/Ratio 4/,grades:/649 0\.5069337.*1\.820756[^\n]*\nSensitivity 634 0\.686119/,recording:/280\.6299.*2501\.687/,updating:/Final prediction 0\.1875/,alarms:/None/,neuro:/shortfall/,psych:/Two-sided p/,computation:/Max update error/,mind:/Reverse countermodels 0/,language:/0.3333/,culture:/RMS discrepancy/,readout:/Decoded degrees 45/,shrink:/Stationary weights/,reconstruct:/Maximum disagreement/,resampling:/Whole-person target/,backdoor:/Equal strata/,habituate:/Peak contrast/,boundaries:/Conditional rows/,inheritance:/One-step check/})){
      if(key==='psych'){
        await change('work/psych/lab');
        await p.fill('[data-note=hyp-conflict]','Order inflates the estimate.');

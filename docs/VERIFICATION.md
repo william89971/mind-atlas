@@ -1,5 +1,24 @@
 # Verification record
 
+## 0.15.0 · University development checkpoint
+
+Internal verification on 18 December 2026 by workspace clock. Linux, Node 24.22.3, Playwright 1.62.1, Chromium 151, WebKit 26.5, Firefox 153 and axe-core 4.10.3. Runs use isolated origins, synthetic entries and simulated elapsed time. See [the dated log](execution.jsonl) for the sequence of tests and corrections. The evidence describes tested behaviors on a development branch. No production, independent peer-review or learner-outcome claim follows.
+
+| Check | Result and limits |
+| --- | --- |
+| Frozen baseline | The 181 files matched the archived manifest. The supplied diagnostic reproduced all three defects. [Historical forms](EXAM-HISTORY.md) and [misconception and exposure tests](DIAGNOSTICS.md) include before and after evidence. |
+| `node agents/upgrade-015.cjs /path/to/baseline/game` | Chromium worker transition from the original 0.14 source preserved the study snapshot, run history and notes. Pre-upgrade copies and interrupted installs are separate from the academic form archive. |
+| `agents/exam-browser.mjs` and `agents/diagnostic-browser.mjs` | All three engines passed the migration and diagnostic exercises. [Independent numerical references](DIAGNOSTIC-REVIEW.md) are internal checks. Remaining risks include familiarity with isomorphic prompts, shared devices and reported conditions. |
+| `npm run test:studio` | Chromium passed. The concurrent WebKit run hit a navigation timeout. The separate rerun of `node agents/study-browser.mjs --webkit` passed through the final campus and persistence checks. |
+| `npm run test:paths`, `test:workshops`, `test:inquiry` and `test:courses` | Chromium and WebKit passed the original pathways, experiments, teaching and transfer exercises. Chromium includes automated axe checks. |
+| `npm run test:field` | Both engines passed campaign tests and the injected research script failure and recovery checks. The origin of the historic intermittent interruption remains unknown. |
+| `node agents/rehearsals.mjs` | Chromium with the server stopped exercised all 82 repair disclosures, blocked empty predictions, recorded contrasts and incorrect and correct calculations, reloaded and validated 164 lab records and 164 practice attempts. |
+| `node agents/written-journey.mjs` | Chromium with the server stopped exercised 97 first submissions, 97 denials one millisecond before eligibility, 97 changed submissions at seven simulated days, 194 review notes and 21 course projects. Checked visibility of 21 constructed errors and revisions, reader text export and full JSON restore after clearing the disposable study key. |
+| `node agents/university-browser.mjs ENGINE` | Chromium, WebKit and Firefox reached all original cases, eight school experiments, advanced pages and seven programs offline after server shutdown. Tested damaged exercise bytes, recovery, student drafts, assistive conditions, routed navigation and 320-pixel width. Automated accessibility checks on selected Chromium views cannot establish complete conformance. |
+| Numerical and scientific cross-checks | [Grouped visual search](PSYCHOPHYSICS.md), [ten model groups](REVIEW-A.md), [new notebooks](COMPUTING-015.md), and [course and school checks](COMPLETION-015.md). `npm run test:scientific` and `python3 agents/solutions-014.py` passed. The model audit isolated 30 deterministic first-crossing differences including two deadline decisions. Chromium checked earlier and corrected exports. |
+
+Two concurrent offline computation attempts exceeded the 30-second learner runtime limit. The timeout remains enforced. Run the full scientific suite with adequate processing capacity and without a parallel browser farm. The source archive contains the browser runtimes for study, not the Playwright automation binaries. Browser quotas, cache eviction, security isolation on hostile devices and long-term outcomes require separate investigation.
+
 ## 0.14.0 · Academic Excellence
 
 Internal implementation checks, 16 December 2026 by workspace clock. Linux, Node 24.22.3, Chromium 156.0.8078.79, Playwright 1.62.1 WebKit and axe-core 4.10.3. [Reproduction commands](DEVELOPMENT.md#start-and-verify), [course review](COMPLETION-014.md), [external evidence](REFERENCES-014.md). The 0.13 baseline passed its Node checks before editing. Browser suites ran at integration checkpoints, with both engine scripts sometimes launched in parallel. Affected cases were repeated after fixes.

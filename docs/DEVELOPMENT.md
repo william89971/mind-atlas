@@ -1,5 +1,13 @@
 # Study workspace engineering guide
 
+## University workflow
+
+Use Node 24, `npm ci --ignore-scripts` and `npm test`. Keep the original browser commands below. Install all three pinned engines with `npx playwright install --with-deps chromium firefox webkit`. Run `npm run test:university` and `npm run test:offline` sequentially on limited hardware. For native scientific comparisons run `npm run test:scientific` with Python 3 and NumPy, plus `python3 agents/solutions-014.py`. Use `node agents/upgrade-015.cjs /path/to/untouched-0.14/game` with the baseline specified in [continuation.json](handoff/continuation.json).
+
+After a subject mapping change, inspect `agents/subjects.mjs` and run `node agents/subjects.mjs --write`. Review the course decisions and update `docs/requirements.json` and the dated reviews before `node agents/university-check.mjs --write`. Default runs reject drift. Append verification evidence and a next action to [execution.jsonl](execution.jsonl). Never regenerate the original handoff manifest against the new tree. The original evidence is anchored to the handoff commit.
+
+Stable case IDs and course memberships are part of the storage contract. Do not reorder specialization form v1. A change to prompt meaning needs an archive, a new key and migration fixtures. Keep original lab, computation and numeric tasks runnable. New stages may be written, numerical, observational or project-based. Preserve `Campus.needs` as the source of original prerequisites. Recheck worker revision and the full-download check together on release.
+
 ## Start and verify
 
 Use [project status](PROJECT_STATUS.md) for the current snapshot and [quality standards](QUALITY_STANDARDS.md) for evidence requirements. Later sections give examples from successive course packs. Follow the current storage and runtime contracts for new work.

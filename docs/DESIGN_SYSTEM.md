@@ -1,5 +1,9 @@
 # Academy design system
 
+## Academic pathways
+
+Keep the original editorial measure for explanations and the two-column folio for evidence and preparation. School routes collapse to one column on small screens. Labels carry units. Use explicit status text for conditions, recommendations and unknown values. Numeric results pair each name with a value. Always retain a text alternative to a model display. An open answer area includes its own instructions and review state. Test long user text at 320 CSS pixels and keyboard focus after feedback, downloads and dialog close.
+
 ## Purpose and visual hierarchy
 
 Lead with a question and one clear next action. Use the space of an academic publication for reasoning and the precision of an instrument panel for measurements. A first visit should reveal what to study, how to start, how to get help and where to find the original Field Station. On return show the actual resume destination and distinguish a draft, practice result, delayed calculation and reviewed work.

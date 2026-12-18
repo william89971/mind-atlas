@@ -5,14 +5,16 @@
   "license": "MIT",
   "description": "Offline field station and cognitive science study studio",
   "scripts": {
-    "test": "node game/data/build-rules.mjs --check && node game/learning/check.mjs && node agents/study-check.mjs && node agents/academic-map.mjs && node agents/faculty-check.mjs && node agents/evaluate.mjs",
+    "test": "node game/data/build-rules.mjs --check && node game/learning/check.mjs && node agents/study-check.mjs && node agents/academic-map.mjs && node agents/faculty-check.mjs && node agents/evaluate.mjs && node agents/university-suite.mjs",
     "test:studio": "node agents/study-browser.mjs && node agents/study-browser.mjs --webkit",
     "test:field": "node agents/browser-check.mjs && node agents/browser-check.mjs --webkit && node agents/field-recovery.cjs",
     "test:offline": "node agents/offline-compute.cjs",
     "test:workshops": "node agents/depth-browser.mjs && node agents/depth-browser.mjs --webkit",
     "test:paths": "node agents/path-browser.mjs && node agents/path-browser.mjs --webkit",
     "test:inquiry": "node agents/inquiry-browser.mjs && node agents/inquiry-browser.mjs --webkit",
-    "test:courses": "node agents/faculty-browser.mjs && node agents/faculty-browser.mjs --webkit"
+    "test:courses": "node agents/faculty-browser.mjs && node agents/faculty-browser.mjs --webkit",
+    "test:university": "node agents/university-suite.mjs browser",
+    "test:scientific": "node agents/computing-reference.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",

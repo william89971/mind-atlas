@@ -1,5 +1,13 @@
 # Mind Atlas project status
 
+**Current development checkpoint · 0.15.0** on `codex/mind-atlas-university`. The [execution record](execution.jsonl) tracks test results and follow-up. The [register](completion.json) maps 38 directive sections, 14 refinements, six decisions, original competencies, school investigations and advanced work. The [topic audit](subjects.json) identifies 92 missing topics, 180 partial and 57 strong for bounded skills.
+
+The original course and milestone forms now survive expanded curricula. The diagnostic selector retains historical meanings and avoids ambiguous keys. New [case studies](COMPLETION-015.md) accompany every original unit. The two old bounded decisions remain limited to the scopes defined in 0.14. All expanded courses, eight school sequences, shared foundations and seven interdisciplinary programs remain partial. No outside accreditation, independent human evaluation or measured learning gain is claimed.
+
+[Open the school index](../game/study/index.html#schools) for projects, offline materials and preparation. The [original Field Station](../game/index.html?field) is preserved. Production and the main branch are unchanged.
+
+## Previous checkpoint
+
 **Workspace release 0.14.0** · [package](../package.json) · [verification](VERIFICATION.md) · [competency review](COMPLETION-014.md) · [sources](REFERENCES-014.md). This snapshot is for independent study. It establishes no production deployment, institutional affiliation, transferable credit or independently verified learning outcomes.
 
 ## Scope of this release

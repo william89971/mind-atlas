@@ -1,5 +1,11 @@
 # Mind Atlas
 
+**0.15.0 development checkpoint** · [Schools and programs](game/study/index.html#schools) · [Berkeley preparation](game/study/index.html#preparation) · [Offline downloads](game/study/index.html#downloads) · [Status](docs/PROJECT_STATUS.md)
+
+Study a [research seminar](game/study/index.html#research/signal), investigate a case in [human decision-making](game/study/index.html#pathway/decision) or explore an [economics specialization](game/study/index.html#specialize/economics). Written cases unlock a different problem after seven days. Projects require a human reader. Save a separate JSON backup of your notebook. All course and school expansions remain under review.
+
+## Original study environment
+
 Mind Atlas 0.14.0 is an offline-first environment for studying the science of mind. Start with a short investigation, trace a claim to its assumptions, implement a model and compare it with evidence. Your local research record and the original Game-Anything field campaign stay separate.
 
 [Take a first course](game/study/index.html#course/intro), [derive rates and counts](game/study/index.html#course/calculuslab) or [learn scientific Python](game/study/index.html#compute/science/samples). The [acceptance matrix](docs/COMPLETION-014.md) defines what these routes teach and where further work is needed.

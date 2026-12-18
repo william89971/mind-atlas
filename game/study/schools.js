@@ -177,3 +177,46 @@
   };
   globalThis.UniversityCatalog={schools,programs};
 })();
+
+// Form v1. A different decision is defended on return, with human adjudication.
+(() => {
+  UniversityCatalog.defenses={
+    decision:[
+      'A weather service covers 10,000 trips. On 2% there is dangerous ice. Policy A warns on 90% of icy and 10% of safe trips. Policy B warns on 60% of icy and 2% of safe trips. A miss costs 12 and a needless warning one. Choose a policy, derive the break-even miss cost and explain how habituation could upset your choice. Propose an ethical test without withholding safety information.',
+      'A misses 20 and raises 980 false alarms for 1,220 loss units. B misses 80 and raises 196 false alarms for 1,156. A wins when 60 saved misses outweigh 784 extra false alarms, above 13.0667 per miss. Require a separation of accuracy from response to warnings, a specific fatigue prediction and a simulation or safe comparison with consent.'
+    ],
+    intelligence:[
+      'Two models track a cue with probability .2. A counts every past success and failure with initial counts 1 and 4. B starts at .2 and moves halfway toward the latest binary outcome. Present two successes then two failures. Predict both final beliefs, reverse the sequence and design a neural contrast controlling for the latest stimulus.',
+      'A ends at 3/9 in either order. B gives .20 following 1100 and .7625 following 0011. For a neural comparison control the final event, for example 1100 versus 0110. Require predicted behavior, uncertainty and a competing explanation for the signal.'
+    ],
+    cooperation:[
+      'The final two rounds of an exchange give each side 4 for mutual sharing, 1 for mutual withholding, 6 to the sole withholder and 0 to the sole sharer. Nobody can commit. Derive the prediction and reconsider when a new round follows with probability .5 forever under perfect monitoring. Test a permanent punishment.',
+      'Withholding dominates in the last round and by backward induction in the penultimate one. With indefinite repetition, sharing is worth 8 and deviating then receiving mutual withholding is worth 7. Check the punishment path and explain why uncertainty in observation or the horizon matters.'
+    ],
+    society:[
+      'A screening tool admits 36 of 40 qualified applicants from town A and 3 of 10 from B. An alternative admits 32 and 7. Compare pooled and town-balanced sensitivity, justify a decision and identify data without which harm remains uncertain.',
+      'Both find 39 of 50. Equal town weighting gives .60 versus .75. Reject a harm claim based on sensitivity alone. Require false-positive counts, selection and measurement risks, a privacy safeguard and a holdout designed for new towns.'
+    ],
+    influence:[
+      'Two messages reached 600 people each. Of 120 survey volunteers for A, 96 understood the action. For B, 240 of 400 did. Bound audience comprehension. Write a correction for the public and design a check that distinguishes understanding from compliance.',
+      'A ranges from 96/600 to 576/600, B from 240/600 to 440/600. The order can reverse. Require a plain-language correction, voluntary participation, a transfer question and a defensible follow-up sample.'
+    ],
+    modeling:[
+      'A contract pays two now and renews with probability .75 each period. Start V at zero and repeat V ← 2 + .75V. Derive the error after k iterations. How many updates put it below .1? Compare with the update V ← V + 9(2 − .25V).',
+      'The fixed point is 8. Absolute error is 8(.75)^k and first falls below .1 at 16. The modified error multiplier is −1.25. Request independent computation, a stopping rule and a distinction between unstable iteration and uncertain renewal.'
+    ],
+    research:[
+      'A replication reports improvement in 9 of 10 sessions for one person and 0 of 2 sessions for a second. An earlier protocol gave equal weight to people. Reconstruct both summaries, preregister a comparison on a fresh cohort and state what cannot be inferred.',
+      'The pooled rate is .75, the person mean .45. Explain weighting, possible informative repeat counts, missingness, within-person dependence and the limits of two people. Require a reproducible calculation, a prospective outcome and an explicit rival.'
+    ]
+  };
+  // Per 1,000 messages. All probabilities below are percentages and all costs share a unit.
+  UniversityCatalog.alerts=([base,hit,falseAlarm,missCost])=>{
+    const saved=10*base*hit/100, interruptions=10*(100-base)*falseAlarm/100;
+    const noAlerts=10*base*missCost;
+    const alerts=noAlerts-saved*missCost+interruptions;
+    return {'Missed urgent messages':10*base-saved,'Needless interruptions':interruptions,
+      'Cost without alerts':noAlerts,'Cost with alerts':alerts,'Expected savings':noAlerts-alerts,
+      'Urgency given an alert':saved+interruptions?saved/(saved+interruptions):'No alerts'};
+  };
+})();

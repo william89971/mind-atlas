@@ -161,3 +161,7 @@ main:is([data-page=school],[data-page=reading],[data-page=response],[data-page=r
 main[data-page=downloads] table{width:100%;table-layout:fixed;font-size:15px}
 main[data-page=downloads] td,main[data-page=downloads] th{padding:8px 3px;white-space:normal}
 @media(max-width:720px){.school-list{grid-template-columns:1fr}.uni-text>p,.uni-text .block>p{font-size:18px}.seminar-link{gap:6px}}
+.uni-records article{padding-block:1em;border-bottom:1px solid var(--line)}
+.uni-records details p{white-space:pre-wrap;overflow-wrap:anywhere}
+main:is([data-page=specialize],[data-page=review],[data-page=pathway]) :is(article,section,pre,form,div){min-width:0;overflow-wrap:anywhere}
+main[data-page=pathway] pre{white-space:pre-wrap}

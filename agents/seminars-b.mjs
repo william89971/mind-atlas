@@ -95,8 +95,12 @@ printed('control','solution','20 to 10','10 to 5');
 const fraction=n=>9/(9+27/n);
 assert(fraction(8)<.75 && fraction(9)===.75);
 printed('monitor','standard','n ≥ 9');
-const matrix=Array.from(Seminars.psych.project.matchAll(/\[([0-9, −]+)\]/g),
+const readerRows=text=>Array.from(text.matchAll(/\[([0-9, −]+)\]/g),
   m=>m[1].replaceAll('−','-').split(',').map(Number));
+const familiar=readerRows(Seminars.psych.project);
+const [item4,newReader]=readerRows(Seminars.psych.followup);
+assert.deepEqual(familiar.map(row=>row.length),[3,3,3]);
+const matrix=[...familiar.map((r,i)=>[...r,item4[i]]),newReader];
 assert.equal(matrix.length,4);
 const groups=Array.from({length:4},()=>[]);
 matrix.forEach((row,i)=>row.forEach((v,j)=>groups[2*(i===3)+(j===3)].push(v)));
@@ -136,6 +140,7 @@ assert.deepEqual(training,dros.slice(0,3));
 const scale=calibrate(shape,training);
 close(scale,.81295036,1e-8);
 const held=dros.slice(3);
+assert.deepEqual(held,Seminars.memory.followup.match(/0\.\d+/g).map(Number));
 const scaledErrors=held.map((v,i)=>v-shape[i+3]*scale);
 close(mean(scaledErrors.map(Math.abs)),.05401436,1e-8);
 close(mean(held.map(v=>Math.abs(v-training.at(-1)))),.1075);
@@ -242,3 +247,73 @@ for(const n of [20,80,100])for(const r of [0,70,100])for(const c of [0,60,100]) 
   close(lower,Math.min(...possible));close(upper,Math.max(...possible));
 }
 console.log('School checks passed for 36 detection settings and 27 attrition settings.');
+
+// Second-reader checks for the numerical claims and the new comparison examples.
+// Use the same precision as each displayed excerpt. A correct key still requires
+// a reader to judge interpretation, assignment units and evidence of assistance.
+function excerpt(key, digits, ...numbers) {
+  for (const value of numbers) {
+    const needle=value.toFixed(digits).replace('-','−');
+    assert(Seminars[key].rubric.includes(needle), key+' comparison missing '+needle);
+  }
+}
+excerpt('neuro',2,...windows.map(w=>mean(w.slice(0,10))),boundary);
+const reference=xs=>xs.map(x=>x-mean(xs));
+assert.deepEqual(reference([6,2]),[2,-2]);
+assert.deepEqual(reference([9,5]),reference([6,2]));
+assert.deepEqual([-75,-55].map(v=>2*(-65-v)),[20,-20]);
+const posterior=(hits,alarms)=>hits/(hits+alarms);
+close(posterior(6,2),.75);
+close(posterior(5,3),.625);
+excerpt('psych',2,mean(groups[0]),mean(groups[1]),mean(matrix.flat()));
+excerpt('psych',1,108.7-63);
+excerpt('psych',0,110.3-63.3);
+close(mean([8,12].map(x=>(x-10)**2)),4);
+close((40-10),30);
+excerpt('memory',5,scale,...scaledErrors,mean(scaledErrors.map(Math.abs)),mean(held.map(y=>Math.abs(y-training[2]))));
+excerpt('memory',3,held[0]-training[2]);
+assert(Math.abs(held[0]-training[2])<Math.abs(scaledErrors[0]));
+// Tail probability by actual enumeration. The two extreme assignments are complements.
+const family=[1,1,0,0], contrasts=[];
+for(let i=0;i<family.length;i++)for(let j=i+1;j<family.length;j++) {
+  const treatment=family.filter((x,k)=>k===i||k===j);
+  const control=family.filter((x,k)=>k!==i&&k!==j);
+  contrasts.push(mean(treatment)-mean(control));
+}
+assert.deepEqual(contrasts.sort(),[-1,0,0,0,0,1]);
+close(.75-.75**2,3/16);
+excerpt('neuralmath',5,...exact.slice(0,2),...traces.flatMap(r=>r.slice(0,2)),learned(exact)[0],learned(traces[0])[0]);
+// Reconstruct the event independently by bisection. Then use only the
+// remaining drive after reset. A second event would require two crossing times.
+const rise=t=>16*(-Math.expm1(-t/5));
+let left=0,right=5;
+for(let i=0;i<60;i++){
+  const t=(left+right)/2;
+  if(rise(t)<8)left=t;
+  else right=t;
+}
+close(right,5*Math.log(2));
+assert(rise(5-right)<8);
+const eulerEstimate=(h,tau,start,target)=>target+(start-target)*(1-h/tau);
+close(eulerEstimate(1,2,8,0),4);
+close(eulerEstimate(.5,2,8,0),6);
+close(8/Math.exp(1)-8*(.75**4),.4118,.00005);
+const ojaAt=(v,eta)=>v+eta*v*(1-v**2);
+for(const eta of [.25,1.25]){
+  const h=1e-5;
+  close((ojaAt(1+h,eta)-ojaAt(1-h,eta))/(2*h),1-2*eta,1e-9);
+}
+function siteErrors(counts) {
+  return [mix(.6,.2,.25),publicTutor(.6,.2,.5)].map(model=>mean(model.map((p,i)=>Math.abs(p-counts[i]/100))));
+}
+assert(!Seminars.origins.project.includes('52 and 32'));
+assert(Seminars.origins.followup.includes('52 and 32'));
+const scores=siteErrors([52,32]);
+excerpt('origins',2,...scores);
+close(scores[0],.02);
+close(scores[1],.03);
+siteErrors([53,33]).forEach((score,i)=>close(score,scores[1-i]));
+// Count the A copies among 8 initial individuals after selection.
+const survivors=['AA','AA','Aa','Aa','Aa','Aa','aa'];
+close(survivors.join('').split('').filter(c=>c==='A').length/(2*survivors.length),4/7);
+console.log('Reader exemplars passed for reference shifts, Stroop scoring, clustered assignment, switch/reset timing and site influence.');

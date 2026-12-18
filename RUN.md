@@ -1,5 +1,7 @@
 # Mind Atlas · Field Station
 
+For the 0.15 development build serve `game/` from a local HTTP server, for example `python3 -m http.server 3000 --directory game`. The root opens the Academy. Use `/?field` for the original Field Station. Open `/study/#downloads` to save optional materials. Return through the same origin and browser profile so the worker can find local work. A private preview address and localhost have different storage. Export before moving.
+
 Mind Atlas is an English-language cognitive science campaign with 18 seeded investigations across the classic Cognitive Hexagon and a three-shift finale. Model hypotheses, probability tables, outcomes, and the offline save live on the device. The station, event rates, and deployment outcomes are fictional.
 
 ## Run

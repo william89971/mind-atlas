@@ -170,3 +170,96 @@ for(const utility of [Math.sqrt,x=>x,x=>x*x]){
 near(value([6,6,6,6,6])-value([6,6,6,14,0]),value([2,2,2,6,6])-value([2,2,2,14,0]));
 for(const [middle,expected] of [[.45,.67],[.55,.73],[.65,.79]])near(mean([middle,middle,middle,1,1]),expected);
 console.log('Seminars C: 15 unit links, original introduction keys, bounds, countermodels, transfer and lottery checks passed.');
+
+// Cross-review pass. Compare the first issued course exams with distinct
+// calculations. Preserve the prompt order and reject changes to the old keys.
+for(const file of ['models','retention','foundation-labs','instruments','exam-forms']) {
+  await import('../game/study/'+file+'.js');
+}
+for(const [id,answers] of Object.entries({
+  intro:[90/3,14/20,mean([2.5,10])],
+  language:[4/5,6/(3+6),range(256).filter(x=>x!==0).length],
+  mind:[0,10/40,1],
+  culture:[98/100,(72+2)/100,3*2*1],
+  choice:[64/4-10,mean([100,0])-mean([10,0])**2,(3-8)/5]
+})){
+  const {items}=ExamForms.forms['exam-v1-'+id];
+  assert.deepEqual(items.map(t=>t.unit),seminars[id].sections.map(s=>s.unit));
+  for(const [i,item] of items.entries())assert(Math.abs(item.task[1]-answers[i])<1e-6);
+  assert.match(seminars[id].rubric,/Reader example for the extension/);
+}
+function run(id,params){
+  return StudyModels.labs[id].run({...StudyModels.defaults(id),...params});
+}
+for(const sign of [1,2,3,4,5])for(const goal of [1,2,3,4,5]) {
+  assert.equal(run('rival',{sign,goal}).agree,Math.abs(sign-goal)===0);
+}
+for(const weight of range(21).map(v=>5*v)){
+  const {before,after}=run('crowd',{weight});
+  near(before.mean,after.mean);
+  near(before.spread*(1-weight/100),after.spread);
+}
+for(const prior of [5,25,50,75,95])for(const river of [5,50,95])for(const money of [5,50,95]){
+  const weighted=1/(1+(100/prior-1)*money/river);
+  near(run('word',{prior,river,money}).probability,weighted);
+  for(const attach of [0,1])near(run('grammar',{attach,prior,verb:river,noun:money}).posterior,weighted);
+}
+for(const scale of [1,5,20])for(const cue of range(61)){
+  const {prob}=run('sound',{cue,boundary:30,scale});
+  near(prob+run('sound',{cue:60-cue,boundary:30,scale}).prob,1);
+  if(cue<60)assert(run('sound',{cue:cue+1,boundary:30,scale}).prob>prob);
+}
+for(const [i,wrong] of [[],[[0,1]],[],[[0,1]]].entries()){
+  assert.deepEqual(run('logic',{argument:i+1}).rows.filter(row=>row[5]).map(r=>r.slice(0,2)),wrong);
+}
+for(const a of [0,1])for(const b of [0,1]){
+  near(run('coding',{a,b,physical:8,advice:2,both:5,neither:3}).agree,18-8*(1-a)-2*(1-b));
+}
+for(const start of [0,30,80,100])for(const flip of [0,10,50]){
+  const {rows}=run('transmit',{start,size:100,flip,majority:100});
+  let prob=start/100;
+  for(const [,sample,reference] of rows){
+    assert(sample>=0&&sample<=1);
+    near(reference,prob);
+    const count=range(8).map(mask=>[1,2,4].filter(bit=>bit&mask).length);
+    const maj=count.filter(k=>k>=2).reduce((s,k)=>s+prob**k*(1-prob)**(3-k),0);
+    prob=maj*(100-flip)/100+(1-maj)*flip/100;
+  }
+}
+for(const p of range(21).map(i=>i*5))for(const power of [.5,1,2]){
+  const [,lottery,safe,cash]=run('utility',{p,power,high:64,safe:25}).point;
+  const tickets=range(100).map(i=>i<p?64:0);
+  near(cash,mean(tickets));
+  near(lottery,mean(tickets.map(v=>v**power)));
+  near(safe,25**power);
+}
+
+// Independently reconstruct the additive projects. Enumerate unknown outcomes.
+assert.deepEqual(overlap(8,6,3),[1,3]);
+near((4*9/12)/(4*9/12+36*7/28),3/12);
+const onset=times=>times.map((v,i)=>v-[6,12,30][i]);
+const early=onset([16,30,55]),late=onset([22,35,61]);
+assert.deepEqual(early,[10,18,25]);
+assert.deepEqual(late,[16,23,31]);
+assert.equal(early.filter((t,i)=>(t>=20)===(late[i]>=20)).length,2);
+const score=(n,m,k)=>mean([...Array(n).fill(m),...range(16-n).map(i=>i<k?100:0)]);
+const differences=range(7).flatMap(a=>range(6).map(b=>score(10,65.7,a)-score(11,56.7,b)));
+const limits=extrema(differences);
+near(limits[0],-29.16875);
+near(limits[1],39.58125);
+for(const t of limits)assert(seminars.language.rubric.includes(Math.abs(t).toFixed(2)));
+const shared=['R','S'].filter(x=>['R','T'].includes(x));
+assert.deepEqual(shared,['R']);
+const contacts={A:['B'],B:['A'],C:['D'],D:['C']};
+const exposures=who=>Object.keys(contacts).filter(x=>!who.includes(x)&&contacts[x].some(y=>who.includes(y)));
+assert.deepEqual(exposures(['A']),['B']);
+assert.deepEqual(exposures(['A','B','C']),['D']);
+near(61.6-42.9,18.7);
+for(const [cancel,plan,rival] of [[0,.75,.73],[40,.42,.438],[10,.63,.657]]){
+  const kept=100-cancel;
+  const outcome=tickets=>mean(tickets)+(tickets.includes(0)?0:.05);
+  const table=(wins,other)=>range(10000).map(i=>i>=100*kept?0:i%100<wins?1:other);
+  near(outcome(table(40,.5)),plan);
+  near(outcome(table(73,0)),rival);
+}
+console.log('Group C cross-review passed nine lab models, five original exam keys and project extension calculations.');

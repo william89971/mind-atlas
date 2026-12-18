@@ -1,5 +1,9 @@
 # Quality standards
 
+## Regression boundaries for 0.15
+
+Reconstruct [historical forms](EXAM-HISTORY.md) from the declared archive. Quarantine unsupported meaning without losing the source record. Check the [entire selectable diagnostic bank](DIAGNOSTICS.md), including boundary tolerances, exposure, ambiguous distractors and exhaustion. No generated explanation or self-declared written performance can grant independent credit. Verify optional file digests before rendering, preserve the last working worker install, and test a stopped server. Never infer a simulation version from wall time. Offer earlier and corrected deterministic traces if a crossing may have changed.
+
 Apply the relevant checks to each consequential contribution. A documentation correction needs accurate text, working references and a scope check. A new scientific activity also needs evidence for its teaching, model, interaction, persistence and assessment. State why any applicable check was skipped and what uncertainty remains.
 
 ## Separate the claims

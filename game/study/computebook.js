@@ -258,6 +258,7 @@
         (ix?'<p>'+link('compute/science/'+path[ix-1],'← '+PythonPath[path[ix-1]].name)+'</p>':'<p>Start here without coding experience. Use the practice cells first, then rewrite them for your own investigation.</p>')+
         (d.need?'<p>'+link('unit/'+d.need,'Prior study · '+Degree.unit(d.need).title)+'</p>':'')+
         '<p>'+esc(cases[key][1])+'</p>'+d.lesson.map(t=>'<p>'+esc(t)+'</p>').join('')+
+        (d.school?'<p>'+link('school/'+d.school,'Review the school investigation')+' · '+link('specialize/'+d.school,'Continue to the advanced project')+'</p>':'')+
         readAlong(d.ref,d.focus)+(key==='grades'?readAlong('cohort14','Read the cohort checklist after drafting. Audit participants, missing values and bias. List two reporting gaps you cannot resolve from these columns.')+'<p><a href="https://creativecommons.org/licenses/by/4.0/">Data license · CC BY 4.0 ↗</a></p>':'')):key?box(label(key),
         '<p>'+esc(analyses[key][3])+'</p><p>Column order · '+esc(observations.columns.join(', '))+'</p><p>'+
         (cases[key]?cases[key][1]:observations.records[0].at===null?'Practice data from the default simulation.': 'Using your latest '+observations.records.length+' recorded setting(s), regenerated from parameters. Use arrays[0] for the earlier run when two are available.')+

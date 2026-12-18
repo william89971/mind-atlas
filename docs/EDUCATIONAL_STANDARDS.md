@@ -1,5 +1,22 @@
 # Educational standards
 
+## University review boundaries
+
+For each of the eight schools apply all twelve course gates to each required course. Then trace the full set of subject strands in [the inventory](subjects.json) from a taught beginner entry through intermediate synthesis and advanced mathematical, experimental or interpretive work. Require a defended independent investigation, ethical constraints, a new delayed problem, cumulative cross-course assessment, accessibility and reproducibility checks. A single strong example cannot establish disciplinary breadth.
+
+| School | Required culminating evidence in addition to the shared gates |
+| --- | --- |
+| Cognitive science | Contrast neural, behavioral, computational, philosophical, linguistic and cultural explanations of one phenomenon with a falsifiable disagreement. |
+| Psychology | Defend validity, variation, sampling, consent, assignment, missingness and an independent replication. |
+| Microeconomics | Derive and estimate choice, production, equilibrium and welfare under a changed institution. Test the proposed remedy. |
+| Game theory | Solve, simulate and challenge simultaneous, sequential and private-information strategies. Handle ties and alternative solution concepts. |
+| Communication | Give an accurate argument, revise for contrasting audiences and test comprehension while protecting refusal. |
+| Ethics and philosophy | Defend an original argument using primary texts, competing readings, a strong counterexample and a serious reply. |
+| Mathematics and statistics | Prove a result, demonstrate its failure outside the hypotheses and validate numerical and inferential consequences. |
+| Computing and AI | Design, implement and test a system, justify complexity and safety and evaluate on unseen groups with a defensible baseline. |
+
+Every school currently has open gates. Record content implementation, automatic checks, internal review, independent review and learner outcomes separately. The [current audit](COMPLETION-015.md) preserves the original scopes.
+
 ## Mission
 
 Mind Atlas exists to democratize access to a comprehensive cognitive science education. A learner with no prior exposure should have a path from a first observation to advanced undergraduate work, then to specialized and graduate-level inquiry. UC Berkeley, Stanford, Carnegie Mellon and MIT provide benchmarks for breadth, reasoning and research practice. These are ambitions for independent study. [Project status](PROJECT_STATUS.md) records what learners can do today.

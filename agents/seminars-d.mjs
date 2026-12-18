@@ -322,3 +322,109 @@ for(let f=0;f<=100;f++) for(let p=0;p<=100;p++) for(const guess of [0,1]) {
   }
 }
 console.log('School cross-checks passed: 6,561 small games including 324 unique and 405 continuous families of interior mixtures and 20,402 grouped accuracy settings.');
+
+// Independent seminar review. Small witnesses and falsifying alternatives.
+{
+  const confirm=(id,...parts)=>{
+    for(const part of parts)assert.ok(Seminars[id].rubric.includes(part),id+' review '+part);
+  };
+  const bitsOf=s=>Array.from(s,Number);
+  const policies=['11011001','11111000'].map(s=>{
+    assert(Seminars.computation.project.includes(s));
+    const bits=bitsOf(s);
+    // Compare an explicit last-to-first weighted sum to a running estimate.
+    const a=bits.reduce((p,b)=>p+.25*(b-p),.5);
+    const b=.5*.75**8+sum(bits.reverse().map((v,i)=>.25*v*.75**i));
+    near(a,b);
+    near((1+sum(bits))/(bits.length+2),.6);
+    return a;
+  });
+  vec(policies,[.5624923706054688,.37181854248046875]);
+  confirm('computation',...policies.map(p=>p.toFixed(5).slice(1)));
+  const inspect=(h,p,cost=1)=>h>1&&8*p-cost>3;
+  for(const p of [...policies,.6])assert(!inspect(1,p));
+  assert.deepEqual(policies.map(p=>inspect(2,p)),[true,false]);
+  assert.deepEqual([...policies,.6].map(p=>inspect(2,p,2)),[false,false,false]);
+  for(const pct of [35,85]){
+    const returns=Array.from({length:200},(_,i)=>i<2*pct?7:-1);
+    near(mean(returns),reward(pct/100,1));
+  }
+  // Use all coupled endpoint error signs. Check forecast and area bounds.
+  let areas=[];
+  for(const first of [5.88,6.12])for(const last of [32.88,33.12]){
+    const [a,b]=fit(0,3,first,last);
+    const r=rate(a,b);
+    areas.push(area(r,0,3));
+    assert(Math.abs(r(1.1)-(9+.6))<.156);
+    for(const e of [-.12,.12])for(const d of [-.12,.12]){
+      const quotient=(r(1.25)+d-r(1)-e)/.25;
+      assert(Math.abs(quotient-slope(r,1))<1.717);
+    }
+  }
+  vec([Math.min(...areas),Math.max(...areas)],[44.64,45.36]);
+  confirm('calculuslab','1.717','.156','44.64,45.36');
+  const T=([a,b])=>[a+b,a-b];
+  const original=[[1,1],[2,2],[-1,-1],[2,0]],transformed=original.map(T);
+  const observed=[2,4,-2,1];
+  let a=[0,0],b=[0,0],mismatch=[0,0];
+  for(const expected of [[.28,.24],[.4752,.4176]]){
+    a=step(original,observed,a,.02*observed.length);
+    b=step(transformed,observed,b,.01*observed.length);
+    mismatch=step(transformed,observed,mismatch,.02*observed.length);
+    vec(a,expected);vec(T(b),a);
+    assert(Math.abs(T(mismatch)[0]-a[0])>.01);
+  }
+  confirm('vectors','.4752,.4176');
+  const first=multiply(W,x);
+  vec(multiply(W,first),[31/6,83/9,146/9,62/3]);
+  const diff=[W[0],[0,1,0,0],[0,0,1,0],W[3]];
+  const alt=multiply(diff,x);
+  vec([alt[0],alt[3]],[first[0],first[3]]);
+  vec(multiply(diff,alt),[3.5,4,16,20]);
+  near(Math.min(...multiply(W,multiply(W,[0,1,0,0]))),1/6);
+  function stats(v,truth){
+    const average=mean(v);
+    const pairwise=v.flatMap(a=>v.map(b=>(a-b)**2));
+    return [(average-truth)**2,mean(pairwise)/2];
+  }
+  const logs=v=>v.map(z=>Math.log(z/8));
+  vec(stats(x,8),[30.25,142.75]);
+  vec(stats(first,8),[3481/144,9787/144]);
+  vec(stats(logs(x),0),[0,1.2011325347955033]);
+  vec(stats(logs(first),0),[.04039713555588868,.6531950062861759]);
+  confirm('collective','83/9','24.174','.0404');
+  const omitRight=grammar.filter(([s,a])=>s!=='S'||a!=='N');
+  assert.deepEqual(held.map(s=>trees(s.split(/[ -]/),omitRight).filter(label=>label==='S').length),[1,1,0,1]);
+  const extendN=[...grammar,['M','song'],['N','M','N']];
+  assert.equal(trees(['song','birds','watch','fish'],extendN).filter(s=>s==='S').length,2);
+  assert.equal(trees(['song','watch','fish'],extendN).filter(s=>s==='S').length,0);
+  confirm('parsinglab','2,2,0,2','[1,3)');
+  for(const penalty of [0,-3]){
+    const values=pairs.slice(0,8).map(([a,b],i)=>a-b+penalty*(i%2));
+    const threshold=mean(values); // equal numbers in each condition
+    near(threshold,3.195+penalty/2);
+    assert.deepEqual(values.map(v=>Number(v>threshold)),[0,1,0,0,0,1,0,1]);
+  }
+  const err=(x,y)=>[2*x,x,3].map(p=>(p-y)**2);
+  vec(err(3,6),[0,9,9]);vec(err(1,3),[1,4,0]);
+  confirm('decode','1.695','9/12');
+  console.log('Seminar D review checked alternative policies, joint errors, coordinate changes, hidden networks, syntax and recording sensitivity.');
+}
+{
+  const p=.6;
+  const candidate=a=>[Math.abs(a-p),reward(p,Number(a>.5))];
+  const [e1,r1]=candidate(.49),[e2,r2]=candidate(.8);
+  assert(e1<e2&&r1<r2);
+  vec([e1,r1,e2,r2],[.11,3,.2,3.8]);
+  near(majority(.5),.5);
+}
+{
+  const training=pairs.slice(0,8);
+  const labels=training.map((_,i)=>i%2);
+  vec(grad(w=>loss(training,labels,w)+2*dot(w,w),[0,0]),[-25.435,-20.3175]);
+  assert(Seminars.decode.rubric.includes('−25.435,−20.3175'));
+  for(const a of [-3,0,1])for(const b of [-1,0,4])for(const c of [-2,0,2]){
+    const f=(i,j)=>a*i+b*j+c;
+    near(f(1,0)+f(0,1),f(0,0)+f(1,1));
+  }
+}

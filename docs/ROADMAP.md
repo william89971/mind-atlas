@@ -1,5 +1,11 @@
 # Mind Atlas roadmap
 
+## Current priorities after the first university cycle
+
+Use [the execution log](execution.jsonl) for the latest verified result and [the register](completion.json) for open gates. First close course-specific gaps, beginning with Signal & Noise. Validate novice prerequisites, reviewed reasoning and new transfer work. Develop the shared core and the remaining [subject inventory](subjects.json) without counting a project as a complete program. Extend empirical labs, human feedback, open resources and selective offline delivery. Keep independent review and learner studies separate from internal tests. Recheck all 38 directive sections and 14 refinements before release.
+
+## Earlier roadmap
+
 The destination is an accessible undergraduate cognitive science curriculum with routes into specialized research. This document describes proposed work. See [current status](PROJECT_STATUS.md) for shipped capabilities and the [curriculum](CURRICULUM.md) for teaching order. Prioritize an error that could harm learners, invalidate evidence or lose work before adding scope.
 
 ## Immediate priorities

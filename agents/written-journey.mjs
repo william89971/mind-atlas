@@ -58,9 +58,13 @@ try {
         target.dispatchEvent(new Event('input',{bubbles:true}));
       }
       const seen=new Set(), results=[];
-      for(const c of StudyProgram.courses){
-        const seminar=Seminars[c.id];
-        if(stage==='initial'||stage==='restore'){
+      const extras=[
+        ...Object.entries(Advanced).map(([id,a])=>['school-'+id,a.project,a.rubric,a.defense,a.standard]),
+        ...Object.entries(UniversityCatalog.programs).map(([id,a])=>['pathway-'+id,a[3],a[4],...UniversityCatalog.defenses[id]])
+      ].map(([unit,independent,solution,delayed,standard])=>({id:unit,units:[unit],sections:[{unit,independent,solution,delayed,standard}]}));
+      for(const c of [...StudyProgram.courses,...extras]){
+        const seminar=Seminars[c.id]||c;
+        if(!c.sections&&(stage==='initial'||stage==='restore')){
           await visit('research/'+c.id);
           check(main.textContent.includes(seminar.project),'wrong project');
           for(const kind of ['proposal','research','revision']){
@@ -75,7 +79,12 @@ try {
           seen.add(unit);
           const base='response/'+unit, delayed=base+'/delayed';
           if(stage==='restore'){
-            const link=find('a[href="#'+base+'"]');
+            if(c.sections){
+              await visit(delayed);
+              check(find('details')?.textContent.includes(s.standard),'restored criteria missing');
+              continue;
+            }
+            const link=find('a[href="#'+delayed+'"]');
             check(link?.textContent.includes('Both responses recorded'),'missing completion marker');
             continue;
           }
@@ -86,13 +95,15 @@ try {
           }
           const later=stage==='delayed', paper='paper-v1-'+unit+'-'+stage;
           const problem=later?s.delayed:s.independent, guidance=later?s.standard:s.solution;
-          const answer='Synthetic argument <'+paper+'>', review='Synthetic review '+paper;
+          const sample=ReaderCases[unit];
+          const answer=sample?sample[later?2:0]:'Synthetic argument <'+paper+'>', review='Synthetic review '+paper;
           await visit(later?delayed:base);
           check(find('[data-step=open]')?.dataset.paper===paper&&!main.textContent.includes(problem),'wrong initial state');
           find('[data-step=open] button').click();
           const form=find('[data-step=submit]');
           check(form?.dataset.paper===paper && main.textContent.includes(problem),'missing case');
           check(!find('details')&&!main.textContent.includes(guidance),'early solution');
+          if(sample)check(sample.every(x=>!main.textContent.includes(x)),'reader case leaked');
           field(paper+'-draft',answer);
           const n=seen.size+(later?1:0);
           const condition=['independent','assisted','familiar'][n%3];
@@ -101,17 +112,25 @@ try {
           form.elements.confidence.value=confidence;
           form.requestSubmit();
           check(!find('[data-paper]')&&main.textContent.includes(answer),'submission not locked');
-          check(main.textContent.includes(condition==='independent'?'Reported independent · awaiting review':'Practice ·'),'condition label');
+          const resumed=!later&&unit.startsWith('pathway-');
+          check(main.textContent.includes(condition==='independent'&&!resumed?'Reported independent · awaiting review':'Practice ·'),'condition label');
           check(find('details')?.textContent.includes(guidance),'review criteria absent');
+          if(sample){
+            check(main.textContent.includes(sample[later?2:1]),'missing reader example');
+            if(!later){
+              check(!main.textContent.includes(sample[2]),'early defense');
+              field(paper+'-revision',sample[1]);
+            }
+          }
           field(paper+'-review',review);
           const notes=JSON.parse(localStorage.getItem(key)).notes;
           const row=JSON.parse(notes[paper]);
-          check(row.unit===unit&&row.version===1&&row.stage===stage&&row.answer===answer&&!row.resumed,'wrong saved record');
+          check(row.unit===unit&&row.version===1&&row.stage===stage&&row.answer===answer&&row.resumed===resumed,'wrong saved record');
           check(row.condition===condition&&row.confidence===confidence&&!notes[paper+'-draft']&&notes[paper+'-review']===review,'lost evidence');
           results.push([paper,row]);
         }
       }
-      check(seen.size===82&&StudyProgram.units.every(u=>seen.has(u.id))&&StudyProgram.courses.length===21,'original registry mismatch');
+      check(seen.size===97&&StudyProgram.units.every(u=>seen.has(u.id))&&StudyProgram.courses.length===21,'original registry mismatch');
       return results;
     },{stage,key});
   }
@@ -120,8 +139,8 @@ try {
   await batch('early');
   await page.clock.setFixedTime(first+week);
   const delayed=await batch('delayed');
-  assert.equal(initial.length,82);
-  assert.equal(delayed.length,82);
+  assert.equal(initial.length,97);
+  assert.equal(delayed.length,97);
   await page.reload();
   await page.waitForSelector('main[data-page=response] details');
   await batch('restore');
@@ -132,9 +151,38 @@ try {
     assert.deepEqual(JSON.parse(state.notes[paper]),row);
     assert.equal(state.notes[paper+'-review'],'Synthetic review '+paper);
   }
+  await page.evaluate(()=>location.hash='review');
+  await page.waitForSelector('main[data-page=review] .uni-records');
+  assert.equal(await page.locator('.uni-records article').count(),194);
+  async function download(action){
+    const file=page.waitForEvent('download');
+    await page.locator('[data-action="'+action+'"]').first().click();
+    return readFile(await (await file).path(),'utf8');
+  }
+  const report=await download('case-report');
+  for(const [name,row] of [...initial,...delayed]){
+    assert(report.includes(row.answer)&&report.includes('Synthetic review '+name));
+  }
+  const samples=await page.evaluate(()=>ReaderCases);
+  for(const [id,[mistake,repair,transfer]] of Object.entries(samples)){
+    assert(report.includes(mistake)&&report.includes(repair)&&report.includes(transfer),id);
+    assert.equal(state.notes['paper-v1-'+id+'-initial-revision'],repair);
+  }
+  await page.evaluate(()=>location.hash='notebook');
+  await page.waitForSelector('main[data-page=notebook]');
+  const raw=await download('backup');
+  assert.deepEqual(JSON.parse(raw),state);
+  await page.evaluate(key=>localStorage.removeItem(key),key);
+  await page.reload();
+  await page.locator('#import').setInputFiles({name:'papers.json',mimeType:'application/json',buffer:Buffer.from(raw)});
+  await page.locator('[data-action=replace]').first().click();
+  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.notes['paper-v1-rates-initial-revision'],key);
+  await page.reload();
+  assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),state);
   assert.deepEqual(errors,[]);
+  console.log('21 constructed mistakes, repairs and changed cases passed visibility checks. Reader export and full JSON restore verified.');
   console.log('Chromium',browser.version(),'offline written journey passed in',Math.round(performance.now()-started),'ms.');
-  console.log('82 initial submissions, 82 early denials, 82 delayed submissions at exactly seven simulated days, 164 review notes and 21 projects restored. Synthetic records only.');
+  console.log('97 initial submissions, 97 early denials, 97 delayed submissions at exactly seven simulated days, 194 review notes and 21 projects restored. Synthetic records only.');
 }finally{
   await browser?.close();
   if(server.listening)server.close();

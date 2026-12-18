@@ -124,5 +124,92 @@ print("Sensitivity", len(alt), alt.mean())`],
     assignment:'Write a reproducible research brief. Verify the original mean by weighted sums without repeat. Compare G2−G1 and G3−G2 and prove their means add to yours on a common sample. State selection, clustering, scale and privacy limits. Propose a prospective comparison with consent, retention checks, baseline balance, outcome masking and a plan for missing outcomes. Export code with the exact question, attribution, results and a claim you would withdraw.',
     debug:'Check that frequencies total 649 and differences stay within ±20. Filtering before repeat requires the same mask for values and weights. Record counts separately for both analyses.',
     check:'649 records, mean change about +.507 points and sample SD 1.821. Excluding final zeros leaves 634 records and +.686. A complete audit explains selection and uncertainty, keeps the sign and units, cites the archive and limits inference to recorded grades. No claim about teaching effects follows.',
-    ref:'uci14',focus:'Variable table and dataset notes. Before reading, define the target measure. Afterward distinguish predicting a final grade with earlier scores from estimating an intervention effect.'}
+    ref:'uci14',focus:'Variable table and dataset notes. Before reading, define the target measure. Afterward distinguish predicting a final grade with earlier scores from estimating an intervention effect.'},
+  incidence:{
+    name:'08 · Who bears a fee, and what does it repair?',
+    need:'integral',school:'economics',
+    source:'Constructed competitive market. Quantities are divisible loads per day. Prices, marginal costs and fees are pounds per load.',
+    lesson:[
+      'A city collects a disposal fee from haulers. A customer values the marginal load at 44 − 3Q, and the marginal cost to a hauler is 4 + 2Q. At positive volume Q the customer pays the hauler’s net price plus fee t. Rearrange 44 − 3Q = 4 + 2Q + t. Each £5 increase cuts a load per day, raising the customer price by £3 and reducing the hauler’s net price by £2. Charging the customer directly leaves this calculation unchanged if collection is costless and compliance complete.',
+      'At £40 the last gain available at the origin is exhausted. np.maximum clips the quantity at zero. There is no transaction price for an empty market. np.where records a missing price as NaN there. Use the active mask to check the price gap only on trading days.',
+      'Each additional load causes £10 of damage to neighbors. Count tax receipts as a transfer with equal weight on all parties. Net surplus is the integral of marginal value less marginal cost and damage. The integrand 30 − 5Q gives 30Q − 2.5Q² pounds per day. At Q = 2 the two endpoint heights are 30 and 20, averaging 25, for a total of 50. This independently checks the quadratic.',
+      'The graph shows surplus against index i, where each step raises the fee by £5. np.argmax reports the first maximum in a grid. For a continuous optimum, check where the marginal net gain changes sign and inspect the boundary. Market power or harm that varies with load would require a new argument.'
+    ],
+    predict:'At £10 who absorbs more of the fee? Could welfare rise even as trade falls? Mark the last trading point on the grid before running.',
+    code:[`import numpy as np
+fee = np.arange(0, 51, 5)
+q = np.maximum(0, (40 - fee) / 5)
+active = q > 0
+print("Loads", q)`,`buyer = np.where(active, 44 - 3*q, np.nan)
+seller = np.where(active, 4 + 2*q, np.nan)
+assert np.allclose((buyer - seller)[active], fee[active])
+print("Gross and net at £10", buyer[fee == 10], seller[fee == 10])`,`harm = 10
+surplus = (40 - harm)*q - 2.5*q**2
+print(surplus.tolist())
+i = surplus.argmax()
+print("Fee and daily surplus", fee[i], surplus[i])`],
+    assignment:'Replace harm by £15. Choose a fee restricted to multiples of £10. Defend every tie by hand, then compare with the unrestricted solution. Independently reconstruct surplus as buyer surplus plus hauler surplus plus revenue less damage. With unrestricted fees, show one change under which revenue and welfare move in opposite directions.',
+    debug:'If the reconstructed surplus is too small by tQ, locate the missing transfer. If a price appears at zero volume, inspect the active mask. An empty £10 selection means the grid skipped that fee.',
+    check:'For £15 harm the unrestricted solution trades 5 at fee £15 with surplus £62.50 per day. Fees of £10 and £20 give quantities 6 and 4, both worth £60. Buyer and hauler surplus are 1.5Q² and Q². From fee 15 to 20, revenue rises from 75 to 80 as welfare falls. No incidence statement follows from these totals alone.',
+    ref:'external15',focus:'Before lecture 24 draw the private supply and social cost curves separately. Afterward identify which features of this example make a constant fee sufficient.'},
+  equilibrium:{
+    name:'09 · Audit a sealed bid for profitable deviations',
+    need:'valuation',school:'strategy',
+    source:'Constructed first-price auction, two bidders, one item, independent values of 1 or 3 credits with equal probabilities. A fair coin breaks ties, including zero bids.',
+    lesson:[
+      'Each bidder privately sees a value v and submits an integer bid from 0 through v. Winning returns v minus your own bid. Losing returns zero. Risk-neutral bidders maximize expected credits. A pure strategy lists two bids, one for each possible value. A symmetric equilibrium requires each listed bid to be a best response when the opponent uses the same list.',
+      'Test the strategy (0, 2). For a bidder worth 3 who bids 2, a low rival loses and a high rival ties. Independence leaves the two rival types equally likely even after seeing your value. The expected return is (3 − 2) × (1/2 + 1/4) = 0.75. A bid of 1 loses to the high type but earns 2 against the low type. The gain from switching is 1 − 0.75 = 0.25.',
+      'b[:, None] gives each possible bid a row. The two rival bids form the columns. NumPy compares every row with both columns by broadcasting. A strict win scores one, a tie scores half. Matrix multiplication by the probability vector averages across columns. This produces one expected payoff per feasible bid. The plot index is your bid when your value is 3.',
+      'Regret is the largest achievable payoff minus the prescribed payoff. Record it separately for each value. One positive entry disproves equilibrium. Zero at both values rules out every unilateral switch here because each type has positive probability and the tests exhaust its bids. A random mixture cannot beat its best component. This does not identify asymmetric or mixed equilibria.'
+    ],
+    predict:'Which value has a profitable deviation against (0, 2)? Trace a tie at zero before inspecting the payoff arrays.',
+    code:[`import numpy as np
+prob = np.array([.5, .5])
+def returns(v, rival):
+    b = np.arange(v + 1)
+    win = (b[:, None] > rival) + .5*(b[:, None] == rival)
+    return (v - b) * (win @ prob)`,`def regrets(policy):
+    gains = []
+    for value, bid in zip((1, 3), policy):
+        pay = returns(value, policy)
+        gains.append(float(pay.max() - pay[bid]))
+    return gains
+print(returns(3, (0, 2)).tolist())
+print("Regrets", regrets((0, 2)))`,`for low in range(2):
+    for high in range(4):
+        policy = (low, high)
+        if max(regrets(policy)) == 0:
+            print("Equilibrium", policy)`],
+    assignment:'Give the high type probability .75. Which rejected strategy now survives? Implement a second check using explicit loops and fair-coin branches. For each surviving policy compute expected seller revenue and the probability that a lower valuation wins. Explain why removing a weakly dominated bid can change the equilibrium list.',
+    debug:'Print the win matrix before averaging. Two identical rival bids still represent two types. Keep ties for best payoff. argmax alone discards later optimizers. Exact equality works for these short dyadic calculations. For other probabilities use fractions or bound numerical error.',
+    check:'At .75 all of (0,1), (0,2), (1,1), (1,2) survive. Against (0,2) a high type earns .625 at 2 and .5 at 1. Expected revenues in order are .9375, 1.875, 1 and 1.9375. Only pooling at 1 sometimes allocates to a lower value, with probability .1875. At value 1, bidding 0 weakly dominates bidding 1, with strict gain against 0.',
+    ref:'auction15',focus:'Read the first-price discussion. Locate the trade between the chance of winning and surplus conditional on winning. Which part of the calculation would change with a common value?'},
+  coverage:{
+    name:'10 · Can repeated readings defeat a confidence interval?',
+    need:'paired',school:'mathematics',
+    source:'Synthetic repeated-measurement experiment. Independent normal group and reading errors, known marginal variance one. Seeded simulations are practice data.',
+    lesson:[
+      'Suppose twelve independent instruments each record seven measurements of the same target μ. A shared temporary calibration shift makes readings on one instrument move together. Coverage asks how often a procedure encloses μ across whole new experiments, including newly drawn shifts. Repeating the analysis on just one experiment cannot answer this.',
+      'Write a reading as μ + √ρ Z + √(1 − ρ) E. Each instrument gets one standard normal Z. Each reading gets its own standard normal E, all draws independent. Variances add to one. The only shared term for a pair on one instrument contributes covariance ρ. Array axes are repetition, instrument, reading. Giving the shift a final axis of length one reuses it across the seven readings.',
+      'For g instruments with m readings each, the mean shift has variance ρ/g. The mean independent noise has variance (1 − ρ)/(gm). Add them to get [1 + (m − 1)ρ]/(gm). For two instruments with two readings each and ρ = 1, the effective sample has two independent values. The naive variance 1/4 misses half the variance.',
+      'The mean is normal here. Adding and subtracting 1.96 true standard errors gives roughly 95% coverage. In each repetition check whether the absolute mean error fits that radius. Averaging Boolean results estimates coverage. The trace shows naive coverage at correlations 0, .25, .5, .75, 1. Reusing the same draws pairs the comparisons. Each plotted estimate has simulation standard error at most .5/√R for R independent experiments. Estimating correlation from a few groups would change the procedure.'
+    ],
+    predict:'Which interval should under-cover as correlation rises? At ρ = .5 by what factor does it miss the correct radius?',
+    code:[`import numpy as np
+rng = np.random.default_rng(915)
+R, g, m, mu = 4000, 12, 7, 3
+z = rng.normal(size=(R, g, 1))
+e = rng.normal(size=(R, g, m))`,`def audit(rho):
+    y = mu + np.sqrt(rho)*z + np.sqrt(1-rho)*e
+    error = np.abs(y.mean(axis=(1, 2)) - mu)
+    radius = 1.96 / np.sqrt(g*m)
+    scale = np.sqrt(1 + (m-1)*rho)
+    return [(error <= r).mean() for r in (radius, radius*scale)]`,`table = np.array([audit(rho) for rho in np.linspace(0, 1, 5)])
+print(table[:, 0].tolist())
+print("Adjusted coverage", table[:, 1])
+print("Maximum simulation SE", .5/np.sqrt(R))`],
+    assignment:'Derive exact naive coverage at .5 using a standard normal table. Repeat with a different seed. Then replace 12 × 7 by 28 × 3. Compare predicted and observed coverage and interval width at fixed total readings. Test m = 1. Identify one systematic measurement error neither interval handles.',
+    debug:'Check that error has shape (R,). If the methods agree at ρ = 1 and m > 1, print z.shape. Redrawing a shift for every reading destroys the dependence. Re-run from the first cell after changing the dimensions.',
+    check:'At .5 the two inflation factors for variance are 4 and 2. Naive coverage is the central standard normal area within 1.96/√factor, about .673 and .834. The adjusted width falls by a factor of √2. At m = 1 methods agree exactly using the same draws. A common fixed offset can move both intervals off target.',
+    ref:'coverage15',focus:'Read §13.3 on interpreting confidence. Contrast an interval built by resampling with our known-variance interval. What would have to travel together in a resample of these instruments?'}
 };

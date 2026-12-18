@@ -108,7 +108,10 @@
         modes={'Get oriented':p(guide[page]||'Start with a question you care about. Write a prediction, record two contrasting settings and explain what would weaken your claim. A calculation alone is only one piece of evidence.')+link('course/intro','Begin with foundations')+' · '+link('paths','Research pathways')+' · '+link('assessment','Check prior knowledge'),'Definitions':glossary,'Resume':link('today','Open your study plan')+' · '+link('notebook','Back up your drafts')};
       }
       if(!secure&&page==='compute'&&Object.hasOwn(PythonPath,step))modes=ui.faculty.python(step);
-      else if(page==='specialize'&&Specialization.read(id)){
+      else if(page==='pathway'&&Object.hasOwn(UniversityCatalog.programs,id)){
+        const [,schools,needs,,rubric]=UniversityCatalog.programs[id];
+        modes={'Review prerequisites':refs(needs.split(' ')),'Compare methods':schools.split(' ').map(k=>p(UniversityCatalog.schools[k].limit)+link('school/'+k,UniversityCatalog.schools[k].lesson)).join(''),'Check the argument':p(rubric)};
+      }else if(page==='specialize'&&Specialization.read(id)){
         const a=Specialization.read(id);
         modes={'Foundations':refs(a.needs),'Next question':p(a.stages.find((s,i)=>!ui.text('specialization-v1-'+id+'-'+i+'-saved'))?.hint||'Test the central claim of your project under a changed assumption.'),'Project criteria':p(a.rubric)};
       }else if(page==='reading'&&University.section(id)){

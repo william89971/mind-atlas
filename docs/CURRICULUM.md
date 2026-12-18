@@ -1,5 +1,9 @@
 # Curriculum and preparation pathways
 
+## University checkpoint
+
+Enter through [Schools and programs](../game/study/index.html#schools). Shared mathematics, statistics, logic, programming, methods, critical reasoning and communication reuse taught lessons. The [Berkeley route](../game/study/index.html#preparation) describes preparation without promising admission, eligibility or credit. Follow the existing 21 courses into the [seminars](COMPLETION-015.md) for practice, independent work and a changed delayed defense. [Human Decision-Making](../game/study/index.html#pathway/decision) combines detection, attention, opportunity cost and experimental design. The seven joint projects and eight specializations have separate assisted practice and written forms. The [topic map](subjects.json) records the missing sequences.
+
 Mind Atlas supports independent study across six pillars of cognitive science. Use [educational standards](EDUCATIONAL_STANDARDS.md) to design instruction, the [exit-task register](COMPETENCIES-012.md) to inspect gaps and [project status](PROJECT_STATUS.md) for the current release. No university endorses this plan. Check [Berkeley transfer resources](https://cogsci.berkeley.edu/undergraduate-program/resources/transfer-students-resources), [ASSIST](https://assist.org/) and an adviser for formal requirements.
 
 ## Reading and updating this map

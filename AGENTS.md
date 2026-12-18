@@ -1,5 +1,9 @@
 # Working on Mind Atlas
 
+## Current university branch
+
+Read [the register](docs/completion.json), [latest checkpoints](docs/execution.jsonl) and [current review](docs/COMPLETION-015.md) before continuing. Preserve the frozen handoff and its evidence. Regenerate indexes only after reviewing changed tasks and judgments. A passing structural test does not approve instructional content. Changes to timings, distributions, assistance rules or denominators require new reference checks. Preserve existing responses and the meaning of past forms.
+
 These instructions apply across this repository. Mind Atlas is an open-source cognitive science education and research platform. The Game-Anything field investigations are one way into that work.
 
 ## Non-negotiables

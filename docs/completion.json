@@ -1,0 +1,4181 @@
+{
+  "base": "517ee7f64ff76dcea40bc15624a06c52bd15311b",
+  "version": "1.8.0",
+  "reviewDate": "2026-12-18",
+  "reviewer": "Codex internal author and cross-agent QA",
+  "phase": "Course remediation, school pilots and verification",
+  "execution": "docs/execution.jsonl",
+  "technicalEvidence": "docs/VERIFICATION.md",
+  "academicEvidence": "Course and school review files describe selected checks. All expanded scopes require further validation.",
+  "independentReview": "pending",
+  "learnerOutcomes": "unmeasured",
+  "gates": [
+    "1. Its academic scope and learning objectives are explicit.",
+    "2. Its prerequisites are present or appropriately supported.",
+    "3. It contains coherent and sufficiently substantive instructional units.",
+    "4. Important concepts receive adequate explanations.",
+    "5. Appropriate worked examples and independent exercises are available.",
+    "6. Relevant scientific or mathematical interactions function correctly.",
+    "7. Learners can practice the intended competencies.",
+    "8. Assessments meaningfully evaluate those competencies.",
+    "9. Academic sources are credible and verifiable.",
+    "10. The course concludes with appropriate cumulative assessment.",
+    "11. Consequential defects have been resolved.",
+    "12. Its limitations and verification status are documented."
+  ],
+  "decision": "Any open, missing or unverified gate blocks advancement. The prior bounded decisions do not extend to the new material.",
+  "next": "Begin with signal in the course array. Address open gates and collect adversarial reader judgments on joint model comparisons.",
+  "defects": [
+    {
+      "id": "D1",
+      "title": "Historical backups can be rejected after course expansion",
+      "status": "regression-tested",
+      "evidence": "docs/EXAM-HISTORY.md"
+    },
+    {
+      "id": "D2",
+      "title": "All 82 lesson diagnostics exhaust their prompt pool",
+      "status": "regression-tested",
+      "evidence": "docs/DIAGNOSTICS.md"
+    },
+    {
+      "id": "D3",
+      "title": "Correct answers coincide with misconception answers",
+      "status": "regression-tested",
+      "evidence": "docs/DIAGNOSTICS.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "M1",
+      "requirement": "Preserve and complete the original Mind Atlas curriculum",
+      "status": "partial",
+      "evidence": "docs/COMPLETION-015.md",
+      "remaining": "Close every course gate and document independent judgments separately."
+    },
+    {
+      "id": "M2",
+      "requirement": "Establish an expanded academic institution",
+      "status": "partial",
+      "evidence": "game/study/schools.js",
+      "remaining": "Build and verify the remaining sequences across all eight schools."
+    },
+    {
+      "id": "M3",
+      "requirement": "Update permanent project documentation",
+      "status": "partial",
+      "evidence": "docs/PROJECT_STATUS.md",
+      "remaining": "Synchronize future milestones and review dates."
+    },
+    {
+      "id": "M4",
+      "requirement": "Benchmark the institution against leading universities",
+      "status": "partial",
+      "evidence": "docs/RESEARCH-015.md",
+      "remaining": "Compare upper-division assessments and field methods against additional departments."
+    },
+    {
+      "id": "M5",
+      "requirement": "Complete Cognitive Science",
+      "status": "partial",
+      "evidence": "docs/subjects.json",
+      "remaining": "Resolve uncovered subfields, including anthropology field methods."
+    },
+    {
+      "id": "M6",
+      "requirement": "Build a comprehensive School of Psychology",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-B.md",
+      "remaining": "Extend developmental measurement through the remaining psychology sequence."
+    },
+    {
+      "id": "M7",
+      "requirement": "Build a comprehensive School of Microeconomics",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-A.md",
+      "remaining": "Complete the market, production and policy progression with empirical work."
+    },
+    {
+      "id": "M8",
+      "requirement": "Build a comprehensive School of Game Theory",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-D.md",
+      "remaining": "Extend strategic reasoning beyond matrix games and auctions."
+    },
+    {
+      "id": "M9",
+      "requirement": "Build a comprehensive School of Persuasion and Communication",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-C.md",
+      "remaining": "Add observed delivery, audience feedback and revision across contexts."
+    },
+    {
+      "id": "M10",
+      "requirement": "Build a comprehensive School of Ethics and Philosophy",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-C.md",
+      "remaining": "Extend competing theories and sustained primary-text analysis."
+    },
+    {
+      "id": "M11",
+      "requirement": "Build a comprehensive School of Mathematics and Statistics",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-A.md",
+      "remaining": "Complete rigorous proof, multivariate and advanced statistical pathways."
+    },
+    {
+      "id": "M12",
+      "requirement": "Build a comprehensive School of Computer Science and Artificial Intelligence",
+      "status": "partial",
+      "evidence": "docs/ADVANCED-D.md",
+      "remaining": "Extend systems, algorithms, representation and AI research."
+    },
+    {
+      "id": "M13",
+      "requirement": "Establish major interdisciplinary programs",
+      "status": "partial",
+      "evidence": "game/study/university.js",
+      "remaining": "Develop each project into a full, assessed multi-course program."
+    },
+    {
+      "id": "M14",
+      "requirement": "Build interconnected intellectual pathways",
+      "status": "partial",
+      "evidence": "game/study/schools.js",
+      "remaining": "Verify transfer across disciplines with unfamiliar joint questions."
+    },
+    {
+      "id": "M15",
+      "requirement": "Apply the complete Mind Atlas teaching philosophy",
+      "status": "partial",
+      "evidence": "docs/TEACHING_PHILOSOPHY.md",
+      "remaining": "Observe real beginner difficulties and advanced transfer."
+    },
+    {
+      "id": "M16",
+      "requirement": "Transform lessons into exceptional educational experiences",
+      "status": "partial",
+      "evidence": "game/study/university.js",
+      "remaining": "Review every derivation, misconception route and investigation with learners."
+    },
+    {
+      "id": "M17",
+      "requirement": "Establish complete prerequisite pathways",
+      "status": "partial",
+      "evidence": "agents/university-check.mjs",
+      "remaining": "Review conceptual sufficiency of each prerequisite and add missing bridges."
+    },
+    {
+      "id": "M18",
+      "requirement": "Develop the universal academic mentor",
+      "status": "partial",
+      "evidence": "game/study/mentor.js",
+      "remaining": "Test help levels across every mode, add grounded argument-specific feedback."
+    },
+    {
+      "id": "M19",
+      "requirement": "Build sophisticated mastery and assessment systems",
+      "status": "partial",
+      "evidence": "docs/DIAGNOSTICS.md",
+      "remaining": "Equate forms, estimate classification error and evaluate delayed reasoning with readers."
+    },
+    {
+      "id": "M20",
+      "requirement": "Develop world-class academic laboratories",
+      "status": "partial",
+      "evidence": "game/study/schools.js",
+      "remaining": "Complete scientific models, calibration and replication sequences."
+    },
+    {
+      "id": "M21",
+      "requirement": "Build an Economics Laboratory",
+      "status": "partial",
+      "evidence": "game/study/advanced-a.js",
+      "remaining": "Add market dynamics, heterogeneous agents and empirical calibration."
+    },
+    {
+      "id": "M22",
+      "requirement": "Build a Strategic Intelligence Laboratory",
+      "status": "partial",
+      "evidence": "game/study/advanced-d.js",
+      "remaining": "Add sequential decisions, opponent play and repeated-game tournaments."
+    },
+    {
+      "id": "M23",
+      "requirement": "Build a Communication and Argumentation Laboratory",
+      "status": "partial",
+      "evidence": "game/study/advanced-c.js",
+      "remaining": "Add interactive audience responses, moderation and argument mapping."
+    },
+    {
+      "id": "M24",
+      "requirement": "Expand the scientific computing environment",
+      "status": "partial",
+      "evidence": "game/study/python-path.js",
+      "remaining": "Extend libraries, larger licensed datasets and multi-file reproducibility."
+    },
+    {
+      "id": "M25",
+      "requirement": "Continuously research credible academic web resources",
+      "status": "partial",
+      "evidence": "docs/RESEARCH-015.md",
+      "remaining": "Recheck links and first-party findings as content changes."
+    },
+    {
+      "id": "M26",
+      "requirement": "Continuously research open-source GitHub repositories",
+      "status": "partial",
+      "evidence": "docs/RESEARCH-015.md",
+      "remaining": "Evaluate licenses, provenance, security and runtime cost before adoption."
+    },
+    {
+      "id": "M27",
+      "requirement": "Preserve and extend the academic design system",
+      "status": "partial",
+      "evidence": "game/study/journal.css",
+      "remaining": "Audit interaction density and legibility on additional devices."
+    },
+    {
+      "id": "M28",
+      "requirement": "Develop a personal academic operating system",
+      "status": "partial",
+      "evidence": "game/study/university.js",
+      "remaining": "Unify cross-school scheduling, reader feedback and portfolio search."
+    },
+    {
+      "id": "M29",
+      "requirement": "Preserve accessibility and open education",
+      "status": "partial",
+      "evidence": "agents/university-browser.mjs",
+      "remaining": "Manual assistive technology, low-storage and multilingual review."
+    },
+    {
+      "id": "M30",
+      "requirement": "Establish a comprehensive academic scope",
+      "status": "partial",
+      "evidence": "docs/subjects.json",
+      "remaining": "Resolve every partial and missing topic, then recheck bounded skills in context."
+    },
+    {
+      "id": "M31",
+      "requirement": "Apply a strict academic completion contract",
+      "status": "partial",
+      "evidence": "docs/COMPLETION-015.md",
+      "remaining": "Meet all twelve gates at every scope."
+    },
+    {
+      "id": "M32",
+      "requirement": "Create a self-directed execution system",
+      "status": "partial",
+      "evidence": "docs/execution.jsonl",
+      "remaining": "Keep the register and evidence synchronized after each cycle."
+    },
+    {
+      "id": "M33",
+      "requirement": "Follow a substantial execution sequence",
+      "status": "partial",
+      "evidence": "docs/ROADMAP.md",
+      "remaining": "Complete and verify all remaining academic milestones."
+    },
+    {
+      "id": "M34",
+      "requirement": "Independently verify scientific, mathematical and academic correctness",
+      "status": "partial",
+      "evidence": "docs/DIAGNOSTIC-REVIEW.md",
+      "remaining": "Independent derivations for remaining keys and outside scientific review."
+    },
+    {
+      "id": "M35",
+      "requirement": "Verify every consequential application workflow",
+      "status": "partial",
+      "evidence": "docs/VERIFICATION.md",
+      "remaining": "Complete the browser, device, learner and interruption matrix."
+    },
+    {
+      "id": "M36",
+      "requirement": "Conduct adversarial institutional review",
+      "status": "partial",
+      "evidence": "docs/COMPLETION-015.md",
+      "remaining": "Repeat adversarial review with novices, expert readers and transfer students."
+    },
+    {
+      "id": "M37",
+      "requirement": "Update permanent documentation and release evidence",
+      "status": "partial",
+      "evidence": "docs/DEVELOPMENT.md",
+      "remaining": "Keep future exports and clean extraction evidence current."
+    },
+    {
+      "id": "M38",
+      "requirement": "Final completion directive",
+      "status": "partial",
+      "evidence": "docs/execution.jsonl",
+      "remaining": "Deliver full institutional scope after verification."
+    },
+    {
+      "id": "R1",
+      "requirement": "Complete all 21 original courses under the established academic completion contract. Reaudit the two courses currently meeting bounded internal acceptance criteria and resolve the deficiencies in the remaining 19. Do not allow expansion into new disciplines to displace this requirement.",
+      "status": "partial",
+      "evidence": "docs/COMPLETION-015.md",
+      "remaining": "Review unmet gates across the 21 expanded scopes."
+    },
+    {
+      "id": "R2",
+      "requirement": "Establish explicit academic completion criteria for every newly added school. Develop a comprehensive curriculum matrix mapping every major subject in the original master directive to its instructional content, prerequisites, worked examples, independent assignments, assessments, academic references and verification status.",
+      "status": "partial",
+      "evidence": "docs/EDUCATIONAL_STANDARDS.md",
+      "remaining": "Apply all school gates to each subject strand."
+    },
+    {
+      "id": "R3",
+      "requirement": "Ensure that every academic school eventually supports a coherent progression from beginner foundations through intermediate and advanced instruction. Do not classify a school as complete because it contains one introductory course or a single interdisciplinary pathway.",
+      "status": "partial",
+      "evidence": "docs/subjects.json",
+      "remaining": "Build missing beginner-to-research sequences."
+    },
+    {
+      "id": "R4",
+      "requirement": "Build a university-inspired shared core curriculum in mathematics, statistics, logic, programming, scientific methodology, critical reasoning and academic communication. These foundations should prepare learners for advanced study across all eight schools.",
+      "status": "partial",
+      "evidence": "game/study/university.js",
+      "remaining": "Finish assessed shared foundations and placement evidence."
+    },
+    {
+      "id": "R5",
+      "requirement": "Develop substantial independent academic assignments appropriate to each discipline, including mathematical proofs, economic analysis, strategic reasoning, scientific experiments, computational projects, philosophical essays, argument construction, negotiation exercises and research reports.",
+      "status": "partial",
+      "evidence": "game/study/specialization.js",
+      "remaining": "Review independent assignments with multiple human readers."
+    },
+    {
+      "id": "R6",
+      "requirement": "Ensure that academic completeness reflects genuine instructional depth. Do not confuse competency mapping, functioning pages, passing software tests or large content counts with a comprehensive education.",
+      "status": "partial",
+      "evidence": "docs/COMPLETION-015.md",
+      "remaining": "Verify reasoning and depth for every objective."
+    },
+    {
+      "id": "R7",
+      "requirement": "Integrate specific high-quality lectures, YouTube videos, textbook chapters, scientific illustrations, interactive explanations and primary research directly into appropriate learning sequences. Continue actively researching credible academic websites and open-source GitHub repositories throughout development.",
+      "status": "partial",
+      "evidence": "docs/ACADEMIC_SOURCES.md",
+      "remaining": "Expand accessible, licensed media and annotated primary sources."
+    },
+    {
+      "id": "R8",
+      "requirement": "Support both interdisciplinary education and individual academic specialization. A learner should be able to pursue comprehensive study in economics, psychology, computer science, mathematics or another school while benefiting from shared foundations and interdisciplinary connections.",
+      "status": "partial",
+      "evidence": "game/study/schools.js",
+      "remaining": "Complete individual and joint curricula beyond projects."
+    },
+    {
+      "id": "R9",
+      "requirement": "Preserve the established teaching philosophy throughout the actual implementation. Combine direct instruction, Socratic questioning, mastery learning, experiential learning, cognitive apprenticeship, constructivist instruction, scientific inquiry and productive intellectual difficulty.",
+      "status": "partial",
+      "evidence": "docs/TEACHING_PHILOSOPHY.md",
+      "remaining": "Test scaffolding and fading with real learners."
+    },
+    {
+      "id": "R10",
+      "requirement": "Preserve and extend the editorial educational design. Make the expanded institution visually coherent, intuitive, welcoming and academically sophisticated. Prioritize the learning material rather than decorative dashboards.",
+      "status": "partial",
+      "evidence": "game/study/journal.css",
+      "remaining": "Extend visual review through every reachable study state."
+    },
+    {
+      "id": "R11",
+      "requirement": "Thoroughly verify the academic registry, storage migrations, historical learner records, offline expansion packs, computational environments and original Field Station before accepting consequential architectural changes.",
+      "status": "partial",
+      "evidence": "docs/VERIFICATION.md",
+      "remaining": "Complete long-term storage, expansion and interoperability checks."
+    },
+    {
+      "id": "R12",
+      "requirement": "Continue autonomously through every implementation milestone. Completing an individual course, a flagship pathway or a working preliminary release is not sufficient reason to stop. Reevaluate outstanding requirements and continue implementing them wherever responsibly possible.",
+      "status": "partial",
+      "evidence": "docs/execution.jsonl",
+      "remaining": "Continue all outstanding milestones."
+    },
+    {
+      "id": "R13",
+      "requirement": "Maintain a persistent, machine-readable completion register and execution record so that work can resume without losing context if additional development sessions become necessary. Record actual acceptance evidence, unresolved requirements and next actions.",
+      "status": "partial",
+      "evidence": "agents/university-check.mjs",
+      "remaining": "Maintain new scope, source versions and decisions."
+    },
+    {
+      "id": "R14",
+      "requirement": "Before concluding, conduct a requirement-by-requirement audit against the original master directive. Resolve remaining consequential deficiencies wherever feasible. Distinguish genuinely completed academic resources from partially implemented or planned resources.",
+      "status": "partial",
+      "evidence": "docs/requirements.json",
+      "remaining": "Reassess each remaining exception before final acceptance."
+    },
+    {
+      "id": "A1",
+      "requirement": "Keep focused courses and combine them into increasingly comprehensive academic sequences. Keep the original learning objectives intact.",
+      "status": "partial",
+      "evidence": "game/study/university.js",
+      "remaining": "Expand the linked sequences while preserving lesson IDs."
+    },
+    {
+      "id": "A2",
+      "requirement": "Deliver verified improvements in stages, prioritizing all 21 original courses. Continue through subsequent milestones.",
+      "status": "partial",
+      "evidence": "docs/execution.jsonl",
+      "remaining": "Verify all course scopes before declaring completion."
+    },
+    {
+      "id": "A3",
+      "requirement": "Keep a guided investigation as the first Academy experience, with access to the school catalog, Berkeley preparation and Field Station.",
+      "status": "partial",
+      "evidence": "game/study/inquiry.js",
+      "remaining": "Verify accessibility with new learners entering via the Academy."
+    },
+    {
+      "id": "A4",
+      "requirement": "Make Human Decision-Making the first end-to-end interdisciplinary integration test. All seven programs stay in scope.",
+      "status": "partial",
+      "evidence": "game/study/schools.js",
+      "remaining": "Evaluate the Human Decision-Making defense against new evidence."
+    },
+    {
+      "id": "A5",
+      "requirement": "Preserve the existing offline core. Provide optional downloadable academic packs and a download-everything option.",
+      "status": "partial",
+      "evidence": "game/study/university.js",
+      "remaining": "Exercise eviction and additional downloadable curricula."
+    },
+    {
+      "id": "A6",
+      "requirement": "Retain authored offline mentorship. Investigate optional grounded assistance separately. No mandatory generative AI integration.",
+      "status": "partial",
+      "evidence": "game/study/mentor.js",
+      "remaining": "Evaluate optional grounded assistance separately. Keep offline help available."
+    }
+  ],
+  "courses": [
+    {
+      "id": "signal",
+      "readerSample": "rates",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/signal",
+      "exam": "#exam/signal",
+      "units": [
+        "rates",
+        "criterion",
+        "sampling",
+        "bayes",
+        "learning",
+        "inquiry"
+      ],
+      "originalTeachingGap": "Derive continuous probabilities from densities, explain non-normal models and dependence. Teach unequal costs and boundary corrections before interpretation.",
+      "originalAssessmentGap": "Estimate uncertainty from new observer records, compare criteria and competing mechanisms. Extend Heeger and CS109 with a documented psychophysics dataset.",
+      "sources": [
+        "https://psychclassics.yorku.ca/Peirce/small-diffs.htm",
+        "https://www.cns.nyu.edu/~david/handouts/sdt/sdt.html"
+      ],
+      "test": "agents/seminars-a.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Conditional detection, threshold models, correlated binary judgments, decisions under costs, a scalar learner and a consensus invariant.",
+        "evidence": "Six paired written cases, density and gradient checks, Peirce and Jastrow comparison with transcription sensitivity, deferred threshold and generalization tests. See docs/REVIEW-A.md.",
+        "remaining": "Exercise both routes offline for each unit and check the rendered tables against the expanded prompts. Full participant-level model comparison and sampling across settings remain outside this scope.",
+        "file": "docs/REVIEW-A.md"
+      }
+    },
+    {
+      "id": "memory",
+      "readerSample": "savings",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/memory",
+      "exam": "#exam/memory",
+      "units": [
+        "savings",
+        "decay",
+        "fit",
+        "plasticity",
+        "transfer"
+      ],
+      "originalTeachingGap": "Need retrieval versus storage experiments, multiple memory systems, model identifiability and individual-level residuals.",
+      "originalAssessmentGap": "Challenge a held-out curve across participants and connect to physiology. Add participant-level sources beyond the published savings series.",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644",
+        "https://nobaproject.com/modules/memory-encoding-storage-retrieval",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2649674/"
+      ],
+      "test": "agents/seminars-b.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Distinguish retrieval from loss, calibrate a savings curve, challenge a context account and audit the assignment of practice.",
+        "evidence": "A historical shape transfers unevenly across four delays after early calibration. The clinical dissociation, input-specific rival and cluster allocation example constrain different types of inference.",
+        "remaining": "Require an untouched participant-level validation with alternative cue conditions and a physiological contrast. Recheck revision and delayed reassessment offline. One calibrated learner cannot test a population forecast.",
+        "file": "docs/REVIEW-B.md"
+      }
+    },
+    {
+      "id": "intro",
+      "readerSample": "crossroads",
+      "status": "partial",
+      "priorDecision": "bounded design only, see docs/COMPLETION-014.md",
+      "project": "#research/intro",
+      "exam": "#exam/intro",
+      "units": [
+        "crossroads",
+        "symbols",
+        "levels"
+      ],
+      "sources": [
+        "https://plato.stanford.edu/entries/cognitive-science/",
+        "https://nobaproject.com/modules/research-designs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3107299/"
+      ],
+      "test": "agents/seminars-c.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "An introduction to six disciplinary questions, discriminating trials, clue-based updating and three levels of explanation. The museum audit extends the original short course.",
+        "evidence": "The original faculty forms, case-specific repairs and fresh written pairs require changed assumptions. Independent overlap bounds, normalization, update order and lab invariants agree. The project asks for a falsifier at a new prevalence.",
+        "remaining": "Recheck revised successful and mistaken routes through export and delayed review, including offline access. Have a reader challenge disciplinary distinctions and a boundary test in a new memo.",
+        "file": "docs/REVIEW-C.md"
+      }
+    },
+    {
+      "id": "neuro",
+      "readerSample": "ions",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/neuro",
+      "exam": "#exam/neuro",
+      "units": [
+        "ions",
+        "impulses",
+        "vesicles",
+        "circuits",
+        "localize"
+      ],
+      "originalTeachingGap": "Current balance strengthened. Need membrane capacitance from units, channel kinetics, transmitter diversity, pathways and spatial measurement limits.",
+      "originalAssessmentGap": "Distinguish a circuit intervention from a successful decoder on empirical data. Pair Byrne with methods for population recordings.",
+      "sources": [
+        "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html",
+        "https://neuronaldynamics.epfl.ch/online/Ch2.S2.html",
+        "https://neuronaldynamics.epfl.ch/online/Ch3.S1.html",
+        "https://mne.tools/stable/auto_tutorials/preprocessing/55_setting_eeg_reference.html",
+        "https://physionet.org/content/eegmmidb/1.0.0/"
+      ],
+      "test": "agents/seminars-b.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Infer parameters in a passive membrane, gated conductance and release model, then separate a pathway intervention from single-channel decoding.",
+        "evidence": "Unit conversions and endpoint rates constrain the mechanisms. The measured Oz trace yields distinct counts under two thresholds. Referencing and block order provide explicit counterexamples to identification.",
+        "remaining": "Recheck a mistaken attribution and corrected decision through delayed offline review. Add a counterbalanced multichannel case with held-out people before making stronger population or pathway claims.",
+        "file": "docs/REVIEW-B.md"
+      }
+    },
+    {
+      "id": "language",
+      "readerSample": "phonology",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/language",
+      "exam": "#exam/language",
+      "units": [
+        "phonology",
+        "structure",
+        "meaning"
+      ],
+      "originalTeachingGap": "Minimal-pair reasoning strengthened. Need articulatory transcription, morphology, compositional semantics and acquisition evidence across languages.",
+      "originalAssessmentGap": "Annotate new speech, assess disagreement and distinguish labeling from discrimination. Add a licensed corpus to Essentials of Linguistics.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC166444/",
+        "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/3-3-describing-consonants-place-and-phonation/",
+        "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/allomorphy/",
+        "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/7-3-what-does-this-sentence-mean-entailments-vs-implicatures/",
+        "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/11-8-developing-meaning/",
+        "https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690",
+        "https://ocw.mit.edu/courses/24-900-introduction-to-linguistics-fall-2012/pages/assignments/"
+      ],
+      "test": "agents/seminars-c.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Phonetic landmarks, contrast, regular suffixes, grouping and composition, with an initial acquisition study audit.",
+        "evidence": "The pronunciation grouping matches the pinned CMUdict sample. The new coding manuals disagree on one synthetic landmark. The Kuhl et al. sensitivity calculation shows why the retained sample cannot settle an assigned-group comparison by itself.",
+        "remaining": "Secure appropriately licensed speech and time-aligned examples, test previously unheard productions across speakers with independent annotators, and compare acquisition evidence beyond one sound contrast. Recheck the revised offline workflow.",
+        "file": "docs/REVIEW-C.md"
+      }
+    },
+    {
+      "id": "mind",
+      "readerSample": "logicform",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/mind",
+      "exam": "#exam/mind",
+      "units": [
+        "logicform",
+        "rolesmind",
+        "awareness"
+      ],
+      "originalTeachingGap": "Added valuations and probabilistic reverse inference. Need quantifier proof, intentionality, physicalism and charitable reconstruction of objections.",
+      "originalAssessmentGap": "Write and defend a sustained argument against a counterexample from neuroscience. Pair SEP surveys with primary texts and a second reader.",
+      "sources": [
+        "https://redirect.cs.umbc.edu/courses/471/papers/turing.pdf",
+        "https://plato.stanford.edu/entries/quantification/",
+        "https://plato.stanford.edu/entries/functionalism/",
+        "https://plato.stanford.edu/entries/physicalism/",
+        "https://plato.stanford.edu/entries/intentionality/",
+        "https://plato.stanford.edu/entries/consciousness-neuroscience/",
+        "https://europepmc.org/article/MED/16406760"
+      ],
+      "test": "agents/seminars-c.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Quantified arguments about mechanisms, physical realization, intentional content and the gap between reports and experience.",
+        "evidence": "Small relation tables test witness order. A tracker trace, Turing objection and imaging counterexample require distinct logical and empirical judgments. The extended essay requests a second critique before the reply.",
+        "remaining": "Calibrate reader judgments on contrasting full essays, including an independently formulated objection and a fair reply. Verify the revised return path and a fresh defense. Extend from schematic contrasts to an original neuroscience methods critique.",
+        "file": "docs/REVIEW-C.md"
+      }
+    },
+    {
+      "id": "culture",
+      "readerSample": "categories",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/culture",
+      "exam": "#exam/culture",
+      "units": [
+        "categories",
+        "conventions",
+        "artifacts"
+      ],
+      "originalTeachingGap": "Expanded coding validity. Need sampling frames, consent and positionality, longitudinal social networks and historical context.",
+      "originalAssessmentGap": "Recode ambiguous field cases with a competing interpretation. Add community-authorized case material to Nelson before any supervised practice.",
+      "sources": [
+        "https://pressbooks.pub/perspectives/chapter/doing-fieldwork-methods-in-cultural-anthropology/",
+        "https://www.gida-global.org/careprinciples",
+        "https://fnigc.ca/ocap-training/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3328971/",
+        "https://plato.stanford.edu/entries/culture-cogsci/"
+      ],
+      "test": "agents/seminars-c.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "open",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "A paper analysis of fictional coding decisions, network timing, archival discontinuity, consent and collective authority.",
+        "evidence": "Alternative codings, missing-group bounds, order-sensitive records and two-wave contact histories now require an explicit interpretation, a prospective comparison and a reason to restrict disclosure.",
+        "remaining": "Any move to supervised field practice needs community-authorized material, local oversight and community review of categories and permissions. Retain a paper route. Audit revised accessible offline completion and competing reader judgments.",
+        "file": "docs/REVIEW-C.md"
+      }
+    },
+    {
+      "id": "psych",
+      "readerSample": "selection",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/psych",
+      "exam": "#exam/psych",
+      "units": [
+        "selection",
+        "control",
+        "monitor"
+      ],
+      "originalTeachingGap": "Deadline selection now explicit. Need psychometric reliability, factorial design, development and speed–accuracy tradeoffs.",
+      "originalAssessmentGap": "Analyze held-out participant data by item and person. Link attention to language. Extend Friedrich with primary data and replication critique.",
+      "sources": [
+        "https://psychclassics.yorku.ca/Stroop/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5990556/",
+        "https://opentextbc.ca/researchmethods/chapter/multiple-independent-variables/"
+      ],
+      "test": "agents/seminars-b.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Derive deadline effects, interpret cue interactions and evaluate the stability of individual contrasts.",
+        "evidence": "A crossed synthetic matrix reverses the training effect on each held-out partition. Stroop’s original raw and penalized sheet means support a separate scoring sensitivity analysis.",
+        "remaining": "Use governed item-level participant records with retests, order, errors and omissions. Test the analysis and its revision on a new reader and item after the revised offline journey.",
+        "file": "docs/REVIEW-B.md"
+      }
+    },
+    {
+      "id": "computation",
+      "readerSample": "features",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/computation",
+      "exam": "#exam/computation",
+      "units": [
+        "features",
+        "optimize",
+        "explore"
+      ],
+      "originalTeachingGap": "XOR proof and Python practice available. Need functions as abstractions, recursion, complexity proofs, multidimensional optimization and sequential evaluation.",
+      "originalAssessmentGap": "Build and test an agent on untouched conditions. Compare human errors. Expand MIT 6.0001 toward algorithms and policy evaluation literature.",
+      "sources": [
+        "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+        "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html",
+        "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html"
+      ],
+      "test": "agents/seminars-d.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "open",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Implement exact parity, a simultaneous two-parameter step and finite-horizon choice under a known reward model.",
+        "evidence": "features, optimize and explore now lead to a programmed policy comparison across reordered training, paired test draws and a parity-based observation audit.",
+        "remaining": "Validate novice programming and uncertainty prerequisites in practice. Add an independently observed behavioral comparator and require a delayed implementation on unfamiliar dynamics. Recheck both interface paths.",
+        "file": "docs/REVIEW-D.md"
+      }
+    },
+    {
+      "id": "calculuslab",
+      "readerSample": "functions",
+      "status": "partial",
+      "priorDecision": "bounded design only, see docs/COMPLETION-014.md",
+      "project": "#research/calculuslab",
+      "exam": "#exam/calculuslab",
+      "units": [
+        "functions",
+        "slope",
+        "tangent",
+        "integral"
+      ],
+      "sources": [
+        "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/session-1-introduction-to-derivatives/",
+        "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas"
+      ],
+      "test": "agents/seminars-d.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Recover a quadratic event rate on nonnegative time. Bound derivative, local prediction and total count errors under specified measurement limits.",
+        "evidence": "Recomputed both original defense forms. The expanded sensor audit combines parameter uncertainty, a reserved reading, forward and fitted forecasts, and integral guarantees.",
+        "remaining": "Exercise revised first and delayed cases with and without repair, including accessible offline completion. Retain the bounded 0.14 decision for the original sequence.",
+        "file": "docs/REVIEW-D.md"
+      }
+    },
+    {
+      "id": "informationlab",
+      "readerSample": "partition",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/informationlab",
+      "exam": "#exam/informationlab",
+      "units": [
+        "partition",
+        "inverse",
+        "surprise",
+        "mutual"
+      ],
+      "originalTeachingGap": "Establish independent versus conditional events, logarithm laws and finite-sample bias.",
+      "originalAssessmentGap": "Derive an entropy identity and test an unseen linguistic code. Extend CS109 with an information theory text.",
+      "sources": [
+        "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/cond_prob/",
+        "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/"
+      ],
+      "test": "agents/seminars-a.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Finite conditional probability, Bayesian inversion, binary coding, entropy identities and finite-sample information bias.",
+        "evidence": "Four paired written tasks, exact independent-bit enumeration, direct joint-ratio calculation and a withheld teaching corpus with reversed cue utility. See docs/REVIEW-A.md.",
+        "remaining": "Trace the revised correct and mistaken routes offline, including the channel interaction. The project tests an invented code. Independent testing on a licensed corpus with speaker groups requires new evidence.",
+        "file": "docs/REVIEW-A.md"
+      }
+    },
+    {
+      "id": "vectors",
+      "readerSample": "dotread",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/vectors",
+      "exam": "#exam/vectors",
+      "units": [
+        "dotread",
+        "nullspace",
+        "gradient",
+        "stepbound"
+      ],
+      "originalTeachingGap": "Need systems of equations, bases, rank, directional derivatives and curvature beyond scalar steps.",
+      "originalAssessmentGap": "Prove a decoder ambiguity and test it under a coordinate change. Use MIT 18.06SC with an applied neural design matrix.",
+      "sources": [
+        "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/",
+        "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/",
+        "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/"
+      ],
+      "test": "agents/seminars-d.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Fit and challenge small linear decoders, distinguish rank and prediction, and derive gradient dynamics under explicit feature changes.",
+        "evidence": "dotread through stepbound cover elimination, invisible directions, a normalized directional slope and curvature. The project requires an all-steps proof and countercheck at unmatched step sizes.",
+        "remaining": "Inspect correct and mistaken paths through each revised task offline and verify that the learner can retrieve the supporting calculus steps. Larger noisy designs and general spectral convergence remain outside scope.",
+        "file": "docs/REVIEW-D.md"
+      }
+    },
+    {
+      "id": "neuralmath",
+      "readerSample": "relax",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/neuralmath",
+      "exam": "#exam/neuralmath",
+      "units": [
+        "relax",
+        "euler",
+        "stability",
+        "hebb"
+      ],
+      "originalTeachingGap": "Need exponential differentiation, differential equation existence assumptions, coupled systems and eigenvalue stability.",
+      "originalAssessmentGap": "Test convergence against an exact solution and compare competing plasticity rules. Extend MIT 9.40 with reusable traces.",
+      "sources": [
+        "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes/",
+        "https://www.jirka.org/diffyqs/html/slopefields_section.html",
+        "https://www.jirka.org/diffyqs/html/numer_section.html",
+        "https://www.jirka.org/diffyqs/html/eigenmethod_section.html",
+        "https://brian2.readthedocs.io/en/stable/examples/IF_curve_LIF.html",
+        "https://neuronaldynamics.epfl.ch/online/Ch19.S2.html"
+      ],
+      "test": "agents/seminars-b.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Solve passive dynamics, test Euler and event timing, recover the two modes of a symmetric pair and compare two weight rules.",
+        "evidence": "Analytic updates and a reusable trace rule admit independent convergence and crossing checks. A pure difference perturbation exposes instability hidden in the mean. A second probe separates matched first outputs.",
+        "remaining": "Exercise revised successful and erroneous traces in accessible offline conditions through written defense. Compare a variable drive and measured spikes before extending to realistic firing or physiological plasticity.",
+        "file": "docs/REVIEW-B.md"
+      }
+    },
+    {
+      "id": "decisions",
+      "readerSample": "drift",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/decisions",
+      "exam": "#exam/decisions",
+      "units": [
+        "drift",
+        "bounds",
+        "censoring",
+        "identify"
+      ],
+      "originalTeachingGap": "Teach stochastic increments, time scaling, boundary crossing and parameter recovery.",
+      "originalAssessmentGap": "Fit latency and choice jointly on unseen trials. Add an empirical benchmark and distinguish threshold from attention effects.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2474742/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4517692/"
+      ],
+      "test": "agents/seminars-a.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Unrestricted walk moments, integer first passage, timeouts, a discrete joint likelihood and scale nonidentifiability.",
+        "evidence": "Four case pairs, absorbing walk enumeration, independent likelihood grid, concealed second block and a disclosure of the rival model’s access to outcomes. See docs/REVIEW-A.md.",
+        "remaining": "Audit the displayed simulation and both revised journeys for each unit offline. A fitted human diffusion model, response-time distribution diagnostics and genuine trial holdouts would support wider claims.",
+        "file": "docs/REVIEW-A.md"
+      }
+    },
+    {
+      "id": "estimation",
+      "readerSample": "mixture",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/estimation",
+      "exam": "#exam/estimation",
+      "units": [
+        "mixture",
+        "standardize",
+        "assignment",
+        "paired"
+      ],
+      "originalTeachingGap": "Paired variance now derived. Need sampling distributions, small-sample inference, attrition and a causal identification proof.",
+      "originalAssessmentGap": "Compare coverage under clustering, defend an estimand for a real cohort. NIST and UCI support description. Add a preregistered study with its analysis plan.",
+      "sources": [
+        "https://osf.io/registries/osf.io/nwkm2",
+        "https://www.nature.com/articles/s41562-022-01458-9",
+        "https://osf.io/ac3t2/",
+        "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+      ],
+      "test": "agents/seminars-a.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Mixture decomposition, transported contrasts, finite assignment, paired t intervals and elementary randomization inference.",
+        "evidence": "Four case pairs, assignment enumeration, coverage integral, missing-arm bounds, registered design comparison and a five-lab sign test. See docs/REVIEW-A.md.",
+        "remaining": "Verify the paired simulation interface and both learner routes for each unit offline. Require a fuller planned versus executed analysis and data suitable for independent laboratory-level inference before extending this judgment.",
+        "file": "docs/REVIEW-A.md"
+      }
+    },
+    {
+      "id": "collective",
+      "readerSample": "edges",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/collective",
+      "exam": "#exam/collective",
+      "units": [
+        "edges",
+        "conserve",
+        "period",
+        "witnesses"
+      ],
+      "originalTeachingGap": "Need transition matrices, stationary distributions and a convergence proof with counterexamples.",
+      "originalAssessmentGap": "Diagnose a new network from partial observations. Add social network data and contrast model averaging with the actual Lorenz measures.",
+      "sources": [
+        "https://networkx.org/documentation/stable/_modules/networkx/generators/social.html#florentine_families_graph",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3107299/",
+        "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/markov-matrices-fourier-series/"
+      ],
+      "test": "agents/seminars-d.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Analyze finite weighted networks, sufficient conditions for convergence, hidden consultation schedules, dependence and scale-sensitive collective accuracy.",
+        "evidence": "The four-node audit combines a stationary invariant, a two-step overlap bound, an alternative network, rival error measures and a conditional voting check.",
+        "remaining": "Verify assisted and independent routes for the revised material offline. Longitudinal evidence of actual directed influence remains absent. A historical link alone cannot supply that evidence.",
+        "file": "docs/REVIEW-D.md"
+      }
+    },
+    {
+      "id": "parsinglab",
+      "readerSample": "constituent",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/parsinglab",
+      "exam": "#exam/parsinglab",
+      "units": [
+        "constituent",
+        "treecount",
+        "chartwork"
+      ],
+      "originalTeachingGap": "Need recursion, induction, ambiguous formal grammars and cost analysis with multiple categories.",
+      "originalAssessmentGap": "Implement a parser and test unusual tokenizations and ambiguous trees against an annotated corpus. Extend NLTK exercises with error analysis.",
+      "sources": [
+        "https://www.nltk.org/book/ch08.html",
+        "https://www.nltk.org/_modules/nltk/parse/chart.html",
+        "https://universaldependencies.org/u/overview/tokenization.html"
+      ],
+      "test": "agents/seminars-d.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "open",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Count and reconstruct binary grammar trees over nonempty spans and diagnose tokenization and preference errors.",
+        "evidence": "constituent, treecount and chartwork end in an executable chart assignment with root pointers, cost counters, withheld comparisons and two separate perturbations.",
+        "remaining": "Recheck the prerequisite recursion and implementation path. Evaluate unfamiliar annotated natural sentences with independently selected references and review mistaken and successful offline runs.",
+        "file": "docs/REVIEW-D.md"
+      }
+    },
+    {
+      "id": "choice",
+      "readerSample": "valuation",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/choice",
+      "exam": "#exam/choice",
+      "units": [
+        "valuation",
+        "equivalent",
+        "independence"
+      ],
+      "originalTeachingGap": "Need explicit preference axioms, elicitation error, proof of representation limits and probabilistic conditioning.",
+      "originalAssessmentGap": "Defend a counterexample under reframing. Add primary decision experiments and a parallel philosophical defense.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2631940/",
+        "https://plato.stanford.edu/entries/decision-theory/",
+        "https://plato.stanford.edu/entries/rationality-normative-utility/",
+        "https://plato.stanford.edu/entries/decision-theory-descriptive/",
+        "https://europepmc.org/article/MED/7455683",
+        "https://oyc.yale.edu/economics/econ-159/lecture-1"
+      ],
+      "test": "agents/seminars-c.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Finite lotteries, conditional valuation, representation under stated axioms, noisy elicitation and distinguishing common consequences from framing.",
+        "evidence": "Benchmark substitution, a discontinuous preference order and a bonus model expose different failures. A new fund comparison can falsify the rival. De Martino et al. provide empirical framing evidence paired with an independent normative defense.",
+        "remaining": "Verify the complete revised offline path, including an incorrect argument and a delayed answer. Obtain independent reviews of rival predictions and judgments on changed preferences. Extend to individual repeated choices with explicit measurement noise.",
+        "file": "docs/REVIEW-C.md"
+      }
+    },
+    {
+      "id": "decode",
+      "readerSample": "columns",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/decode",
+      "exam": "#exam/decode",
+      "units": [
+        "columns",
+        "readout",
+        "slices",
+        "pathslope",
+        "shrink"
+      ],
+      "originalTeachingGap": "Needs accepted vector and computation chains, Jacobians, batched gradients and confounded recordings.",
+      "originalAssessmentGap": "Train and evaluate out of sample against a simpler model. Add population data and benchmark splits beyond the scalar network.",
+      "sources": [
+        "https://physionet.org/content/eegmmidb/1.0.0/",
+        "https://physionet.org/content/eegmmidb/view-license/1.0.0/",
+        "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "https://scikit-learn.org/stable/modules/linear_model.html",
+        "https://www.3blue1brown.com/lessons/backpropagation-calculus/"
+      ],
+      "test": "agents/seminars-d.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "open",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Relate sensing ambiguity, vector readout, batched loss, Jacobians and shrinkage to participant-level evaluation on a small EEG sample.",
+        "evidence": "The project requires frozen feature comparisons, per-person errors, grouped refits, a margin perturbation and a differentiable alternative. All twelve raw recordings and 24 printed summaries were rechecked.",
+        "remaining": "Validate computation, vector and circuit prerequisites. Test generalization on truly unseen, separately acquired participants and verify accessible error recovery. The six-person split is visible practice.",
+        "file": "docs/REVIEW-D.md"
+      }
+    },
+    {
+      "id": "inferences",
+      "readerSample": "reconstruct",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/inferences",
+      "exam": "#exam/inferences",
+      "units": [
+        "reconstruct",
+        "resampling",
+        "backdoor",
+        "collide",
+        "preempt"
+      ],
+      "originalTeachingGap": "Need sampling consistency, graphical separation, positivity failures and a fuller account of actual causation.",
+      "originalAssessmentGap": "Audit an observational paper against a prespecified causal graph and a rival account. Add missing-data sensitivity and a second identification source.",
+      "sources": [
+        "https://repositorium.uminho.pt/handle/1822/8024",
+        "https://archive.ics.uci.edu/dataset/320/student+performance",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644",
+        "https://inferentialthinking.com/chapters/13/2/bootstrap/index.html",
+        "https://www.r-causal.org/chapters/03-po-counterfactuals.html",
+        "https://www.r-causal.org/chapters/04-dags",
+        "https://plato.stanford.edu/entries/causation-counterfactual/"
+      ],
+      "test": "agents/seminars-a.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Forward prediction, consistency of means, clustered resampling, graph-based adjustment, selection and causal preemption.",
+        "evidence": "Five case pairs, explicit percentile ranks, causal countermodels, UCI grouped classification and completion bounds with a new linkage challenge. See docs/REVIEW-A.md.",
+        "remaining": "Verify both routes and interactions offline for every unit. The extract cannot support a school-level validation or recover the missing linkage mechanism. Further identification and sensitivity work needs richer data.",
+        "file": "docs/REVIEW-A.md"
+      }
+    },
+    {
+      "id": "origins",
+      "readerSample": "habituate",
+      "status": "partial",
+      "priorDecision": "partial",
+      "project": "#research/origins",
+      "exam": "#exam/origins",
+      "units": [
+        "habituate",
+        "boundaries",
+        "copyroutes",
+        "inheritance"
+      ],
+      "originalTeachingGap": "Need longitudinal design, morphological learning, population genetics and cultural transmission under structured sampling.",
+      "originalAssessmentGap": "Compare models on held-out development or transmission data. Add cross-community evidence and distinguish social inheritance from biological selection.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2758574/",
+        "https://manybabies.org/MB1/",
+        "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/allomorphy/",
+        "https://amesoudi-abmtutorial.share.connect.posit.cloud/model7.html",
+        "https://www.nature.com/scitable/knowledge/library/the-hardy-weinberg-principle-13235724/"
+      ],
+      "test": "agents/seminars-b.mjs",
+      "review": {
+        "gates": [
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "met",
+          "open",
+          "met",
+          "met",
+          "open",
+          "met"
+        ],
+        "scope": "Critique return bias and morphological learning and compare cultural access, sampling and viability selection in simple populations.",
+        "evidence": "A two-visit bound, cue-conflict transfer and two fitted transmission rules require changing the source of observations. A single response change in each site reverses the preferred model.",
+        "remaining": "Evaluate linked longitudinal exposures in a fresh authorized cross-community dataset with community review before field inference. Recheck the revised offline project and its delayed challenges.",
+        "file": "docs/REVIEW-B.md"
+      }
+    }
+  ],
+  "schools": [
+    {
+      "id": "cognition",
+      "status": "partial",
+      "entry": "school-cognition",
+      "progression": [
+        "Learn an uncertain cue from demonstrations",
+        "When two cues carry one message",
+        "Trace teaching through a changing community",
+        "Design a history that separates learning rules",
+        "Score transfer without tuning on the test"
+      ],
+      "advanced": "#specialize/cognition",
+      "project": "school-cognition-project",
+      "remaining": "Compare rival cognitive mechanisms across languages, observers and recording methods with independent data.",
+      "sources": [
+        "https://scikit-learn.org/stable/modules/naive_bayes.html",
+        "https://amesoudi-abmtutorial.share.connect.posit.cloud/model7.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6879303/",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html",
+        "https://pressbooks.pub/perspectives/chapter/doing-fieldwork-methods-in-cultural-anthropology/"
+      ],
+      "test": "agents/advanced-b.mjs",
+      "review": "docs/ADVANCED-B.md"
+    },
+    {
+      "id": "psychology",
+      "status": "partial",
+      "entry": "school-psychology",
+      "progression": [
+        "Rank, agreement and a practice effect",
+        "A new trial or a new visit?",
+        "Why reliable scores can hide unreliable growth",
+        "Anchor the developmental scale",
+        "Separate a method effect from an age comparison"
+      ],
+      "advanced": "#specialize/psychology",
+      "project": "school-psychology-project",
+      "remaining": "Add developmental, social, personality, clinical and measurement sequences, reliability studies and supervised research.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5990556/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/",
+        "https://manybabies.org/MB1/"
+      ],
+      "test": "agents/advanced-b.mjs",
+      "review": "docs/ADVANCED-B.md"
+    },
+    {
+      "id": "economics",
+      "status": "partial",
+      "entry": "school-economics",
+      "progression": [
+        "Buy minutes or books?",
+        "When tangency has no answer",
+        "Keep a living standard fixed",
+        "Operate at a loss?",
+        "Two firms choose quantities",
+        "Correct two distortions with one instrument"
+      ],
+      "advanced": "#specialize/economics",
+      "project": "school-economics-project",
+      "remaining": "Develop consumer duality, firm behavior, market power, information, welfare theory and empirical identification.",
+      "sources": [
+        "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/lists/problem-sets/",
+        "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-24-externalities/"
+      ],
+      "test": "agents/advanced-a.mjs",
+      "review": "docs/ADVANCED-A.md"
+    },
+    {
+      "id": "strategy",
+      "status": "partial",
+      "entry": "school-strategy",
+      "progression": [
+        "Build a strategy for a hidden type",
+        "Check every deviation",
+        "Change the payment rule",
+        "Condition on success"
+      ],
+      "advanced": "#specialize/strategy",
+      "project": "school-strategy-project",
+      "remaining": "Extend to private information, auctions, repeated interaction with noise, evolutionary models and social choice.",
+      "sources": [
+        "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch09.pdf",
+        "https://oyc.yale.edu/economics/econ-159/lecture-24",
+        "https://github.com/google-deepmind/open_spiel/blob/master/open_spiel/games/first_sealed_auction/first_sealed_auction.cc"
+      ],
+      "test": "agents/advanced-d.mjs",
+      "review": "docs/ADVANCED-D.md"
+    },
+    {
+      "id": "communication",
+      "status": "partial",
+      "entry": "school-communication",
+      "progression": [
+        "Ask what a headline leaves out",
+        "Separate belief, conformity and selection",
+        "Find a trade before dividing the gains",
+        "Change who can wait",
+        "Repair a disagreement without manufacturing assent"
+      ],
+      "advanced": "#specialize/communication",
+      "project": "school-communication-project",
+      "remaining": "Test comprehension with consent, compare rival influence theories and develop dialogue, rhetoric and conflict-resolution practice.",
+      "sources": [
+        "https://www.cdc.gov/ccindex/tool/page-20.html",
+        "https://europepmc.org/article/MED/21412897",
+        "https://www.pon.harvard.edu/tag/batna/",
+        "https://www.pon.harvard.edu/tag/integrative-negotiation/",
+        "https://oyc.yale.edu/economics/econ-159/lecture-17"
+      ],
+      "test": "agents/advanced-c.mjs",
+      "review": "docs/ADVANCED-C.md"
+    },
+    {
+      "id": "ethics",
+      "status": "partial",
+      "entry": "school-ethics",
+      "progression": [
+        "Map an argument before accepting its verdict",
+        "When several witnesses share one source",
+        "Which consequences count, and when?",
+        "Test a maxim against another person’s agency",
+        "What kind of judgment does a role cultivate?"
+      ],
+      "advanced": "#specialize/ethics",
+      "project": "school-ethics-project",
+      "remaining": "Extend to quantified proofs, historical and contemporary traditions, sustained primary text interpretation and moderated objections.",
+      "sources": [
+        "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
+        "https://www.gutenberg.org/files/5682/5682-h/5682-h.htm",
+        "https://www.gutenberg.org/files/11224/11224-h/11224-h.htm",
+        "https://plato.stanford.edu/entries/consequentialism/",
+        "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+      ],
+      "test": "agents/advanced-c.mjs",
+      "review": "docs/ADVANCED-C.md"
+    },
+    {
+      "id": "mathematics",
+      "status": "partial",
+      "entry": "school-mathematics",
+      "progression": [
+        "Prove a slope by controlling its error",
+        "Organize local changes in a Jacobian",
+        "A stationary point can be a saddle",
+        "Optimize on a constraint",
+        "Weight correlated instruments",
+        "Keep paired measurements together"
+      ],
+      "advanced": "#specialize/mathematics",
+      "project": "school-mathematics-project",
+      "remaining": "Add formal analysis, multivariable methods, linear algebra proofs, likelihood and resampling under more general dependencies.",
+      "sources": [
+        "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-b-chain-rule-gradient-and-directional-derivatives/",
+        "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-c-lagrange-multipliers-and-constrained-differentials/",
+        "https://chrispiech.github.io/probabilityForComputerScientists/en/part3/correlation/",
+        "https://inferentialthinking.com/chapters/13/2/bootstrap/index.html"
+      ],
+      "test": "agents/advanced-a.mjs",
+      "review": "docs/ADVANCED-A.md"
+    },
+    {
+      "id": "computing",
+      "status": "partial",
+      "entry": "school-computing",
+      "progression": [
+        "Audit a probability forecast",
+        "Recalibrate a frozen network",
+        "Transport a decision to another site",
+        "Distinguish selection from testing"
+      ],
+      "advanced": "#specialize/computing",
+      "project": "school-computing-project",
+      "remaining": "Extend to software engineering, systems, computation theory, larger implementations and responsible evaluation under distribution shift.",
+      "sources": [
+        "https://proceedings.mlr.press/v70/guo17a.html",
+        "https://scikit-learn.org/stable/modules/calibration.html",
+        "https://scikit-learn.org/stable/modules/classification_threshold.html",
+        "https://jmlr.org/papers/v11/cawley10a.html"
+      ],
+      "test": "agents/advanced-d.mjs",
+      "review": "docs/ADVANCED-D.md"
+    }
+  ],
+  "programs": [
+    {
+      "id": "decision",
+      "status": "partial",
+      "route": "#pathway/decision",
+      "node": "pathway-decision"
+    },
+    {
+      "id": "intelligence",
+      "status": "partial",
+      "route": "#pathway/intelligence",
+      "node": "pathway-intelligence"
+    },
+    {
+      "id": "cooperation",
+      "status": "partial",
+      "route": "#pathway/cooperation",
+      "node": "pathway-cooperation"
+    },
+    {
+      "id": "society",
+      "status": "partial",
+      "route": "#pathway/society",
+      "node": "pathway-society"
+    },
+    {
+      "id": "influence",
+      "status": "partial",
+      "route": "#pathway/influence",
+      "node": "pathway-influence"
+    },
+    {
+      "id": "modeling",
+      "status": "partial",
+      "route": "#pathway/modeling",
+      "node": "pathway-modeling"
+    },
+    {
+      "id": "research",
+      "status": "partial",
+      "route": "#pathway/research",
+      "node": "pathway-research"
+    }
+  ],
+  "packs": {
+    "psychophysics": {
+      "file": "game/packs/psychophysics.json",
+      "digest": "eb81a683518a03a85a9e008a7b233b690ecde9c6671027161a5be53c6e119747",
+      "bytes": 3379,
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0086848#pone-0086848-t002"
+    },
+    "observers": {
+      "file": "game/packs/observers.json",
+      "digest": "b7b0ee0e2d1e29316d6912fc333668c19d7e4ef90d7b4e501f78bf97af40a0e2",
+      "bytes": 1963,
+      "source": "https://psychclassics.yorku.ca/Peirce/small-diffs.htm"
+    },
+    "markets": {
+      "file": "game/packs/markets.json",
+      "digest": "ed018378b1c92301dc980f05a2d6ae220658d6d4f44d631e17e38c7fcc2f9dc2",
+      "bytes": 1581,
+      "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/pages/syllabus/"
+    }
+  },
+  "subjects": "docs/subjects.json",
+  "nodes": {
+    "rates": {
+      "prerequisites": [],
+      "course": "signal",
+      "objective": "Turn a yes/no judgment into four counts and compute two conditional rates.",
+      "teaching": "#reading/rates",
+      "investigation": "#unit/rates/signal/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/rates",
+      "case": {
+        "first": "paper-v1-rates-initial",
+        "initialRoute": "#response/rates",
+        "later": "paper-v1-rates-delayed",
+        "delayedRoute": "#response/rates/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:rates",
+      "review": "docs/REVIEW-A.md"
+    },
+    "criterion": {
+      "prerequisites": [
+        "rates"
+      ],
+      "course": "signal",
+      "objective": "Derive d′ under the equal-variance Gaussian model and interpret an ROC curve.",
+      "teaching": "#reading/criterion",
+      "investigation": "#unit/criterion/signal/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/criterion",
+      "case": {
+        "first": "paper-v1-criterion-initial",
+        "initialRoute": "#response/criterion",
+        "later": "paper-v1-criterion-delayed",
+        "delayedRoute": "#response/criterion/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:criterion",
+      "review": "docs/REVIEW-A.md"
+    },
+    "sampling": {
+      "prerequisites": [
+        "rates"
+      ],
+      "course": "signal",
+      "objective": "Quantify sampling variability and identify an invalid unit of analysis.",
+      "teaching": "#reading/sampling",
+      "investigation": "#unit/sampling/signal/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/sampling",
+      "case": {
+        "first": "paper-v1-sampling-initial",
+        "initialRoute": "#response/sampling",
+        "later": "paper-v1-sampling-delayed",
+        "delayedRoute": "#response/sampling/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:sampling",
+      "review": "docs/REVIEW-A.md"
+    },
+    "bayes": {
+      "prerequisites": [
+        "criterion",
+        "sampling"
+      ],
+      "course": "signal",
+      "objective": "Derive posterior odds, compare expected costs and explain a prevalence shift.",
+      "teaching": "#reading/bayes",
+      "investigation": "#unit/bayes/signal/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/bayes",
+      "case": {
+        "first": "paper-v1-bayes-initial",
+        "initialRoute": "#response/bayes",
+        "later": "paper-v1-bayes-delayed",
+        "delayedRoute": "#response/bayes/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:bayes",
+      "review": "docs/REVIEW-A.md"
+    },
+    "learning": {
+      "prerequisites": [
+        "bayes"
+      ],
+      "course": "signal",
+      "objective": "Update a classifier with a gradient, test it on held-out observations and identify leakage.",
+      "teaching": "#reading/learning",
+      "investigation": "#unit/learning/signal/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/learning",
+      "case": {
+        "first": "paper-v1-learning-initial",
+        "initialRoute": "#response/learning",
+        "later": "paper-v1-learning-delayed",
+        "delayedRoute": "#response/learning/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:learning",
+      "review": "docs/REVIEW-A.md"
+    },
+    "inquiry": {
+      "prerequisites": [
+        "learning"
+      ],
+      "course": "signal",
+      "objective": "Construct a rival mechanism, derive an invariant, and design a falsifiable investigation.",
+      "teaching": "#reading/inquiry",
+      "investigation": "#unit/inquiry/signal/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/inquiry",
+      "case": {
+        "first": "paper-v1-inquiry-initial",
+        "initialRoute": "#response/inquiry",
+        "later": "paper-v1-inquiry-delayed",
+        "delayedRoute": "#response/inquiry/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:inquiry",
+      "review": "docs/REVIEW-A.md"
+    },
+    "savings": {
+      "prerequisites": [],
+      "course": "memory",
+      "objective": "Measure relearning savings and explain how cueing changes what a memory test can reveal.",
+      "teaching": "#reading/savings",
+      "investigation": "#unit/savings/memory/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/savings",
+      "case": {
+        "first": "paper-v1-savings-initial",
+        "initialRoute": "#response/savings",
+        "later": "paper-v1-savings-delayed",
+        "delayedRoute": "#response/savings/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:savings",
+      "review": "docs/REVIEW-B.md"
+    },
+    "decay": {
+      "prerequisites": [
+        "savings"
+      ],
+      "course": "memory",
+      "objective": "Derive an exponential from proportional loss and contrast its half-life with a shifted power function.",
+      "teaching": "#reading/decay",
+      "investigation": "#unit/decay/memory/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/decay",
+      "case": {
+        "first": "paper-v1-decay-initial",
+        "initialRoute": "#response/decay",
+        "later": "paper-v1-decay-delayed",
+        "delayedRoute": "#response/decay/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:decay",
+      "review": "docs/REVIEW-B.md"
+    },
+    "fit": {
+      "prerequisites": [
+        "decay"
+      ],
+      "course": "memory",
+      "objective": "Fit a scale parameter by least squares, evaluate residuals and defend a choice of validation design.",
+      "teaching": "#reading/fit",
+      "investigation": "#unit/fit/memory/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/fit",
+      "case": {
+        "first": "paper-v1-fit-initial",
+        "initialRoute": "#response/fit",
+        "later": "paper-v1-fit-delayed",
+        "delayedRoute": "#response/fit/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:fit",
+      "review": "docs/REVIEW-B.md"
+    },
+    "plasticity": {
+      "prerequisites": [
+        "decay"
+      ],
+      "course": "memory",
+      "objective": "Implement an error-driven update and explain why behavioral agreement leaves neural mechanisms unresolved.",
+      "teaching": "#reading/plasticity",
+      "investigation": "#unit/plasticity/memory/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/plasticity",
+      "case": {
+        "first": "paper-v1-plasticity-initial",
+        "initialRoute": "#response/plasticity",
+        "later": "paper-v1-plasticity-delayed",
+        "delayedRoute": "#response/plasticity/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:plasticity",
+      "review": "docs/REVIEW-B.md"
+    },
+    "transfer": {
+      "prerequisites": [
+        "fit",
+        "plasticity"
+      ],
+      "course": "memory",
+      "objective": "Distinguish changes in training exposure from a causal effect of retrieval, then defend an item-randomized investigation.",
+      "teaching": "#reading/transfer",
+      "investigation": "#unit/transfer/memory/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/transfer",
+      "case": {
+        "first": "paper-v1-transfer-initial",
+        "initialRoute": "#response/transfer",
+        "later": "paper-v1-transfer-delayed",
+        "delayedRoute": "#response/transfer/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:transfer",
+      "review": "docs/REVIEW-B.md"
+    },
+    "crossroads": {
+      "prerequisites": [],
+      "course": "intro",
+      "objective": "Turn a familiar action into six research questions and design a contrast between explanations.",
+      "teaching": "#reading/crossroads",
+      "investigation": "#unit/crossroads/intro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/crossroads",
+      "case": {
+        "first": "paper-v1-crossroads-initial",
+        "initialRoute": "#response/crossroads",
+        "later": "paper-v1-crossroads-delayed",
+        "delayedRoute": "#response/crossroads/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:crossroads",
+      "review": "docs/REVIEW-C.md"
+    },
+    "symbols": {
+      "prerequisites": [
+        "crossroads"
+      ],
+      "course": "intro",
+      "objective": "Specify a representation, an update rule and an alternative explanation for a change in interpretation.",
+      "teaching": "#reading/symbols",
+      "investigation": "#unit/symbols/intro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/symbols",
+      "case": {
+        "first": "paper-v1-symbols-initial",
+        "initialRoute": "#response/symbols",
+        "later": "paper-v1-symbols-delayed",
+        "delayedRoute": "#response/symbols/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:symbols",
+      "review": "docs/REVIEW-C.md"
+    },
+    "levels": {
+      "prerequisites": [
+        "symbols"
+      ],
+      "course": "intro",
+      "objective": "Separate a task, an algorithm and a physical implementation, then defend the boundary of the system being explained.",
+      "teaching": "#reading/levels",
+      "investigation": "#unit/levels/intro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/levels",
+      "case": {
+        "first": "paper-v1-levels-initial",
+        "initialRoute": "#response/levels",
+        "later": "paper-v1-levels-delayed",
+        "delayedRoute": "#response/levels/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:levels",
+      "review": "docs/REVIEW-C.md"
+    },
+    "ions": {
+      "prerequisites": [],
+      "course": "neuro",
+      "objective": "Explain how a maintained gradient and a selective membrane create voltage. Calculate a single-ion equilibrium and a passive resting value.",
+      "teaching": "#reading/ions",
+      "investigation": "#unit/ions/neuro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/ions",
+      "case": {
+        "first": "paper-v1-ions-initial",
+        "initialRoute": "#response/ions",
+        "later": "paper-v1-ions-delayed",
+        "delayedRoute": "#response/ions/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:ions",
+      "review": "docs/REVIEW-B.md"
+    },
+    "impulses": {
+      "prerequisites": [
+        "ions"
+      ],
+      "course": "neuro",
+      "objective": "Predict temporal summation and distinguish a threshold model from the ionic events of an action potential.",
+      "teaching": "#reading/impulses",
+      "investigation": "#unit/impulses/neuro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/impulses",
+      "case": {
+        "first": "paper-v1-impulses-initial",
+        "initialRoute": "#response/impulses",
+        "later": "paper-v1-impulses-delayed",
+        "delayedRoute": "#response/impulses/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:impulses",
+      "review": "docs/REVIEW-B.md"
+    },
+    "vesicles": {
+      "prerequisites": [
+        "impulses"
+      ],
+      "course": "neuro",
+      "objective": "Separate release probability from postsynaptic response and calculate expected release under an explicit independence model.",
+      "teaching": "#reading/vesicles",
+      "investigation": "#unit/vesicles/neuro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/vesicles",
+      "case": {
+        "first": "paper-v1-vesicles-initial",
+        "initialRoute": "#response/vesicles",
+        "later": "paper-v1-vesicles-delayed",
+        "delayedRoute": "#response/vesicles/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:vesicles",
+      "review": "docs/REVIEW-B.md"
+    },
+    "circuits": {
+      "prerequisites": [
+        "vesicles"
+      ],
+      "course": "neuro",
+      "objective": "Calculate a conductance-weighted voltage and evaluate rival explanations of a lasting circuit change.",
+      "teaching": "#reading/circuits",
+      "investigation": "#unit/circuits/neuro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/circuits",
+      "case": {
+        "first": "paper-v1-circuits-initial",
+        "initialRoute": "#response/circuits",
+        "later": "paper-v1-circuits-delayed",
+        "delayedRoute": "#response/circuits/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:circuits",
+      "review": "docs/REVIEW-B.md"
+    },
+    "localize": {
+      "prerequisites": [
+        "circuits"
+      ],
+      "course": "neuro",
+      "objective": "Use an anatomical map as a starting hypothesis and calculate how selectivity constrains reverse inference.",
+      "teaching": "#reading/localize",
+      "investigation": "#unit/localize/neuro/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/localize",
+      "case": {
+        "first": "paper-v1-localize-initial",
+        "initialRoute": "#response/localize",
+        "later": "paper-v1-localize-delayed",
+        "delayedRoute": "#response/localize/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:localize",
+      "review": "docs/REVIEW-B.md"
+    },
+    "phonology": {
+      "prerequisites": [],
+      "course": "language",
+      "objective": "Use minimal pairs to argue for a contrast and distinguish a continuous acoustic cue from a classification response.",
+      "teaching": "#reading/phonology",
+      "investigation": "#unit/phonology/language/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/phonology",
+      "case": {
+        "first": "paper-v1-phonology-initial",
+        "initialRoute": "#response/phonology",
+        "later": "paper-v1-phonology-delayed",
+        "delayedRoute": "#response/phonology/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:phonology",
+      "review": "docs/REVIEW-C.md"
+    },
+    "structure": {
+      "prerequisites": [
+        "phonology"
+      ],
+      "course": "language",
+      "objective": "Construct competing constituent analyses and distinguish grammatical possibility from contextual preference.",
+      "teaching": "#reading/structure",
+      "investigation": "#unit/structure/language/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/structure",
+      "case": {
+        "first": "paper-v1-structure-initial",
+        "initialRoute": "#response/structure",
+        "later": "paper-v1-structure-delayed",
+        "delayedRoute": "#response/structure/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:structure",
+      "review": "docs/REVIEW-C.md"
+    },
+    "meaning": {
+      "prerequisites": [
+        "structure"
+      ],
+      "course": "language",
+      "objective": "Distinguish entailment from a defeasible conversational inference and predict how shared knowledge changes interpretation.",
+      "teaching": "#reading/meaning",
+      "investigation": "#unit/meaning/language/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/meaning",
+      "case": {
+        "first": "paper-v1-meaning-initial",
+        "initialRoute": "#response/meaning",
+        "later": "paper-v1-meaning-delayed",
+        "delayedRoute": "#response/meaning/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:meaning",
+      "review": "docs/REVIEW-C.md"
+    },
+    "logicform": {
+      "prerequisites": [],
+      "course": "mind",
+      "objective": "Translate a verbal argument into a logical form and construct a countermodel when the conclusion does not follow.",
+      "teaching": "#reading/logicform",
+      "investigation": "#unit/logicform/mind/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/logicform",
+      "case": {
+        "first": "paper-v1-logicform-initial",
+        "initialRoute": "#response/logicform",
+        "later": "paper-v1-logicform-delayed",
+        "delayedRoute": "#response/logicform/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:logicform",
+      "review": "docs/REVIEW-C.md"
+    },
+    "rolesmind": {
+      "prerequisites": [
+        "logicform"
+      ],
+      "course": "mind",
+      "objective": "Compare material identity, functionalism and behavioral equivalence using counterfactual interventions.",
+      "teaching": "#reading/rolesmind",
+      "investigation": "#unit/rolesmind/mind/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/rolesmind",
+      "case": {
+        "first": "paper-v1-rolesmind-initial",
+        "initialRoute": "#response/rolesmind",
+        "later": "paper-v1-rolesmind-delayed",
+        "delayedRoute": "#response/rolesmind/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:rolesmind",
+      "review": "docs/REVIEW-C.md"
+    },
+    "awareness": {
+      "prerequisites": [
+        "rolesmind"
+      ],
+      "course": "mind",
+      "objective": "Separate phenomenal experience from access and report. Evaluate the premises of a consciousness argument.",
+      "teaching": "#reading/awareness",
+      "investigation": "#unit/awareness/mind/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/awareness",
+      "case": {
+        "first": "paper-v1-awareness-initial",
+        "initialRoute": "#response/awareness",
+        "later": "paper-v1-awareness-delayed",
+        "delayedRoute": "#response/awareness/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:awareness",
+      "review": "docs/REVIEW-C.md"
+    },
+    "categories": {
+      "prerequisites": [],
+      "course": "culture",
+      "objective": "Distinguish a local category from an analytic coding rule. Audit agreement, sampling and interpretive validity.",
+      "teaching": "#reading/categories",
+      "investigation": "#unit/categories/culture/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/categories",
+      "case": {
+        "first": "paper-v1-categories-initial",
+        "initialRoute": "#response/categories",
+        "later": "paper-v1-categories-delayed",
+        "delayedRoute": "#response/categories/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:categories",
+      "review": "docs/REVIEW-C.md"
+    },
+    "conventions": {
+      "prerequisites": [
+        "categories"
+      ],
+      "course": "culture",
+      "objective": "Derive a majority-copying rule and distinguish directional bias from drift in finite populations.",
+      "teaching": "#reading/conventions",
+      "investigation": "#unit/conventions/culture/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/conventions",
+      "case": {
+        "first": "paper-v1-conventions-initial",
+        "initialRoute": "#response/conventions",
+        "later": "paper-v1-conventions-delayed",
+        "delayedRoute": "#response/conventions/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:conventions",
+      "review": "docs/REVIEW-C.md"
+    },
+    "artifacts": {
+      "prerequisites": [
+        "conventions"
+      ],
+      "course": "culture",
+      "objective": "Trace a representation across people and artifacts and distinguish system performance from individual recall.",
+      "teaching": "#reading/artifacts",
+      "investigation": "#unit/artifacts/culture/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/artifacts",
+      "case": {
+        "first": "paper-v1-artifacts-initial",
+        "initialRoute": "#response/artifacts",
+        "later": "paper-v1-artifacts-delayed",
+        "delayedRoute": "#response/artifacts/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:artifacts",
+      "review": "docs/REVIEW-C.md"
+    },
+    "selection": {
+      "prerequisites": [],
+      "course": "psych",
+      "objective": "Derive predicted search time and test why a set-size effect can have several causes.",
+      "teaching": "#reading/selection",
+      "investigation": "#unit/selection/psych/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/selection",
+      "case": {
+        "first": "paper-v1-selection-initial",
+        "initialRoute": "#response/selection",
+        "later": "paper-v1-selection-delayed",
+        "delayedRoute": "#response/selection/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:selection",
+      "review": "docs/REVIEW-B.md"
+    },
+    "control": {
+      "prerequisites": [
+        "selection"
+      ],
+      "course": "psych",
+      "objective": "Separate executive control, rule comprehension and prior learning in a developmental comparison.",
+      "teaching": "#reading/control",
+      "investigation": "#unit/control/psych/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/control",
+      "case": {
+        "first": "paper-v1-control-initial",
+        "initialRoute": "#response/control",
+        "later": "paper-v1-control-delayed",
+        "delayedRoute": "#response/control/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:control",
+      "review": "docs/REVIEW-B.md"
+    },
+    "monitor": {
+      "prerequisites": [
+        "control"
+      ],
+      "course": "psych",
+      "objective": "Evaluate confidence forecasts and distinguish calibration, accuracy and discrimination between easier and harder items.",
+      "teaching": "#reading/monitor",
+      "investigation": "#unit/monitor/psych/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/monitor",
+      "case": {
+        "first": "paper-v1-monitor-initial",
+        "initialRoute": "#response/monitor",
+        "later": "paper-v1-monitor-delayed",
+        "delayedRoute": "#response/monitor/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:monitor",
+      "review": "docs/REVIEW-B.md"
+    },
+    "features": {
+      "prerequisites": [],
+      "course": "computation",
+      "objective": "Use a weighted sum to classify inputs and prove why exclusive OR defeats a single linear threshold.",
+      "teaching": "#reading/features",
+      "investigation": "#unit/features/computation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/features",
+      "case": {
+        "first": "paper-v1-features-initial",
+        "initialRoute": "#response/features",
+        "later": "paper-v1-features-delayed",
+        "delayedRoute": "#response/features/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:features",
+      "review": "docs/REVIEW-D.md"
+    },
+    "optimize": {
+      "prerequisites": [
+        "features"
+      ],
+      "course": "computation",
+      "objective": "Derive a gradient step, implement repeated examples and diagnose a mismatch between training performance and generalization.",
+      "teaching": "#reading/optimize",
+      "investigation": "#unit/optimize/computation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/optimize",
+      "case": {
+        "first": "paper-v1-optimize-initial",
+        "initialRoute": "#response/optimize",
+        "later": "paper-v1-optimize-delayed",
+        "delayedRoute": "#response/optimize/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:optimize",
+      "review": "docs/REVIEW-D.md"
+    },
+    "explore": {
+      "prerequisites": [
+        "optimize"
+      ],
+      "course": "computation",
+      "objective": "Implement an exploratory policy and separate reward estimation from the information obtained by choosing actions.",
+      "teaching": "#reading/explore",
+      "investigation": "#unit/explore/computation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/explore",
+      "case": {
+        "first": "paper-v1-explore-initial",
+        "initialRoute": "#response/explore",
+        "later": "paper-v1-explore-delayed",
+        "delayedRoute": "#response/explore/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:explore",
+      "review": "docs/REVIEW-D.md"
+    },
+    "functions": {
+      "prerequisites": [],
+      "course": "calculuslab",
+      "objective": "Recover the parameters of a quadratic event rate and check their units.",
+      "teaching": "#reading/functions",
+      "investigation": "#unit/functions/calculuslab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/functions",
+      "case": {
+        "first": "paper-v1-functions-initial",
+        "initialRoute": "#response/functions",
+        "later": "paper-v1-functions-delayed",
+        "delayedRoute": "#response/functions/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:functions",
+      "review": "docs/REVIEW-D.md"
+    },
+    "slope": {
+      "prerequisites": [
+        "functions"
+      ],
+      "course": "calculuslab",
+      "objective": "Derive an instantaneous slope as the limit of a measurable contrast.",
+      "teaching": "#reading/slope",
+      "investigation": "#unit/slope/calculuslab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/slope",
+      "case": {
+        "first": "paper-v1-slope-initial",
+        "initialRoute": "#response/slope",
+        "later": "paper-v1-slope-delayed",
+        "delayedRoute": "#response/slope/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:slope",
+      "review": "docs/REVIEW-D.md"
+    },
+    "tangent": {
+      "prerequisites": [
+        "slope"
+      ],
+      "course": "calculuslab",
+      "objective": "Construct a local linear model with an exact error term.",
+      "teaching": "#reading/tangent",
+      "investigation": "#unit/tangent/calculuslab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/tangent",
+      "case": {
+        "first": "paper-v1-tangent-initial",
+        "initialRoute": "#response/tangent",
+        "later": "paper-v1-tangent-delayed",
+        "delayedRoute": "#response/tangent/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:tangent",
+      "review": "docs/REVIEW-D.md"
+    },
+    "integral": {
+      "prerequisites": [
+        "tangent"
+      ],
+      "course": "calculuslab",
+      "objective": "Bound a cumulative prediction and justify its exact value by differentiation.",
+      "teaching": "#reading/integral",
+      "investigation": "#unit/integral/calculuslab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/integral",
+      "case": {
+        "first": "paper-v1-integral-initial",
+        "initialRoute": "#response/integral",
+        "later": "paper-v1-integral-delayed",
+        "delayedRoute": "#response/integral/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:integral",
+      "review": "docs/REVIEW-D.md"
+    },
+    "partition": {
+      "prerequisites": [],
+      "course": "informationlab",
+      "objective": "Generate all four cells of a noisy observation from a prior and conditional error.",
+      "teaching": "#reading/partition",
+      "investigation": "#unit/partition/informationlab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/partition",
+      "case": {
+        "first": "paper-v1-partition-initial",
+        "initialRoute": "#response/partition",
+        "later": "paper-v1-partition-delayed",
+        "delayedRoute": "#response/partition/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:partition",
+      "review": "docs/REVIEW-A.md"
+    },
+    "inverse": {
+      "prerequisites": [
+        "partition"
+      ],
+      "course": "informationlab",
+      "objective": "Invert the conditional with a table and identify uninformative evidence.",
+      "teaching": "#reading/inverse",
+      "investigation": "#unit/inverse/informationlab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/inverse",
+      "case": {
+        "first": "paper-v1-inverse-initial",
+        "initialRoute": "#response/inverse",
+        "later": "paper-v1-inverse-delayed",
+        "delayedRoute": "#response/inverse/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:inverse",
+      "review": "docs/REVIEW-A.md"
+    },
+    "surprise": {
+      "prerequisites": [
+        "inverse"
+      ],
+      "course": "informationlab",
+      "objective": "Derive additive surprisal and average it over a binary source.",
+      "teaching": "#reading/surprise",
+      "investigation": "#unit/surprise/informationlab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/surprise",
+      "case": {
+        "first": "paper-v1-surprise-initial",
+        "initialRoute": "#response/surprise",
+        "later": "paper-v1-surprise-delayed",
+        "delayedRoute": "#response/surprise/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:surprise",
+      "review": "docs/REVIEW-A.md"
+    },
+    "mutual": {
+      "prerequisites": [
+        "surprise"
+      ],
+      "course": "informationlab",
+      "objective": "Calculate mutual information and distinguish it from classification accuracy.",
+      "teaching": "#reading/mutual",
+      "investigation": "#unit/mutual/informationlab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/mutual",
+      "case": {
+        "first": "paper-v1-mutual-initial",
+        "initialRoute": "#response/mutual",
+        "later": "paper-v1-mutual-delayed",
+        "delayedRoute": "#response/mutual/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:mutual",
+      "review": "docs/REVIEW-A.md"
+    },
+    "dotread": {
+      "prerequisites": [
+        "functions"
+      ],
+      "course": "vectors",
+      "objective": "Interpret a signed dot product and identify cancellation.",
+      "teaching": "#reading/dotread",
+      "investigation": "#unit/dotread/vectors/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/dotread",
+      "case": {
+        "first": "paper-v1-dotread-initial",
+        "initialRoute": "#response/dotread",
+        "later": "paper-v1-dotread-delayed",
+        "delayedRoute": "#response/dotread/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:dotread",
+      "review": "docs/REVIEW-D.md"
+    },
+    "nullspace": {
+      "prerequisites": [
+        "dotread"
+      ],
+      "course": "vectors",
+      "objective": "Find a direction of invisible weight changes and test it out of sample.",
+      "teaching": "#reading/nullspace",
+      "investigation": "#unit/nullspace/vectors/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/nullspace",
+      "case": {
+        "first": "paper-v1-nullspace-initial",
+        "initialRoute": "#response/nullspace",
+        "later": "paper-v1-nullspace-delayed",
+        "delayedRoute": "#response/nullspace/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:nullspace",
+      "review": "docs/REVIEW-D.md"
+    },
+    "gradient": {
+      "prerequisites": [
+        "nullspace"
+      ],
+      "course": "vectors",
+      "objective": "Compute both components of the loss gradient and take a simultaneous update.",
+      "teaching": "#reading/gradient",
+      "investigation": "#unit/gradient/vectors/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/gradient",
+      "case": {
+        "first": "paper-v1-gradient-initial",
+        "initialRoute": "#response/gradient",
+        "later": "paper-v1-gradient-delayed",
+        "delayedRoute": "#response/gradient/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:gradient",
+      "review": "docs/REVIEW-D.md"
+    },
+    "stepbound": {
+      "prerequisites": [
+        "gradient"
+      ],
+      "course": "vectors",
+      "objective": "Derive when a fixed training example converges, oscillates or diverges.",
+      "teaching": "#reading/stepbound",
+      "investigation": "#unit/stepbound/vectors/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/stepbound",
+      "case": {
+        "first": "paper-v1-stepbound-initial",
+        "initialRoute": "#response/stepbound",
+        "later": "paper-v1-stepbound-delayed",
+        "delayedRoute": "#response/stepbound/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:stepbound",
+      "review": "docs/REVIEW-D.md"
+    },
+    "relax": {
+      "prerequisites": [
+        "ions",
+        "slope"
+      ],
+      "course": "neuralmath",
+      "objective": "Solve a first-order voltage equation and explain its limiting cases.",
+      "teaching": "#reading/relax",
+      "investigation": "#unit/relax/neuralmath/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/relax",
+      "case": {
+        "first": "paper-v1-relax-initial",
+        "initialRoute": "#response/relax",
+        "later": "paper-v1-relax-delayed",
+        "delayedRoute": "#response/relax/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:relax",
+      "review": "docs/REVIEW-B.md"
+    },
+    "euler": {
+      "prerequisites": [
+        "relax"
+      ],
+      "course": "neuralmath",
+      "objective": "Implement one explicit Euler step and compare with an exact finite-time update.",
+      "teaching": "#reading/euler",
+      "investigation": "#unit/euler/neuralmath/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/euler",
+      "case": {
+        "first": "paper-v1-euler-initial",
+        "initialRoute": "#response/euler",
+        "later": "paper-v1-euler-delayed",
+        "delayedRoute": "#response/euler/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:euler",
+      "review": "docs/REVIEW-B.md"
+    },
+    "stability": {
+      "prerequisites": [
+        "euler"
+      ],
+      "course": "neuralmath",
+      "objective": "Use convergence tests to distinguish numerical oscillation from a dynamical claim.",
+      "teaching": "#reading/stability",
+      "investigation": "#unit/stability/neuralmath/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/stability",
+      "case": {
+        "first": "paper-v1-stability-initial",
+        "initialRoute": "#response/stability",
+        "later": "paper-v1-stability-delayed",
+        "delayedRoute": "#response/stability/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:stability",
+      "review": "docs/REVIEW-B.md"
+    },
+    "hebb": {
+      "prerequisites": [
+        "stability"
+      ],
+      "course": "neuralmath",
+      "objective": "Derive why a Hebbian rule grows and how Oja’s correction changes the fixed points.",
+      "teaching": "#reading/hebb",
+      "investigation": "#unit/hebb/neuralmath/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/hebb",
+      "case": {
+        "first": "paper-v1-hebb-initial",
+        "initialRoute": "#response/hebb",
+        "later": "paper-v1-hebb-delayed",
+        "delayedRoute": "#response/hebb/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:hebb",
+      "review": "docs/REVIEW-B.md"
+    },
+    "drift": {
+      "prerequisites": [
+        "partition",
+        "slope"
+      ],
+      "course": "decisions",
+      "objective": "Predict mean evidence and noise scale under independent increments.",
+      "teaching": "#reading/drift",
+      "investigation": "#unit/drift/decisions/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/drift",
+      "case": {
+        "first": "paper-v1-drift-initial",
+        "initialRoute": "#response/drift",
+        "later": "paper-v1-drift-delayed",
+        "delayedRoute": "#response/drift/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:drift",
+      "review": "docs/REVIEW-A.md"
+    },
+    "bounds": {
+      "prerequisites": [
+        "drift"
+      ],
+      "course": "decisions",
+      "objective": "Compute a first passage and separate evidence quality from response caution.",
+      "teaching": "#reading/bounds",
+      "investigation": "#unit/bounds/decisions/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/bounds",
+      "case": {
+        "first": "paper-v1-bounds-initial",
+        "initialRoute": "#response/bounds",
+        "later": "paper-v1-bounds-delayed",
+        "delayedRoute": "#response/bounds/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:bounds",
+      "review": "docs/REVIEW-A.md"
+    },
+    "censoring": {
+      "prerequisites": [
+        "bounds"
+      ],
+      "course": "decisions",
+      "objective": "Compare conditional accuracy, deadline success and restricted mean time.",
+      "teaching": "#reading/censoring",
+      "investigation": "#unit/censoring/decisions/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/censoring",
+      "case": {
+        "first": "paper-v1-censoring-initial",
+        "initialRoute": "#response/censoring",
+        "later": "paper-v1-censoring-delayed",
+        "delayedRoute": "#response/censoring/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:censoring",
+      "review": "docs/REVIEW-A.md"
+    },
+    "identify": {
+      "prerequisites": [
+        "censoring"
+      ],
+      "course": "decisions",
+      "objective": "Construct a transformation that preserves every simulated decision.",
+      "teaching": "#reading/identify",
+      "investigation": "#unit/identify/decisions/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/identify",
+      "case": {
+        "first": "paper-v1-identify-initial",
+        "initialRoute": "#response/identify",
+        "later": "paper-v1-identify-delayed",
+        "delayedRoute": "#response/identify/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:identify",
+      "review": "docs/REVIEW-A.md"
+    },
+    "mixture": {
+      "prerequisites": [
+        "partition"
+      ],
+      "course": "estimation",
+      "objective": "Decompose an aggregate difference into a training term and a composition term.",
+      "teaching": "#reading/mixture",
+      "investigation": "#unit/mixture/estimation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/mixture",
+      "case": {
+        "first": "paper-v1-mixture-initial",
+        "initialRoute": "#response/mixture",
+        "later": "paper-v1-mixture-delayed",
+        "delayedRoute": "#response/mixture/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:mixture",
+      "review": "docs/REVIEW-A.md"
+    },
+    "standardize": {
+      "prerequisites": [
+        "mixture"
+      ],
+      "course": "estimation",
+      "objective": "Standardize group-specific effects to a declared target.",
+      "teaching": "#reading/standardize",
+      "investigation": "#unit/standardize/estimation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/standardize",
+      "case": {
+        "first": "paper-v1-standardize-initial",
+        "initialRoute": "#response/standardize",
+        "later": "paper-v1-standardize-delayed",
+        "delayedRoute": "#response/standardize/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:standardize",
+      "review": "docs/REVIEW-A.md"
+    },
+    "assignment": {
+      "prerequisites": [
+        "standardize"
+      ],
+      "course": "estimation",
+      "objective": "Distinguish randomized assignment, measured confounding and missing counterfactuals.",
+      "teaching": "#reading/assignment",
+      "investigation": "#unit/assignment/estimation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/assignment",
+      "case": {
+        "first": "paper-v1-assignment-initial",
+        "initialRoute": "#response/assignment",
+        "later": "paper-v1-assignment-delayed",
+        "delayedRoute": "#response/assignment/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:assignment",
+      "review": "docs/REVIEW-A.md"
+    },
+    "paired": {
+      "prerequisites": [
+        "assignment"
+      ],
+      "course": "estimation",
+      "objective": "Estimate a paired standard error and explain what its interval covers.",
+      "teaching": "#reading/paired",
+      "investigation": "#unit/paired/estimation/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/paired",
+      "case": {
+        "first": "paper-v1-paired-initial",
+        "initialRoute": "#response/paired",
+        "later": "paper-v1-paired-delayed",
+        "delayedRoute": "#response/paired/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:paired",
+      "review": "docs/REVIEW-A.md"
+    },
+    "edges": {
+      "prerequisites": [
+        "levels"
+      ],
+      "course": "collective",
+      "objective": "Construct a local influence rule and distinguish contact from agreement.",
+      "teaching": "#reading/edges",
+      "investigation": "#unit/edges/collective/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/edges",
+      "case": {
+        "first": "paper-v1-edges-initial",
+        "initialRoute": "#response/edges",
+        "later": "paper-v1-edges-delayed",
+        "delayedRoute": "#response/edges/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:edges",
+      "review": "docs/REVIEW-D.md"
+    },
+    "conserve": {
+      "prerequisites": [
+        "edges"
+      ],
+      "course": "collective",
+      "objective": "Prove mean conservation and construct a consensus that remains wrong.",
+      "teaching": "#reading/conserve",
+      "investigation": "#unit/conserve/collective/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/conserve",
+      "case": {
+        "first": "paper-v1-conserve-initial",
+        "initialRoute": "#response/conserve",
+        "later": "paper-v1-conserve-delayed",
+        "delayedRoute": "#response/conserve/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:conserve",
+      "review": "docs/REVIEW-D.md"
+    },
+    "period": {
+      "prerequisites": [
+        "conserve"
+      ],
+      "course": "collective",
+      "objective": "Find a periodic mode and show why retaining some private weight damps it.",
+      "teaching": "#reading/period",
+      "investigation": "#unit/period/collective/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/period",
+      "case": {
+        "first": "paper-v1-period-initial",
+        "initialRoute": "#response/period",
+        "later": "paper-v1-period-delayed",
+        "delayedRoute": "#response/period/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:period",
+      "review": "docs/REVIEW-D.md"
+    },
+    "witnesses": {
+      "prerequisites": [
+        "period"
+      ],
+      "course": "collective",
+      "objective": "Derive three-voter accuracy and challenge conditional independence.",
+      "teaching": "#reading/witnesses",
+      "investigation": "#unit/witnesses/collective/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/witnesses",
+      "case": {
+        "first": "paper-v1-witnesses-initial",
+        "initialRoute": "#response/witnesses",
+        "later": "paper-v1-witnesses-delayed",
+        "delayedRoute": "#response/witnesses/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:witnesses",
+      "review": "docs/REVIEW-D.md"
+    },
+    "constituent": {
+      "prerequisites": [
+        "structure"
+      ],
+      "course": "parsinglab",
+      "objective": "Translate a span constraint into productions and enumerate short derivations.",
+      "teaching": "#reading/constituent",
+      "investigation": "#unit/constituent/parsinglab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/constituent",
+      "case": {
+        "first": "paper-v1-constituent-initial",
+        "initialRoute": "#response/constituent",
+        "later": "paper-v1-constituent-delayed",
+        "delayedRoute": "#response/constituent/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:constituent",
+      "review": "docs/REVIEW-D.md"
+    },
+    "treecount": {
+      "prerequisites": [
+        "constituent"
+      ],
+      "course": "parsinglab",
+      "objective": "Use products within a split and sums across competing splits.",
+      "teaching": "#reading/treecount",
+      "investigation": "#unit/treecount/parsinglab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/treecount",
+      "case": {
+        "first": "paper-v1-treecount-initial",
+        "initialRoute": "#response/treecount",
+        "later": "paper-v1-treecount-delayed",
+        "delayedRoute": "#response/treecount/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:treecount",
+      "review": "docs/REVIEW-D.md"
+    },
+    "chartwork": {
+      "prerequisites": [
+        "treecount"
+      ],
+      "course": "parsinglab",
+      "objective": "Derive a cubic split count and distinguish it from the number of trees.",
+      "teaching": "#reading/chartwork",
+      "investigation": "#unit/chartwork/parsinglab/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/chartwork",
+      "case": {
+        "first": "paper-v1-chartwork-initial",
+        "initialRoute": "#response/chartwork",
+        "later": "paper-v1-chartwork-delayed",
+        "delayedRoute": "#response/chartwork/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:chartwork",
+      "review": "docs/REVIEW-D.md"
+    },
+    "valuation": {
+      "prerequisites": [
+        "partition"
+      ],
+      "course": "choice",
+      "objective": "Compare expected payoff with expected utility and derive a choice threshold.",
+      "teaching": "#reading/valuation",
+      "investigation": "#unit/valuation/choice/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/valuation",
+      "case": {
+        "first": "paper-v1-valuation-initial",
+        "initialRoute": "#response/valuation",
+        "later": "paper-v1-valuation-delayed",
+        "delayedRoute": "#response/valuation/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:valuation",
+      "review": "docs/REVIEW-C.md"
+    },
+    "equivalent": {
+      "prerequisites": [
+        "valuation"
+      ],
+      "course": "choice",
+      "objective": "Compute a certainty equivalent and defend the invariance of a utility representation.",
+      "teaching": "#reading/equivalent",
+      "investigation": "#unit/equivalent/choice/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/equivalent",
+      "case": {
+        "first": "paper-v1-equivalent-initial",
+        "initialRoute": "#response/equivalent",
+        "later": "paper-v1-equivalent-delayed",
+        "delayedRoute": "#response/equivalent/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:equivalent",
+      "review": "docs/REVIEW-C.md"
+    },
+    "independence": {
+      "prerequisites": [
+        "equivalent"
+      ],
+      "course": "choice",
+      "objective": "Derive a common-mixture prediction and evaluate a proposed counterexample.",
+      "teaching": "#reading/independence",
+      "investigation": "#unit/independence/choice/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/independence",
+      "case": {
+        "first": "paper-v1-independence-initial",
+        "initialRoute": "#response/independence",
+        "later": "paper-v1-independence-delayed",
+        "delayedRoute": "#response/independence/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:independence",
+      "review": "docs/REVIEW-C.md"
+    },
+    "columns": {
+      "prerequisites": [
+        "dotread",
+        "slope",
+        "circuits"
+      ],
+      "course": "decode",
+      "objective": "Compute a matrix product two ways and decide when the input is recoverable.",
+      "teaching": "#reading/columns",
+      "investigation": "#unit/columns/decode/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/columns",
+      "case": {
+        "first": "paper-v1-columns-initial",
+        "initialRoute": "#response/columns",
+        "later": "paper-v1-columns-delayed",
+        "delayedRoute": "#response/columns/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:columns",
+      "review": "docs/REVIEW-D.md"
+    },
+    "readout": {
+      "prerequisites": [
+        "columns"
+      ],
+      "course": "decode",
+      "objective": "Distinguish encoding from decoding and derive a population direction from firing rates.",
+      "teaching": "#reading/readout",
+      "investigation": "#unit/readout/decode/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/readout",
+      "case": {
+        "first": "paper-v1-readout-initial",
+        "initialRoute": "#response/readout",
+        "later": "paper-v1-readout-delayed",
+        "delayedRoute": "#response/readout/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:readout",
+      "review": "docs/REVIEW-D.md"
+    },
+    "slices": {
+      "prerequisites": [
+        "readout"
+      ],
+      "course": "decode",
+      "objective": "Derive partial derivatives, use the gradient to estimate change and test a finite step.",
+      "teaching": "#reading/slices",
+      "investigation": "#unit/slices/decode/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/slices",
+      "case": {
+        "first": "paper-v1-slices-initial",
+        "initialRoute": "#response/slices",
+        "later": "paper-v1-slices-delayed",
+        "delayedRoute": "#response/slices/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:slices",
+      "review": "docs/REVIEW-D.md"
+    },
+    "pathslope": {
+      "prerequisites": [
+        "slices",
+        "gradient",
+        "features",
+        "tangent"
+      ],
+      "course": "decode",
+      "objective": "Justify the chain rule and use it to differentiate a nonlinear network.",
+      "teaching": "#reading/pathslope",
+      "investigation": "#unit/pathslope/decode/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/pathslope",
+      "case": {
+        "first": "paper-v1-pathslope-initial",
+        "initialRoute": "#response/pathslope",
+        "later": "paper-v1-pathslope-delayed",
+        "delayedRoute": "#response/pathslope/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:pathslope",
+      "review": "docs/REVIEW-D.md"
+    },
+    "shrink": {
+      "prerequisites": [
+        "pathslope",
+        "nullspace"
+      ],
+      "course": "decode",
+      "objective": "Use a quadratic penalty to stabilize a fit, derive its cost and separate tuning from evaluation.",
+      "teaching": "#reading/shrink",
+      "investigation": "#unit/shrink/decode/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/shrink",
+      "case": {
+        "first": "paper-v1-shrink-initial",
+        "initialRoute": "#response/shrink",
+        "later": "paper-v1-shrink-delayed",
+        "delayedRoute": "#response/shrink/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:shrink",
+      "review": "docs/REVIEW-D.md"
+    },
+    "reconstruct": {
+      "prerequisites": [
+        "paired",
+        "fit"
+      ],
+      "course": "inferences",
+      "objective": "Reproduce a published summary, fit a curve without test leakage and report a bounded conclusion.",
+      "teaching": "#reading/reconstruct",
+      "investigation": "#unit/reconstruct/inferences/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/reconstruct",
+      "case": {
+        "first": "paper-v1-reconstruct-initial",
+        "initialRoute": "#response/reconstruct",
+        "later": "paper-v1-reconstruct-delayed",
+        "delayedRoute": "#response/reconstruct/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:reconstruct",
+      "review": "docs/REVIEW-A.md"
+    },
+    "resampling": {
+      "prerequisites": [
+        "reconstruct"
+      ],
+      "course": "inferences",
+      "objective": "Construct a percentile interval from paired differences and diagnose false precision.",
+      "teaching": "#reading/resampling",
+      "investigation": "#unit/resampling/inferences/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/resampling",
+      "case": {
+        "first": "paper-v1-resampling-initial",
+        "initialRoute": "#response/resampling",
+        "later": "paper-v1-resampling-delayed",
+        "delayedRoute": "#response/resampling/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:resampling",
+      "review": "docs/REVIEW-A.md"
+    },
+    "backdoor": {
+      "prerequisites": [
+        "resampling",
+        "standardize"
+      ],
+      "course": "inferences",
+      "objective": "Identify a common cause and derive an adjusted intervention contrast from conditional risks.",
+      "teaching": "#reading/backdoor",
+      "investigation": "#unit/backdoor/inferences/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/backdoor",
+      "case": {
+        "first": "paper-v1-backdoor-initial",
+        "initialRoute": "#response/backdoor",
+        "later": "paper-v1-backdoor-delayed",
+        "delayedRoute": "#response/backdoor/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:backdoor",
+      "review": "docs/REVIEW-A.md"
+    },
+    "collide": {
+      "prerequisites": [
+        "backdoor",
+        "logicform"
+      ],
+      "course": "inferences",
+      "objective": "Construct a counterexample to universal adjustment and distinguish a population effect from an individual causal claim.",
+      "teaching": "#reading/collide",
+      "investigation": "#unit/collide/inferences/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/collide",
+      "case": {
+        "first": "paper-v1-collide-initial",
+        "initialRoute": "#response/collide",
+        "later": "paper-v1-collide-delayed",
+        "delayedRoute": "#response/collide/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:collide",
+      "review": "docs/REVIEW-A.md"
+    },
+    "preempt": {
+      "prerequisites": [
+        "collide"
+      ],
+      "course": "inferences",
+      "objective": "Evaluate a proposed necessary condition for actual causation with a countermodel and defend a revision.",
+      "teaching": "#reading/preempt",
+      "investigation": "#unit/preempt/inferences/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/preempt",
+      "case": {
+        "first": "paper-v1-preempt-initial",
+        "initialRoute": "#response/preempt",
+        "later": "paper-v1-preempt-delayed",
+        "delayedRoute": "#response/preempt/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:preempt",
+      "review": "docs/REVIEW-A.md"
+    },
+    "habituate": {
+      "prerequisites": [
+        "selection",
+        "partition",
+        "conventions",
+        "phonology"
+      ],
+      "course": "origins",
+      "objective": "Separate familiarity from general decline and design a comparison that could distinguish them.",
+      "teaching": "#reading/habituate",
+      "investigation": "#unit/habituate/origins/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/habituate",
+      "case": {
+        "first": "paper-v1-habituate-initial",
+        "initialRoute": "#response/habituate",
+        "later": "paper-v1-habituate-delayed",
+        "delayedRoute": "#response/habituate/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:habituate",
+      "review": "docs/REVIEW-B.md"
+    },
+    "boundaries": {
+      "prerequisites": [
+        "habituate"
+      ],
+      "course": "origins",
+      "objective": "Construct competing segmentation cues and test which evidence could distinguish them.",
+      "teaching": "#reading/boundaries",
+      "investigation": "#unit/boundaries/origins/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/boundaries",
+      "case": {
+        "first": "paper-v1-boundaries-initial",
+        "initialRoute": "#response/boundaries",
+        "later": "paper-v1-boundaries-delayed",
+        "delayedRoute": "#response/boundaries/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:boundaries",
+      "review": "docs/REVIEW-B.md"
+    },
+    "copyroutes": {
+      "prerequisites": [
+        "boundaries",
+        "mixture"
+      ],
+      "course": "origins",
+      "objective": "Derive the one-generation expectation for two learning routes and distinguish random drift from biased transmission.",
+      "teaching": "#reading/copyroutes",
+      "investigation": "#unit/copyroutes/origins/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/copyroutes",
+      "case": {
+        "first": "paper-v1-copyroutes-initial",
+        "initialRoute": "#response/copyroutes",
+        "later": "paper-v1-copyroutes-delayed",
+        "delayedRoute": "#response/copyroutes/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:copyroutes",
+      "review": "docs/REVIEW-B.md"
+    },
+    "inheritance": {
+      "prerequisites": [
+        "copyroutes"
+      ],
+      "course": "origins",
+      "objective": "Construct two observationally equivalent mechanisms and state what would warrant an evolutionary explanation.",
+      "teaching": "#reading/inheritance",
+      "investigation": "#unit/inheritance/origins/experiment",
+      "exampleAndCriteria": "docs/subjects.json#/evidence/inheritance",
+      "case": {
+        "first": "paper-v1-inheritance-initial",
+        "initialRoute": "#response/inheritance",
+        "later": "paper-v1-inheritance-delayed",
+        "delayedRoute": "#response/inheritance/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "diagnostic": "diagnostic:inheritance",
+      "review": "docs/REVIEW-B.md"
+    },
+    "school-cognition": {
+      "prerequisites": [],
+      "teaching": "#school/cognition",
+      "example": "Ten of 100 clips contain a bell. The listener flags eight bells and nine other clips. Detection is 8/10 while only 8/17 alarms are genuine. To derive the latter fraction, partition the alarms by true state. Multiply each conditional rate by the size of its group and divide the genuine alarms by their sum. Sampling variability can move either estimate substantially.",
+      "investigation": "Halve the bell prevalence at fixed conditional rates. What fraction of alarms will be genuine?",
+      "rubric": "24/40 to 30/40 if every missing response could go either way, versus 24/34 among recorded trials. Match stimuli and randomize payoff instructions. Track omissions and both conditional rates. An increase in both is consistent with a lower threshold but cannot establish it alone.",
+      "independent": "For six of 40 signal trials the archive lost a recorded binary reply. These losses differ from observer timeouts. Of the rest, 24 were detected. Bound eventual detection, contrast it with detection among recorded trials, and design a test of the criterion explanation.",
+      "sources": [
+        "https://www.cns.nyu.edu/~david/handouts/sdt/sdt.html"
+      ]
+    },
+    "specialization-v1-cognition-0": {
+      "prerequisites": [
+        "school-cognition",
+        "conventions",
+        "bayes",
+        "learning",
+        "identify"
+      ],
+      "teaching": "#specialize/cognition",
+      "objective": "Learn an uncertain cue from demonstrations",
+      "evidence": "game/study/advanced-b.js · Advanced.cognition.stages[0]",
+      "task": "A new training sample has ribbons on six of eight collections and two of eight waits. Deployment prior for collection is 1/4. Given a ribbon, report collection probability after adding one count to each possible cue outcome in each class.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-cognition-1": {
+      "prerequisites": [
+        "specialization-v1-cognition-0"
+      ],
+      "teaching": "#specialize/cognition",
+      "objective": "When two cues carry one message",
+      "evidence": "game/study/advanced-b.js · Advanced.cognition.stages[1]",
+      "task": "With equal priors, collection and wait each have 20 historical cases. Ribbon counts are 15 and 5 respectively. Both ribbon and stamp occur on 9 collections and 3 waits. Use raw joint frequencies without smoothing. Report collection probability when both cues occur. Decide in your notes whether the stamp adds information among ribbon cases.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-cognition-2": {
+      "prerequisites": [
+        "specialization-v1-cognition-1"
+      ],
+      "teaching": "#specialize/cognition",
+      "objective": "Trace teaching through a changing community",
+      "evidence": "game/study/advanced-b.js · Advanced.cognition.stages[2]",
+      "task": "A club begins at 0.1. Its teaching partner stays at 0.9. Two rounds later the expected club share is 0.45. Infer the constant external sampling probability m in [0,1]. Record one competing mechanism that fits the endpoint.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-cognition-3": {
+      "prerequisites": [
+        "specialization-v1-cognition-2"
+      ],
+      "teaching": "#specialize/cognition",
+      "objective": "Design a history that separates learning rules",
+      "evidence": "game/study/advanced-b.js · Advanced.cognition.stages[3]",
+      "task": "Start fresh at 0.5 for each sequence and keep α = 0.5. Compute the final running forecast after 0011 minus the final forecast after 1100, reading left to right. Save the two paths. What if a participant remembers only the last event?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-cognition-4": {
+      "prerequisites": [
+        "specialization-v1-cognition-3"
+      ],
+      "teaching": "#specialize/cognition",
+      "objective": "Score transfer without tuning on the test",
+      "evidence": "game/study/advanced-b.js · Advanced.cognition.stages[4]",
+      "task": "A frozen rule gives 0.8 for each of five marked cases and 0.2 for each of five unmarked cases. Collection occurs once among marked and four times among unmarked cases. Report the rule’s mean binary Brier loss minus the loss of a constant 0.5 baseline.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "school-cognition-project": {
+      "prerequisites": [
+        "specialization-v1-cognition-4"
+      ],
+      "project": "A second depot requests a forecast audit on synthetic dispatch records. The first depot collects half of all baskets. Ribbon rates are 0.75 on collections and 0.25 on waits. A separate pilot suggests the new depot collects one quarter. Freeze three forecasts for each cue state before consulting the comparison. Transfer the original posterior unchanged, adjust only the prior, or ignore the cue and use the pilot rate. Submit a table and a scoring procedure for binary Brier loss. Specify how to check a change in cue meaning with local participants, define an independent test unit, and propose a history manipulation distinguishing count and recency explanations. Disclose any prior exposure to the comparison.",
+      "rubric": "Teaching check for readers after forecasts are recorded. Of eight marked baskets four are collected. Of twelve unmarked baskets none are collected. In marked then unmarked order the forecasts should be (0.75,0.25), (0.5,0.1), (0.25,0.25). Their mean losses are 0.1625, 0.106 and 0.1625. A win on twenty cases leaves uncertainty about future depots and individual strategies. Require a negotiated definition of collection, consent, review of labels and rights to withhold examples. Separate depots or independent crews for validation. Counterbalance sequences with equal counts and different recency. A stated assumption linking beliefs to reports is essential.",
+      "case": {
+        "first": "paper-v1-school-cognition-initial",
+        "initialRoute": "#response/school-cognition",
+        "later": "paper-v1-school-cognition-delayed",
+        "delayedRoute": "#response/school-cognition/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-psychology": {
+      "prerequisites": [],
+      "teaching": "#school/psychology",
+      "example": "Randomly assign 100 people per arm. All controls finish and 60 recall the target. Of 80 practice finishers, 56 recall it. The observed 70% exceeds 60%. But in the assigned practice arm between 56 and 76 could recall, depending on the 20 unknown outcomes. The change ranges from −4 to +16 percentage points.",
+      "investigation": "Increase follow-up at fixed expected recall among finishers. When must the difference be positive?",
+      "rubric": "The worst practice result is 45/50. The best control result is 44/50. The ordering survives, but sampling uncertainty remains. Randomize, counterbalance lists, match exposure, record attrition by arm and test free recall separately from recognition.",
+      "independent": "A second cohort has 45 successes in 50 assigned practice learners with three untested. Controls have 40 successes and four untested out of 50. Can missingness alone reverse the sample ordering? Plan a delayed replication with novel material.",
+      "sources": [
+        "https://undergrad.psychology.fas.harvard.edu/requirements"
+      ]
+    },
+    "specialization-v1-psychology-0": {
+      "prerequisites": [
+        "school-psychology",
+        "paired",
+        "selection",
+        "habituate",
+        "standardize"
+      ],
+      "teaching": "#specialize/psychology",
+      "objective": "Rank, agreement and a practice effect",
+      "evidence": "game/study/advanced-b.js · Advanced.psychology.stages[0]",
+      "task": "A new sample gives 1, 3, 5, 7 seconds and then 6, 4, 8, 10 for the same children in order. Report Pearson r. Also explain in your notebook whether ordering and absolute agreement survived.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-psychology-1": {
+      "prerequisites": [
+        "specialization-v1-psychology-0"
+      ],
+      "teaching": "#specialize/psychology",
+      "objective": "A new trial or a new visit?",
+      "evidence": "game/study/advanced-b.js · Advanced.psychology.stages[1]",
+      "task": "Now B = 6, D = 3, E = 18 seconds squared. Each visit costs two setup tokens and each trial costs one. Spend exactly 12 tokens with equal positive integer trials per visit. Find the largest attainable R. Report R to three decimals and save the design.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-psychology-2": {
+      "prerequisites": [
+        "specialization-v1-psychology-1"
+      ],
+      "teaching": "#specialize/psychology",
+      "objective": "Why reliable scores can hide unreliable growth",
+      "evidence": "game/study/advanced-b.js · Advanced.psychology.stages[2]",
+      "task": "Suppose true variances are 16 and 25 with covariance 18. Coding error variances are 4 and 9 with covariance 3. Assume independence between true and error components. What fraction of observed change variance is true change variance?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-psychology-3": {
+      "prerequisites": [
+        "specialization-v1-psychology-2"
+      ],
+      "teaching": "#specialize/psychology",
+      "objective": "Anchor the developmental scale",
+      "evidence": "game/study/advanced-b.js · Advanced.psychology.stages[3]",
+      "task": "Two age groups use the same anchor, with a stable intercept and loading 1.5. Older children score 6 points higher on it and 7 higher on a pointing task. If the pointing loading stays 2.5, what pointing intercept change, older minus younger, reconciles the means?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-psychology-4": {
+      "prerequisites": [
+        "specialization-v1-psychology-3"
+      ],
+      "teaching": "#specialize/psychology",
+      "objective": "Separate a method effect from an age comparison",
+      "evidence": "game/study/advanced-b.js · Advanced.psychology.stages[4]",
+      "task": "For a different task, A yields 3 and 7 seconds, B yields 8 and 6, younger first. The target mix uses A on one quarter of visits in each age band. Report the standardized older-minus-younger gap and explain why one number can obscure the result.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "school-psychology-project": {
+      "prerequisites": [
+        "specialization-v1-psychology-4"
+      ],
+      "project": "Design a return-visit study using only this invented ledger. All 20 children scored 4 points initially on a 0–10 task. Fifteen return with mean 6 on a replacement form. A separate counterbalanced calibration sample averages 1 point higher on the replacement form at the same age. Estimate the cohort’s raw mean change bounds and explore the effect of subtracting a constant one-point form shift from the whole follow-up mean. What would identify a shift that varies with age? Specify a scoring rule, independent coding, consent, assent where possible, a stopping rule for distress, accessible return options and one condition under which you would withhold the developmental claim.",
+      "rubric": "Require the original denominator and both endpoints. The 90 observed points permit 90–140 total, hence +0.5 to +3 raw. A one-point mean correction gives −0.5 to +2. Treat this as sensitivity analysis. A bounded score can hit a floor, and constant individual shifts could push values outside the scale. The calibration sample may differ. Cross forms within age bands with randomized order, inspect carryover, compare anchors and retain reasons for missing visits under a privacy plan. No individual diagnosis follows.",
+      "case": {
+        "first": "paper-v1-school-psychology-initial",
+        "initialRoute": "#response/school-psychology",
+        "later": "paper-v1-school-psychology-delayed",
+        "delayedRoute": "#response/school-psychology/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-economics": {
+      "prerequisites": [],
+      "teaching": "#school/economics",
+      "example": "With A = 30 and C = 6, trade is 12 hours without tax. A tax of 4 cuts trade to 10. Buyers pay 20 instead of 18 and sellers receive 16 instead of 18. Each side loses two per traded hour because the slopes match. Consumer surplus is the triangle 10 × (30 − 20)/2 = 50. Producer surplus is 50 too. Revenue of 40 is a transfer. Relative to 144 without tax, four dollars of gains disappear.",
+      "investigation": "Double T. Does lost surplus double? Test a tax that stops trade.",
+      "rubric": "Quantity falls from 6 to 4. The old price is 24. Buyers pay 26 and sellers receive 18. Each extra tax dollar reduces Q by 1/4 so buyers bear 1/4. Buyer and seller surplus together fall from 72 to 32. Tax revenue rises by 32, leaving 8 in lost gains before harm. Avoiding two hours saves 16 in pollution harm, a net gain of 8 under the stipulated weights.",
+      "independent": "Change supply to 6 + 3Q. With demand 30 − Q, compute prices before and after a tax of 8. Derive incidence from slopes and assess whether a pollution cost of 8 per hour changes the welfare verdict.",
+      "sources": [
+        "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/pages/syllabus/"
+      ]
+    },
+    "specialization-v1-economics-0": {
+      "prerequisites": [
+        "school-economics",
+        "functions",
+        "slope",
+        "integral",
+        "valuation",
+        "gradient"
+      ],
+      "teaching": "#specialize/economics",
+      "objective": "Buy minutes or books?",
+      "evidence": "game/study/advanced-a.js · Advanced.economics.stages[0]",
+      "task": "The reading room charges a compulsory £9 admission fee before an hourly rate of £6. With £99 in hand, books at £2 and the same preferences, how many hours should a visitor buy? Assume the only alternative to entry is no hours.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-economics-1": {
+      "prerequisites": [
+        "specialization-v1-economics-0"
+      ],
+      "teaching": "#specialize/economics",
+      "objective": "When tangency has no answer",
+      "evidence": "game/study/advanced-a.js · Advanced.economics.stages[1]",
+      "task": "Two services yield 6x + 4y. They cost £9 and £6 per hour, with budget £54. Characterize every optimum. Then introduce a two-hour maximum on y and cut its price to £4. Find the new bundle and explain why a price-only rule fails.",
+      "check": "reader",
+      "kind": "practice"
+    },
+    "specialization-v1-economics-2": {
+      "prerequisites": [
+        "specialization-v1-economics-1"
+      ],
+      "teaching": "#specialize/economics",
+      "objective": "Keep a living standard fixed",
+      "evidence": "game/study/advanced-a.js · Advanced.economics.stages[2]",
+      "task": "Start at income £72 and prices £3 and £3. Only the first price rises, to £12. How much extra money at the new prices restores the original utility? Report the transfer alone.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-economics-3": {
+      "prerequisites": [
+        "specialization-v1-economics-2"
+      ],
+      "teaching": "#specialize/economics",
+      "objective": "Operate at a loss?",
+      "evidence": "game/study/advanced-a.js · Advanced.economics.stages[3]",
+      "task": "A second firm has daily cost 18 + 3q + 2q². At what unit price is its best operating profit exactly zero if the £18 fee is avoidable only by exiting?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-economics-4": {
+      "prerequisites": [
+        "specialization-v1-economics-3"
+      ],
+      "teaching": "#specialize/economics",
+      "objective": "Two firms choose quantities",
+      "evidence": "game/study/advanced-a.js · Advanced.economics.stages[4]",
+      "task": "Under demand 54 − 2Q, constant marginal cost 9 and a tax of 3 per unit, how much more would a competitive industry supply in total than two identical simultaneous quantity setters?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-economics-5": {
+      "prerequisites": [
+        "specialization-v1-economics-4"
+      ],
+      "teaching": "#specialize/economics",
+      "objective": "Correct two distortions with one instrument",
+      "evidence": "game/study/advanced-a.js · Advanced.economics.stages[5]",
+      "task": "For A = 50, B = 2, c = 8 and h = 16, find the tax that decentralizes efficient output under simultaneous two-firm competition. Give the signed tax in pounds per unit.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "school-economics-project": {
+      "prerequisites": [
+        "specialization-v1-economics-5"
+      ],
+      "project": "Submit a reproducible policy memorandum for a constructed river economy with price 68 − 2Q and two identical firms of marginal cost 8. Analyze low and high constant marginal harms of 10 and 30 pounds. Derive the efficient quantity, competitive and strategic quantities without a tax and the welfare ranking of no tax, a full damage tax and your preferred nonnegative strategic tax. Graph or tabulate the best responses and test at least one unilateral deviation. State the implied revenue and propose a rebate. Then defend a choice when the two harms are equally probable and the rate must be set in advance.",
+      "rubric": "Require derivations, consistent units and explicit distributional weights. Low harm makes the efficient quantity 25, above untaxed duopoly output 20. High harm makes it 15. Distinguish the unconstrained instrument from the nonnegative one, account for lost trade and avoid double counting revenue. With equal probabilities and risk-neutral welfare, mean harm is 20 so zero tax reaches the expected optimum among fixed rates. Compare a precautionary alternative and specify evidence that would change the choice.",
+      "case": {
+        "first": "paper-v1-school-economics-initial",
+        "initialRoute": "#response/school-economics",
+        "later": "paper-v1-school-economics-delayed",
+        "delayedRoute": "#response/school-economics/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-strategy": {
+      "prerequisites": [],
+      "teaching": "#school/strategy",
+      "example": "With mutual sharing worth 3 each, a sole withholder earning 5, the sole sharer 0 and mutual withholding worth 1, withholding strictly dominates. Suppose cooperation repeats forever but one deviation triggers mutual withholding forever. With discount δ, staying earns 3/(1−δ). Defecting earns 5 + δ/(1−δ). Staying is optimal if δ ≥ 1/2. Punishment is credible here because withholding is a best response to withholding.",
+      "investigation": "Make cooperation better than exploiting a sharer for both players. Which equilibria appear?",
+      "rubric": "Both matches are pure equilibria. Row indifference needs 4y = 2(1−y), so y = 1/3. Column indifference needs 2x = 4(1−x), so x = 2/3. With an observed binding choice the second lab matches and the first chooses Share. Explain why an unenforceable announcement differs.",
+      "independent": "A grant funds coordination. Matching on Share gives (4,2), matching on Withhold gives (2,4), mismatches give (0,0). Find all equilibria and contrast a binding first move by the row lab.",
+      "sources": [
+        "https://oyc.yale.edu/economics/econ-159/lecture-2"
+      ]
+    },
+    "specialization-v1-strategy-0": {
+      "prerequisites": [
+        "school-strategy",
+        "rates",
+        "inverse",
+        "valuation",
+        "integral"
+      ],
+      "teaching": "#specialize/strategy",
+      "objective": "Build a strategy for a hidden type",
+      "evidence": "game/study/advanced-d.js · Advanced.strategy.stages[0]",
+      "task": "In another first-price auction your value is 8 credits. A rival bids 1 with probability .2 and 4 otherwise. Choose among whole bids from 0 to 8. Give the bid maximizing expected payoff under a fair tie break.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-strategy-1": {
+      "prerequisites": [
+        "specialization-v1-strategy-0"
+      ],
+      "teaching": "#specialize/strategy",
+      "objective": "Check every deviation",
+      "evidence": "game/study/advanced-d.js · Advanced.strategy.stages[1]",
+      "task": "The model stays fixed. A type with value 14 bids 9. How much expected payoff does this sacrifice relative to a best response?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-strategy-2": {
+      "prerequisites": [
+        "specialization-v1-strategy-1"
+      ],
+      "teaching": "#specialize/strategy",
+      "objective": "Change the payment rule",
+      "evidence": "game/study/advanced-d.js · Advanced.strategy.stages[2]",
+      "task": "Keep the two independent uniform private values on [0,12] and truthful bids. Reduce the reserve to 4. Find the expected revenue per auction, including auctions with no sale.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-strategy-3": {
+      "prerequisites": [
+        "specialization-v1-strategy-2"
+      ],
+      "teaching": "#specialize/strategy",
+      "objective": "Condition on success",
+      "evidence": "game/study/advanced-d.js · Advanced.strategy.stages[3]",
+      "task": "In this common-value model, a high bidder instead wins against a low signal and wins half of high-high ties. Given your high signal and victory, what is the expected value of the object before paying?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "school-strategy-project": {
+      "prerequisites": [
+        "specialization-v1-strategy-3"
+      ],
+      "project": "Implement an exact auction solver in the scientific notebook. Two independent private values are 2 or 4, each equally likely. A type v may bid any integer from 0 through v. Highest bid wins, fair ties. Enumerate pure strategies as pairs of bids. For each candidate symmetric first-price strategy, compare every feasible deviation conditional on each type. Report every symmetric equilibrium or a certificate of nonexistence. Compute revenue and the expected value received by the winner. Retain the same values and ties but switch to truthful second-price bidding. Explain why any revenue difference need not contradict the continuous case. Repeat after making value 4 occur with probability .75 and disclose any changed incentive.",
+      "rubric": "Require code, conditional payoff tables, frequency-weighted outcomes and a distinction between seller revenue and total value. Under equal probabilities the strategy (1,2) gives type 2 payoff .25 and type 4 payoff 1.5. Compare all deviations, including ties at zero. With equal probabilities all symmetric equilibria are (0,2), (1,2), (2,2) and (2,3). At .75 also allow (1,3). Pooling at 2 assigns randomly and loses value in mixed pairs. The second-price expected revenue equals the expected minimum, 2 + 2p² for high-value probability p. Do not infer actual human behavior from this exercise.",
+      "case": {
+        "first": "paper-v1-school-strategy-initial",
+        "initialRoute": "#response/school-strategy",
+        "later": "paper-v1-school-strategy-delayed",
+        "delayedRoute": "#response/school-strategy/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-communication": {
+      "prerequisites": [],
+      "teaching": "#school/communication",
+      "example": "A fictional tutoring pilot reports 10 of 200 learners returning after one week without a reminder and 20 of 200 with one. That is a doubling, or five additional returns per hundred learners. Neither establishes that learning improved. If learners volunteered for reminders, motivation could explain the difference.",
+      "investigation": "Hold the absolute gain constant while raising the baseline. What happens to the ratio and to the committee’s decision?",
+      "rubric": "State both counts, time and four percentage points of difference. Avoid a causal or learning claim. Offer voluntary enrollment and an easy exit. Represent a real objection, such as unnecessary tracking. Test whether people can recover the baseline and refuse without penalty.",
+      "independent": "A manager asks you to advertise “triple engagement” from 2 versus 6 distinct learners returning within a week per 100 invited. Write an invitation, give the most charitable objection from a privacy advocate and negotiate a revision that preserves refusal. Propose a test of comprehension.",
+      "sources": [
+        "https://www.cdc.gov/ccindex/tool/index.html"
+      ]
+    },
+    "specialization-v1-communication-0": {
+      "prerequisites": [
+        "school-communication",
+        "meaning",
+        "assignment",
+        "valuation",
+        "categories"
+      ],
+      "teaching": "#specialize/communication",
+      "objective": "Ask what a headline leaves out",
+      "evidence": "game/study/advanced-c.js · Advanced.communication.stages[0]",
+      "task": "A theater credits its text messages for “a quarter fewer absences.” Last season 40 of 500 ticket holders missed opening night. This season 18 of 300 did. Find the size of the decrease in the risk of missing opening night. Enter the positive difference in percentage points.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-communication-1": {
+      "prerequisites": [
+        "specialization-v1-communication-0"
+      ],
+      "teaching": "#specialize/communication",
+      "objective": "Separate belief, conformity and selection",
+      "evidence": "game/study/advanced-c.js · Advanced.communication.stages[1]",
+      "task": "Eight newsletters repeat a sponsored poll. Of 120 randomly invited readers, 80 answered and 52 favored a pledge. An editor calls this a clear majority of invitees. Find the largest possible percentage of all invitees who oppose the pledge. Treat support and opposition as the only possible answers. Round to three decimal places.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-communication-2": {
+      "prerequisites": [
+        "specialization-v1-communication-1"
+      ],
+      "teaching": "#specialize/communication",
+      "objective": "Find a trade before dividing the gains",
+      "evidence": "game/study/advanced-c.js · Advanced.communication.stages[2]",
+      "task": "A venue and an interpreter consider a recording with consent and limited retention. The venue values a live event at 23. Delivery costs the interpreter 12. The limited recording adds seven of value and three of cost. Each fee point transfers exactly as above. Outside payoffs are seven for the venue and four for the interpreter. Counting both boundaries, how many whole-number fees clear both reservations for the combined package?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-communication-3": {
+      "prerequisites": [
+        "specialization-v1-communication-2"
+      ],
+      "teaching": "#specialize/communication",
+      "objective": "Change who can wait",
+      "evidence": "game/study/advanced-c.js · Advanced.communication.stages[3]",
+      "task": "Divide 100 credits over at most three rounds. A, then B, then A proposes. Waiting one round multiplies A’s payoff by 0.6 and B’s by 0.8. Use the stated assumptions. What is the smallest first offer to B that B accepts?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-communication-4": {
+      "prerequisites": [
+        "specialization-v1-communication-3"
+      ],
+      "teaching": "#specialize/communication",
+      "objective": "Repair a disagreement without manufacturing assent",
+      "evidence": "game/study/advanced-c.js · Advanced.communication.stages[4]",
+      "task": "A workshop sponsor says, “The four panelists endorsed the recording. Tell students the community has consented. Only students who appear on film may ask questions.” A student says, “If I refuse, I disappear from the course.” Write six turns for the three speakers including a correction, a question that could alter the plan and an explicit refusal. Then give a public message of at most 55 words and a comprehension check that cannot be passed by agreeing.",
+      "check": "reader",
+      "kind": "practice"
+    },
+    "school-communication-project": {
+      "prerequisites": [
+        "specialization-v1-communication-4"
+      ],
+      "project": "Negotiate a fictional library outreach agreement. Submit a source audit, two versions of a notice in different registers, an eight-turn dialogue, a fee table and a test plan. The sponsor wants to say “everyone understands our new form.” In a randomized comparison with 100 people assigned to each version, 66 answered a comprehension question correctly and 14 did not answer in the revised arm. The old arm had 55 correct and five missing. All remaining answers were wrong. Camera footage is unavailable by design. Compare response rates, bounds for correct understanding among all assigned and threats to using a single question. The library values a plain leaflet at 19 and the producer spends 10. Adding an audio option increases value by six and cost by two. Outside payoffs are seven and three respectively. Use whole fees and the transfer rule from the lesson. Seek a package protecting privacy and access, then reopen talks when the producer’s outside payoff rises to seven. State when to pause. Present a critic’s objection and an answer that changes at least one term.",
+      "rubric": "Require assignment denominators, missing-outcome assumptions, a traceable message and a genuine right to refuse. Response rates are 86% and 95%. Correct-answer ranges are 66–80 and 55–60 per hundred, so differences range from 6 to 25 points within this sample. These bounds omit sampling uncertainty and possible measurement error. A leaflet alone needs a fee of at least 13 with a ceiling of 12. Adding audio allows 15–18. The new outside payoff makes the floor 19, so an unchanged deal fails. A voluntary subsidy or lower cost could reopen it. Credit a justified pause. Ask for equivalent access, a test of recall and interpretation in each format, and a message that remains true under the least favorable missing answers.",
+      "case": {
+        "first": "paper-v1-school-communication-initial",
+        "initialRoute": "#response/school-communication",
+        "later": "paper-v1-school-communication-delayed",
+        "delayedRoute": "#response/school-communication/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-ethics": {
+      "prerequisites": [],
+      "teaching": "#school/ethics",
+      "example": "From P → C and C one cannot infer P. Imagine genuine consent but an avoidable, severe risk to a third party. With C true and P false, both premises hold yet the conclusion fails. In contrast, P → C and absence of C entail absence of P. Assuming P would force C and contradict the second premise.",
+      "investigation": "Can you make the conditional and the consent claim true while the permission conclusion is false? Reverse the conditional and try again.",
+      "rubric": "Distinguish necessity from sufficiency. Give a coherent case with consent and harm to nonparticipants. Explain why either a constraint or an expected consequence matters and whether changing the scale of benefits changes the verdict. Test the new rule against an emergency or a less intrusive alternative.",
+      "independent": "A researcher argues that consent suffices to publish a group dataset. Reconstruct the strongest autonomy argument, contrast a duty to others with an aggregate benefit argument and design a counterexample. Propose a narrower principle and a serious objection to it.",
+      "sources": [
+        "https://plato.stanford.edu/entries/ethics-deontological/"
+      ]
+    },
+    "specialization-v1-ethics-0": {
+      "prerequisites": [
+        "school-ethics",
+        "logicform",
+        "rolesmind",
+        "valuation",
+        "categories"
+      ],
+      "teaching": "#specialize/ethics",
+      "objective": "Map an argument before accepting its verdict",
+      "evidence": "game/study/advanced-c.js · Advanced.ethics.stages[0]",
+      "task": "A committee offers three premises about one release. If permitted, it has authorization. If authorized, it has either a signed form or a witnessed recording, possibly both. It has a signed form. The committee concludes permission. With four independent Boolean letters P, A, S and W for these properties, how many truth assignments make all premises true and the conclusion false?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-ethics-1": {
+      "prerequisites": [
+        "specialization-v1-ethics-0"
+      ],
+      "teaching": "#specialize/ethics",
+      "objective": "When several witnesses share one source",
+      "evidence": "game/study/advanced-c.js · Advanced.ethics.stages[1]",
+      "task": "Two reviewers endorse the claim that a person authorized reuse. Each endorses with probability .8 if authorized and .2 otherwise. Their reports are independent conditional on the truth of the claim. Before hearing them, authorization has probability .25. What probability of authorization follows from both endorsements? Enter a fraction as a decimal to three places.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-ethics-2": {
+      "prerequisites": [
+        "specialization-v1-ethics-1"
+      ],
+      "teaching": "#specialize/ethics",
+      "objective": "Which consequences count, and when?",
+      "evidence": "game/study/advanced-c.js · Advanced.ethics.stages[2]",
+      "task": "A review queue yields six units with certainty. Immediate sharing yields 18 if safe or a net loss of 22 if harmful. At what probability of harm are the two expected values equal?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-ethics-3": {
+      "prerequisites": [
+        "specialization-v1-ethics-2"
+      ],
+      "teaching": "#specialize/ethics",
+      "objective": "Test a maxim against another person’s agency",
+      "evidence": "game/study/advanced-c.js · Advanced.ethics.stages[3]",
+      "task": "A curator tells narrators their recordings will serve local teaching while intending to license the same clips for advertising. The curator expects enough revenue to keep classes free. State a maxim, reconstruct the strongest objection from the humanity formulation, and give a counterexample to the claim that every paid use treats a person merely as a means. Identify a possible reply by the curator and a change that would answer your objection.",
+      "check": "reader",
+      "kind": "practice"
+    },
+    "specialization-v1-ethics-4": {
+      "prerequisites": [
+        "specialization-v1-ethics-3"
+      ],
+      "teaching": "#specialize/ethics",
+      "objective": "What kind of judgment does a role cultivate?",
+      "evidence": "game/study/advanced-c.js · Advanced.ethics.stages[4]",
+      "task": "A junior archivist doubts the accuracy of an automated translation of an elder’s testimony. The opening is tomorrow. A colleague urges removing every disputed voice forever. Conduct a four-turn dialogue between a defender of caution and a defender of inclusion. Explain one habit each would cultivate and give a changed fact that should change the decision. Answer the objection that calling your choice wise merely restates your conclusion.",
+      "check": "reader",
+      "kind": "practice"
+    },
+    "school-ethics-project": {
+      "prerequisites": [
+        "specialization-v1-ethics-4"
+      ],
+      "project": "Write a 1,200–1,600 word opinion plus a diagram of the argument. A fictional research archive plans to publish every interview tonight. For each file some reviewer found reuse acceptable. The chair concludes one reviewer can answer for the whole collection and all files may be published. Contributors agreed to analysis. They were never asked about public release. A participant’s relative can be identified in one interview. The chair values immediate release at 22 units when safe and −38 when harm occurs. The chance of harm is thought to lie between .15 and .35. Waiting for review yields seven units for certain. Separate the chair’s empirical, logical and moral commitments. Give a countermodel, evaluate the numerical case and reconstruct the best case for prompt publication. Argue from two ethical traditions, then answer an objection from a third. Specify a policy, its authority, a revision condition and a case where the policy has a real cost.",
+      "rubric": "Distinguish each file having a reviewer from a common reviewer. Two files with disjoint single reviewers suffice. Even a common reviewer needs a bridge principle to confer permission. The expected score 22 − 60p ranges from one to thirteen and ties waiting at .25. Explain why the interval yields no unique expected ranking without more assumptions. Address delayed access to useful work, the limits of analysis consent, risks to relatives and who could contest publication. Require a reasoned reply that could change the practice. A defensible answer might preserve the collection under its original terms and consider separately approved excerpts. Evaluate the reasoning even if the recommendation differs.",
+      "case": {
+        "first": "paper-v1-school-ethics-initial",
+        "initialRoute": "#response/school-ethics",
+        "later": "paper-v1-school-ethics-delayed",
+        "delayedRoute": "#response/school-ethics/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-mathematics": {
+      "prerequisites": [],
+      "teaching": "#school/mathematics",
+      "example": "There are m variances and m(m−1) ordered cross terms per group. With g groups, divide g[m + m(m−1)ρ] by (gm)² for the mean variance. At g = 10, m = 10 and ρ = 0.5 the variance is .055 instead of .01. Matching variance to 1/n gives an effective sample size of 18.18. This is a comparison of precision, not a new head count.",
+      "investigation": "Set correlation to 100%. Compare doubling the number of readings with doubling the number of groups.",
+      "rubric": "The variance is (1 + 1/m)/(2g). The three variances are .0625, 1/14 and 13/144. Substituting g = 120/(8+m) gives (9 + m + 8/m)/240, minimized at √8, since m + 8/m ≥ 2√8. Check feasible integer counts and leftover budget explicitly. For m = 3, g = 10 leaves 10 unspent and yields .0667, while m = 2, g = 12 ties .0625.",
+      "independent": "Fix a budget of 120. Require equal group sizes. Each group costs 8 to open and each reading costs 1. At correlation .5 compare (g,m) = (10,4), (8,7) and (6,12). Derive the continuous optimum and explain rounding.",
+      "sources": [
+        "https://cogsci.berkeley.edu/undergraduate-program/major-program/degree-requirements"
+      ]
+    },
+    "specialization-v1-mathematics-0": {
+      "prerequisites": [
+        "school-mathematics",
+        "slope",
+        "tangent",
+        "dotread",
+        "gradient",
+        "paired",
+        "resampling"
+      ],
+      "teaching": "#specialize/mathematics",
+      "objective": "Prove a slope by controlling its error",
+      "evidence": "game/study/advanced-a.js · Advanced.mathematics.stages[0]",
+      "task": "Prove that the derivative of f(x) = x³ at a = 2 is 12 using the tolerance definition. Give an explicit δ that works on both sides and explain why substituting h = 0 at the outset would fail.",
+      "check": "reader",
+      "kind": "practice"
+    },
+    "specialization-v1-mathematics-1": {
+      "prerequisites": [
+        "specialization-v1-mathematics-0"
+      ],
+      "teaching": "#specialize/mathematics",
+      "objective": "Organize local changes in a Jacobian",
+      "evidence": "game/study/advanced-a.js · Advanced.mathematics.stages[1]",
+      "task": "Use the same F at (1,4). A downstream score is twice the first output minus the second. Find its instantaneous rate along x = 1 + 3t and y = 4 − t at t = 0.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-mathematics-2": {
+      "prerequisites": [
+        "specialization-v1-mathematics-1"
+      ],
+      "teaching": "#specialize/mathematics",
+      "objective": "A stationary point can be a saddle",
+      "evidence": "game/study/advanced-a.js · Advanced.mathematics.stages[2]",
+      "task": "A colleague claims positive diagonal entries in a Hessian suffice for a minimum. Test this with f = x² + 4xy + y² at the origin. Exhibit two directions and explain what a coordinate-by-coordinate search misses.",
+      "check": "reader",
+      "kind": "practice"
+    },
+    "specialization-v1-mathematics-3": {
+      "prerequisites": [
+        "specialization-v1-mathematics-2"
+      ],
+      "teaching": "#specialize/mathematics",
+      "objective": "Optimize on a constraint",
+      "evidence": "game/study/advanced-a.js · Advanced.mathematics.stages[3]",
+      "task": "Minimize 3x² + y² subject to 2x + y = 14 and x,y ≥ 0. Report the minimizing x coordinate.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-mathematics-4": {
+      "prerequisites": [
+        "specialization-v1-mathematics-3"
+      ],
+      "teaching": "#specialize/mathematics",
+      "objective": "Weight correlated instruments",
+      "evidence": "game/study/advanced-a.js · Advanced.mathematics.stages[4]",
+      "task": "For a = 1, b = 4 and c = 1.5, what is the minimum achievable variance when both weights must be nonnegative?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-mathematics-5": {
+      "prerequisites": [
+        "specialization-v1-mathematics-4"
+      ],
+      "teaching": "#specialize/mathematics",
+      "objective": "Keep paired measurements together",
+      "evidence": "game/study/advanced-a.js · Advanced.mathematics.stages[5]",
+      "task": "Three independent people give pairs (0,8), (4,6), (8,4). Use fixed equal weights. Find the exact variance across all ordered bootstrap means from samples of three people drawn with replacement. Report the variance of the resampling distribution itself.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "school-mathematics-project": {
+      "prerequisites": [
+        "specialization-v1-mathematics-5"
+      ],
+      "project": "Constructed calibration challenge. Six independent specimens with known true value ten give paired readings (8,9), (9,11), (10,8), (10,12), (11,9), (12,11). Estimate the covariance matrix using divisor five and derive the minimum-variance nonnegative weights summing to one. Compare with a single reading and equal weights. Program all 6⁶ ordered paired bootstrap resamples. First keep the weights fixed, then re-estimate them. Use equal weights if the variance of the difference is zero and count such cases. Report both resampling distributions and explain why calibration on the same six specimens cannot prove performance elsewhere.",
+      "rubric": "Check centering, covariance units, a proof of the constrained minimum and complete enumeration including repeated indices. The observed means are ten, variances 2 and 2.4 and covariance .4. Require an explicit rule for near-singular cases, a comparison on separately simulated or held-out observations and a distinction between resampling uncertainty and bias from common calibration drift.",
+      "case": {
+        "first": "paper-v1-school-mathematics-initial",
+        "initialRoute": "#response/school-mathematics",
+        "later": "paper-v1-school-mathematics-delayed",
+        "delayedRoute": "#response/school-mathematics/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "school-computing": {
+      "prerequisites": [],
+      "teaching": "#school/computing",
+      "example": "Each of four people supplies ten readings. Two people have each label. Fit a dictionary on nine readings per person. Lookup gets four of four remaining labels correct. If training sees only the first positive and first negative person, predicting negative for all unseen people gets ten of twenty right. This demonstrates identity leakage for a new-person claim, not that the test readings are duplicates.",
+      "investigation": "At 90% positive among unfamiliar people, compare always guessing positive with a lookup that defaults to negative on those same people. How can the mixture hide this failure?",
+      "rubric": "Use test = {“C”, “D”} and partition pairs by membership. Assert disjoint participant sets and preservation of all six rows. The row score is 1/3. Averaging individual scores gives (0 + 1)/2. Hold out A then B for inner validation, noting single-class training folds. Seek more groups before model selection.",
+      "independent": "Implement grouped holdout in the notebook for participants [A,A,B,C,C,D] and labels [1,1,0,1,1,0]. Hold out C and D. Test for overlap, compare row and participant accuracy for a constant negative rule, and propose a nested tuning split.",
+      "sources": [
+        "https://scikit-learn.org/stable/modules/cross_validation.html#group-k-fold"
+      ]
+    },
+    "specialization-v1-computing-0": {
+      "prerequisites": [
+        "school-computing",
+        "rates",
+        "bayes",
+        "slices",
+        "shrink"
+      ],
+      "teaching": "#specialize/computing",
+      "objective": "Audit a probability forecast",
+      "evidence": "game/study/advanced-d.js · Advanced.computing.stages[0]",
+      "task": "One evaluation batch has 10 scores of .9 with 8 faults and 30 scores of .2 with 6 faults. Compute the overall binary Brier loss, counting each item once.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-computing-1": {
+      "prerequisites": [
+        "specialization-v1-computing-0"
+      ],
+      "teaching": "#specialize/computing",
+      "objective": "Recalibrate a frozen network",
+      "evidence": "game/study/advanced-d.js · Advanced.computing.stages[1]",
+      "task": "A separate calibration batch has 10 identical logits equal to ln(16) and eight faults. Which positive temperature minimizes the batch Brier loss? Give the temperature itself.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-computing-2": {
+      "prerequisites": [
+        "specialization-v1-computing-1"
+      ],
+      "teaching": "#specialize/computing",
+      "objective": "Transport a decision to another site",
+      "evidence": "game/study/advanced-d.js · Advanced.computing.stages[2]",
+      "task": "A source score of .8 is calibrated where prevalence is .2. Under pure prior shift, target prevalence is 1/17. A false alarm costs 3 credits and a miss costs 7. Find the expected savings per item with this score from alerting compared with staying silent.",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "specialization-v1-computing-3": {
+      "prerequisites": [
+        "specialization-v1-computing-2"
+      ],
+      "teaching": "#specialize/computing",
+      "objective": "Distinguish selection from testing",
+      "evidence": "game/study/advanced-d.js · Advanced.computing.stages[3]",
+      "task": "Three systems each predict four fixed binary labels by independent fair coins, independently across systems. You report the most accurate system. What is the probability of reporting perfect accuracy?",
+      "check": "absolute error below 0.00051",
+      "kind": "practice"
+    },
+    "school-computing-project": {
+      "prerequisites": [
+        "specialization-v1-computing-3"
+      ],
+      "project": "Build an offline evaluation notebook for a frozen neural fault detector. Invented counts below list faults/total at logits −ln(9) and +ln(9), in that order. Each machine contributes one item. Distinct factory batches are calibration C (5/20, 15/20) and sealed evaluation E (2/20, 12/20). Compare temperatures 1 and 2 using binary Brier loss on C. Freeze one and decide whether to alert on equality at a threshold chosen for false alarm cost 1 and miss cost 3. State your tie rule before using E. Then report calibration components, accuracy at .5 and cost per machine on E for the frozen model, raw model and a constant forecast from C. Show what changes if the tie rule flips. Discuss a next study with sites as the unit of generalization and specify what would refute pure prior shift.",
+      "rubric": "Require reproducible group-weighted code, recorded tie rule and separate metrics. On C choose T = 2 with loss .1875 versus .21. On E the transformed probabilities .25 and .75 each exceed the observed rate by .15. Loss is .1875 versus .21 raw and .25 constant. At .5 both neural rules are 30/40 correct. For T = 2, alerting at .25 gives cost 26/40 versus 14/40 when silent at equality. That contrast is retrospective. A new independent study must test any changed rule. Compare score distributions within each class across sites and discuss sampling variability.",
+      "case": {
+        "first": "paper-v1-school-computing-initial",
+        "initialRoute": "#response/school-computing",
+        "later": "paper-v1-school-computing-delayed",
+        "delayedRoute": "#response/school-computing/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      }
+    },
+    "pathway-decision": {
+      "prerequisites": [
+        "rates",
+        "bayes",
+        "valuation",
+        "assignment",
+        "school-cognition",
+        "school-psychology",
+        "school-economics",
+        "school-ethics"
+      ],
+      "title": "Human Decision-Making",
+      "project": "A campus offers optional alerts for urgent messages. On 1,000 messages, 50 are urgent. The system flags 40 urgent and 95 ordinary messages. A missed urgent message costs six time units and a false alarm one. Compare this policy with never alerting. Predict what changes at 1% prevalence, and design an opt-in experiment that separates the effect on detection from the burden of interruption.",
+      "rubric": "Show conditional counts, decision costs, uncertainty and a rival explanation. At 5%, losses are 155 versus 300. At 1%, stable rates imply 12 + 99 versus 60. Reconcile that reversal with individual costs, consent and a neural or cognitive account of attention.",
+      "case": {
+        "first": "paper-v1-pathway-decision-initial",
+        "initialRoute": "#response/pathway-decision",
+        "later": "paper-v1-pathway-decision-delayed",
+        "delayedRoute": "#response/pathway-decision/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    },
+    "pathway-intelligence": {
+      "prerequisites": [
+        "impulses",
+        "features",
+        "learning",
+        "school-cognition",
+        "school-computing",
+        "school-mathematics"
+      ],
+      "title": "Mind and Intelligence",
+      "project": "Two observers achieve 80% accuracy. One uses a moving threshold, another learns cue weights. Construct an input sequence where their predictions diverge. Specify a plausible neural measurement, a non-neural rival and implement one learning rule.",
+      "rubric": "Derive both trajectories before examining simulated outcomes. Distinguish decisions from current or firing rates. Defend a held-out comparison and state what would defeat the proposed neural explanation.",
+      "case": {
+        "first": "paper-v1-pathway-intelligence-initial",
+        "initialRoute": "#response/pathway-intelligence",
+        "later": "paper-v1-pathway-intelligence-delayed",
+        "delayedRoute": "#response/pathway-intelligence/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    },
+    "pathway-cooperation": {
+      "prerequisites": [
+        "conventions",
+        "conserve",
+        "valuation",
+        "school-strategy",
+        "school-economics",
+        "school-cognition"
+      ],
+      "title": "Strategy and Cooperation",
+      "project": "Design a shared archive with costly contributions. Compare perfect monitoring with an occasional false report of withholding. Calculate a deviation payoff and simulate five periods after a false report. Explain how a norm could change incentives.",
+      "rubric": "Supply the payoff table and information available at each move. Separate a credible punishment from an empty threat. Check a one-shot and a finite-horizon case before extending the claim.",
+      "case": {
+        "first": "paper-v1-pathway-cooperation-initial",
+        "initialRoute": "#response/pathway-cooperation",
+        "later": "paper-v1-pathway-cooperation-delayed",
+        "delayedRoute": "#response/pathway-cooperation/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    },
+    "pathway-society": {
+      "prerequisites": [
+        "features",
+        "readout",
+        "standardize",
+        "school-computing",
+        "school-ethics",
+        "school-psychology"
+      ],
+      "title": "Artificial Intelligence and Society",
+      "project": "Audit a scholarship ranking when the same school appears in training and validation. Construct a misleading score and a school-held-out evaluation. Specify a remedy and a fair appeal.",
+      "rubric": "Compare against an explicit baseline. Show how weighting changes the ranking. State who defines the objective, how privacy affects replication and what evidence would stop deployment.",
+      "case": {
+        "first": "paper-v1-pathway-society-initial",
+        "initialRoute": "#response/pathway-society",
+        "later": "paper-v1-pathway-society-delayed",
+        "delayedRoute": "#response/pathway-society/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    },
+    "pathway-influence": {
+      "prerequisites": [
+        "meaning",
+        "control",
+        "awareness",
+        "school-communication",
+        "school-psychology",
+        "school-ethics"
+      ],
+      "title": "Persuasion and Human Communication",
+      "project": "Using the reminder pilot, negotiate an invitation with a critic. Produce two versions for different audiences and an experiment distinguishing comprehension from agreement.",
+      "rubric": "Preserve denominators, informed refusal and a fair reconstruction of the objection. Predefine an outcome, alternative explanation and a rule for withdrawing the message.",
+      "case": {
+        "first": "paper-v1-pathway-influence-initial",
+        "initialRoute": "#response/pathway-influence",
+        "later": "paper-v1-pathway-influence-delayed",
+        "delayedRoute": "#response/pathway-influence/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    },
+    "pathway-modeling": {
+      "prerequisites": [
+        "euler",
+        "gradient",
+        "chartwork",
+        "school-mathematics",
+        "school-computing",
+        "school-strategy"
+      ],
+      "title": "Mathematical and Computational Sciences",
+      "project": "Derive an update with a known solution for the discounted payoff of a repeated game. Implement it, deliberately choose an unstable step and compare the resulting error with a rival model on a new interval.",
+      "rubric": "Show units, initial conditions, convergence or a counterexample, computational cost and reproducible code. Distinguish approximation error from a failed model.",
+      "case": {
+        "first": "paper-v1-pathway-modeling-initial",
+        "initialRoute": "#response/pathway-modeling",
+        "later": "paper-v1-pathway-modeling-delayed",
+        "delayedRoute": "#response/pathway-modeling/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    },
+    "pathway-research": {
+      "prerequisites": [
+        "paired",
+        "reconstruct",
+        "resampling",
+        "school-psychology",
+        "school-mathematics",
+        "school-cognition"
+      ],
+      "title": "Scientific Research and Independent Investigation",
+      "project": "Reanalyze a published savings series. Prespecify a held-out delay, alternative metric and model before fitting. Produce an abstract, reproducible table and limitations section.",
+      "rubric": "Identify the observational unit and inclusion rules. Check the held-out prediction from a second implementation. Explain dependence and why reanalysis cannot replace a new replication.",
+      "case": {
+        "first": "paper-v1-pathway-research-initial",
+        "initialRoute": "#response/pathway-research",
+        "later": "paper-v1-pathway-research-delayed",
+        "delayedRoute": "#response/pathway-research/delayed",
+        "delayDays": 7,
+        "review": "human",
+        "result": "no automatic credit"
+      },
+      "review": "human"
+    }
+  }
+}
