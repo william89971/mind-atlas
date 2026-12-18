@@ -29,7 +29,7 @@
       return '<div class="day-heading">'+tag('Academy  /  '+new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'}))+
         '<div class="headlinks">'+link('program','My program')+link('transcript','Transcript →')+'</div></div>'+
         '<section class="hero daily"><div>'+tag('Today  ·  '+c.title)+'<h1>'+esc(u.title)+'</h1><p>'+esc(u.objective)+'</p>'+
-        '<div class="actions">'+link(p.steps[0][2],p.steps[0][2].startsWith('check/')?'Start check →':'Start session →','btn primary')+task('catalog','Browse courses')+task('paths','Research pathways')+'</div></div>'+
+        '<div class="actions">'+link(p.steps[0][2],p.steps[0][2].startsWith('check/')?'Start check →':'Start session →','btn primary')+task('catalog','Browse courses')+task('schools','Schools & programs')+task('paths','Research pathways')+'</div></div>'+
         '<div>'+compass()+'<small>Choose a discipline to explore its course</small></div></section>'+
         (resume?'<div class="actions">'+resume+'</div>':'')+
         Depth.banner(get(),ui)+'<div class="layout"><div>'+box('Your study session','<div class="durations" role="group" aria-label="Session length">'+[5,15,30,60,90,120].map(v=>'<button class="btn" type="button" data-action="time-'+v+'" aria-pressed="'+(p.minutes===v)+'">'+v+' min</button>').join('')+'</div><p>'+esc(p.why)+'</p>'+
@@ -74,8 +74,8 @@
         }).join('')+'<p>Investigation = practice success, two settings and saved reasoning. A delayed lesson pass uses a different practice form. Independent diagnostic checks have their own seven-day interval.</p>')+
         box('Examinations',data.exams.slice().reverse().map(r=>{
           const m=milestones.find(m=>m.id===r.course),c=courses.find(c=>c.id===r.course);
-          const correct=r.answers.filter((a,i)=>Math.abs(a-(m?m.tasks[i]:unit(c.units[i]).tasks[2])[1])<.00051).length;
-          return '<p>'+link((m?'milestone/':'exam/')+r.course,(m||c).title)+' · '+correct+'/'+r.answers.length+' calculations · '+date(r.at)+'</p>';
+          const label=m||c ? link((m?'milestone/':'exam/')+r.course,(m||c).title) : esc(r.course)+' (archived)';
+          return '<p>'+label+' · '+ExamForms.score(r,'/')+(r.form?' calculations':'')+' · '+date(r.at)+'</p>';
         }).join('')||'<p>No recorded exams yet. '+link('milestone/evidence','Open an integrated case →')+'</p>')+
         box('Research and computational work','<p>'+data.runs.length+' recorded runs · '+data.plans.length+' dated plans · '+Object.keys(data.code).length+' code drafts</p>'+
           sequence.filter(c=>text('commitment-'+c.id)).map(c=>'<p>'+link('practicum/'+c.id,Practicum.cases[c.id][0])+' · '+(text('revised-'+c.id)?'Revision drafted':text('answer-'+c.id)?'Analysis saved':'Prediction saved')+'</p>').join('')+

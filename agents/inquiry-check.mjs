@@ -39,5 +39,5 @@ for(const [key,first,avg] of [['01',182.732308,280.6299864008],['02',1054.610590
   const v=Array.from({length:40},(_,i)=>band(arr.slice(160*i,160*i+160)));
   near(v[0],first,1e-6);near(v.reduce((a,b)=>a+b,0)/40,avg,1e-6);
 }
-assert.equal(StudyCore.validate({...StudyCore.blank(),version:'1.5.0'}).version,'1.7.0');
+assert.equal(StudyCore.validate({...StudyCore.blank(),version:'1.5.0'}).version,'1.8.0');
 console.log('Inquiry prerequisites, sources, guided cases, transfer keys, EEG reference values, model and migration passed.');

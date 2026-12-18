@@ -161,6 +161,6 @@
       tasks:[['Initial standard deviation 8. Everyone moves .25 of the way to the mean. Find the new standard deviation.',6,'Multiply 8 by .75.'],['Variance starts at 16. Weight on the mean is .5. Find the new variance.',4,'Multiply by .5 squared.'],['Mean 43, truth 50. Everyone moves .8 toward the mean. Find the absolute error of the new mean.',7,'The mean is invariant.']]
     }
   ];
-  globalThis.StudyProgram={schema:1,version:'1.7.0',locale:'en',papers,units,
+  globalThis.StudyProgram={schema:1,version:'1.8.0',locale:'en',papers,units,
     courses:[{id:'signal',title:'Signal & noise',subtitle:'How do we decide what is real when evidence is uncertain?',units:units.map(u=>u.id)}]};
 })();

@@ -1,0 +1,11 @@
+{
+  "title":"Confidence without certainty",
+  "source":"Charles S. Peirce and Joseph Jastrow (1885), On Small Differences in Sensation, note 4. Counts transcribed from the York University edition. No modern population sample.",
+  "url":"https://psychclassics.yorku.ca/Peirce/small-diffs.htm",
+  "task":"In these repeated pressure judgments, zero means no conscious preference. The observer nevertheless chose an answer. Predict whether accuracy increases monotonically with confidence for both observers. Fix your treatment of the conflicting denominator before opening the table.",
+  "columns":["Observer","Rating","Trials","Errors"],
+  "rows":[["Peirce",0,706,270],["Peirce",1,282,51],["Peirce",2,102,10],["Peirce",3,35,1],["Jastrow",0,1123,340],["Jastrow",1,594,97],["Jastrow",2,196,12],["Jastrow",3,62,2]],
+  "investigate":"Use the 15, 30 and 60 gram variation series. Compute accuracy by rating and total errors per observer. Note 4 gives 594 ratings of one for Jastrow but later lists 504 cases. Which fits 1,975 trials? Repeat using 504. Describe how item difficulty, practice and session dependence limit the inference.",
+  "answer":"Accuracy is one minus errors divided by trials. Peirce rises from 436/706 to 34/35 with 332 errors overall. Jastrow rises from 783/1123 to 60/62 with 451 errors overall. Both increase at every step. The initial 594 sums to 1,975 and gives 83.67% accuracy. Using 504 leaves 90 trials unaccounted for and gives 80.75%, preserving the ordering. The totals favor 594 but do not establish how the discrepancy arose. Confidence may track difficulty. Two people with repeated judgments cannot establish a population calibration law.",
+  "extension":"Use the smaller-variation series for retrospective practice. Predict Jastrow’s errors at zero confidence in 1,560 judgments assuming stable accuracy, then compare with the reported 522 errors. Give an alternative to a fixed observer explanation and propose a blocked test."
+}

@@ -299,5 +299,12 @@
     }
     return {view,action,stop};
   }
-  globalThis.ComputeBook={create};
+  async function cacheScience(){
+    if(!globalThis.caches)throw Error('Cache storage unavailable');
+    await scientificFiles();
+    const cache=await caches.open('atlas-cpython-0283');
+    for(const file of Object.keys(pack))
+      if(!await cache.match(new URL('../runtime/science/'+file,location.href))) throw Error('Incomplete scientific cache');
+  }
+  globalThis.ComputeBook={create,cacheScience};
 })();

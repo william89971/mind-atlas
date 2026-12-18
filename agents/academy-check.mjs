@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-for (const f of ['models','iris','program','terms','code','search','retention','memory','recall','assessment','sources','foundation-labs','projects','foundations','introduction','neuroscience','language','philosophy','culture','psychology','intelligence','primer','practicum','instruments','college','implementations','quantitative','computational','inference','collective','standards','research-sources','research-models','research-code','path-models','pathways','decoding','causes','origins','workshops','ethics','depth','degree','core','campus','bench','academy','builder']) {
+for (const f of ['models','iris','program','terms','code','search','retention','memory','recall','assessment','sources','foundation-labs','projects','foundations','introduction','neuroscience','language','philosophy','culture','psychology','intelligence','primer','practicum','instruments','college','implementations','quantitative','computational','inference','collective','standards','research-sources','research-models','research-code','path-models','pathways','decoding','causes','origins','workshops','ethics','depth','degree','exam-forms','core','campus','bench','academy','builder']) {
   await import('../game/study/'+f+'.js');
 }
 const {blank,validate}=StudyCore;

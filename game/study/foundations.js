@@ -12,7 +12,7 @@
       c.units.push(key);
       StudyTerms.push([...term,key,sources[0]]);
       links.push([key,...bridge]);
-      Assessment.bank[key]=probe;
+      Assessment.register(key,probe);
       extensions[key]={derive,course:id};
     };
   }

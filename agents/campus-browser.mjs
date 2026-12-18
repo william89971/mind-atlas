@@ -15,7 +15,7 @@ export async function campus({p,el,go,act,click,mobile,audit}){
   await go('challenge');await audit('mixed exam');
   assert.equal(await p.locator('#mix details').count(),0);
   for(const section of await p.locator('[data-task]').all()){
-    const y=await section.evaluate(e=>{const id=e.dataset.task,r=JSON.parse(localStorage.getItem('mind-atlas-study-v1'));return Assessment.item(id,r.checks.filter(x=>x.id===id).length)[1];});
+    const y=await section.evaluate(e=>{const id=e.dataset.task,r=JSON.parse(localStorage.getItem('mind-atlas-study-v1'));return Assessment.next(r,id).item[1];});
     await section.locator('[name=answer]').fill(String(y));await section.locator('[name=confidence]').fill('75');
   }
   await click('#mix button');assert.match(await el('#mixresult').innerText(),/4 \/ 4/);

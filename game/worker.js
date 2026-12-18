@@ -1,5 +1,5 @@
 const prefix = 'mind-atlas-field-';
-const cacheName = prefix + '0.14.0-r1';
+const cacheName = prefix + '0.15.0-r1';
 const local = path => new URL(path,self.registration.scope).href;
 const entries=new Map(['','study/'].flatMap(path=>{
   const file=local(path+'index.html');

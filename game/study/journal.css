@@ -143,3 +143,21 @@ main[data-page=compute] .script{tab-size:4}
 #oral label{margin-bottom:18px}
 @media(max-width:620px){.sequence form,.readiness form{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Academic pathways follow the original journal typography and reading measure. */
+.seminar-link{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-block:1px solid var(--line);padding:18px 0;margin:24px 0}
+.seminar-link a{font:25px/1.28 var(--serif)}
+.school-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;margin:40px 0}
+.school-list article{padding:22px 0;border-top:1px solid var(--line)}
+.school-list h2{margin:10px 0}
+.school-list a{text-decoration:none}
+.school-list a:hover,.school-list a:focus-visible{text-decoration:underline}
+.uni-text>p,.uni-text .block>p,main[data-page=response] .block>p{white-space:pre-line;font:20px/1.62 var(--serif)}
+.uni-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));align-items:end;gap:10px 20px}
+.uni-output{padding:18px;background:#eef2e8;margin-top:20px}
+.uni-output dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-variant-numeric:tabular-nums}
+.uni-output dd{margin:0;text-align:right;font-weight:600}
+main:is([data-page=school],[data-page=reading],[data-page=response],[data-page=research],[data-page=schools],[data-page=pathway],[data-page=downloads]) :is(article,section,aside,div,form,details,td,th){min-width:0;overflow-wrap:anywhere}
+main[data-page=downloads] table{width:100%;table-layout:fixed;font-size:15px}
+main[data-page=downloads] td,main[data-page=downloads] th{padding:8px 3px;white-space:normal}
+@media(max-width:720px){.school-list{grid-template-columns:1fr}.uni-text>p,.uni-text .block>p{font-size:18px}.seminar-link{gap:6px}}

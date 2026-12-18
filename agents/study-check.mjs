@@ -17,7 +17,7 @@ for(const {id,check} of requirements) {
   assert(vm.runInNewContext(check.expect,{s:kernel.state()},{timeout:500}),id);
 }
 console.log(requirements.length,'frozen Game-Anything requirements passed');
-for(const file of ['models','iris','program','terms','code','search','retention','memory','recall','assessment','sources','foundation-labs','projects','foundations','introduction','neuroscience','language','philosophy','culture','psychology','intelligence','practicum','instruments','college','implementations','quantitative','computational','inference','collective','standards','research-sources','research-models','research-code','path-models','pathways','decoding','causes','origins','workshops','ethics','depth','degree','core','campus','bench']) await import('../game/study/'+file+'.js');
+for(const file of ['models','iris','program','terms','code','search','retention','memory','recall','assessment','sources','foundation-labs','projects','foundations','introduction','neuroscience','language','philosophy','culture','psychology','intelligence','practicum','instruments','college','implementations','quantitative','computational','inference','collective','standards','research-sources','research-models','research-code','path-models','pathways','decoding','causes','origins','workshops','ethics','depth','degree','exam-forms','core','campus','bench']) await import('../game/study/'+file+'.js');
 const {validateCourse,validate,blank,day,progress,recommend}=StudyCore;
 const {detect,defaults,quantile,phi,posterior,wilson,parseCSV,confusion,labs}=StudyModels;
 const {units}=StudyProgram;

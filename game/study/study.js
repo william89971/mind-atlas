@@ -16,7 +16,7 @@
   const box=(name,content)=>'<section class="block"><h2>'+esc(name)+'</h2>'+content+'</section>';
   const details=(name,content)=>'<details><summary>'+esc(name)+'</summary>'+content+'</details>';
   let data=blank(), page, id, course, list, unit, lab, params, cleanup, pending;
-  let locked=false;
+  let locked=false, store, importSequence=0;
   window.addEventListener('storage',e=>{
     if(e.key===key||e.key===null) {
       locked=true;
@@ -25,12 +25,12 @@
     }
   });
   try {
-    const saved=localStorage.getItem(key);
-    if(saved!==null) data=validate(JSON.parse(saved));
+    store=StudyCore.openStore(localStorage,key);
+    data=store.initial;
   } catch {locked=true;warning.hidden=false;}
   function save() {
     if(locked) return;
-    try {localStorage.setItem(key,JSON.stringify(data)); warning.hidden=true;}
+    try {store.commit(data);warning.hidden=true;}
     catch {warning.hidden=false;}
   }
   const field=(name,label,rows=3)=>'<label>'+esc(label)+'<textarea data-note="'+name+'" rows="'+rows+'" maxlength="16000">'+esc(data.notes[name])+'</textarea></label>';
@@ -41,6 +41,8 @@
   const tools=(items,active,type)=>details(type==='lab'?'Change lab · '+esc(items[active].title):'Change exercise · '+esc(items[active][0]),'<div class="options">'+Object.keys(items).map(k=>link(type+'/'+k,type==='lab'?items[k].title:items[k][0],k===active?'selected':'')).join('')+'</div>');
   const selection=(collection,k)=>Object.hasOwn(collection,k)?k:Object.keys(collection)[0];
   const ui={get:()=>data,link,button,title,tag,esc,box,field,text,details,date,pill,sources};
+  const specialization=Specialization.create({...ui,save,render});
+  const university=University.create({...ui,save,render,download});
   const inquiry=Inquiry.create({...ui,save,render,download});
   const faculty=Faculty.create({...ui,save,render});
   const mentor=Mentor.create({...ui,inquiry,faculty},()=>({unit,page,course,id,lab,params,mark:()=>{
@@ -54,7 +56,7 @@
   const academy=Academy.create(ui);
   const daily=Daily.create(ui);
   let assignment=null;
-  const visibleNote=k=>!['duration','focus','weekly','resume','goal','level','pace','experience'].includes(k)&&!(/^(oral|step|hint|support|log|test|seen|track|spec|desk|attemptlog|iqlog|iqaid)-/.test(k));
+  const visibleNote=k=>!/^(exposure|outside|draftanswer|draftchance)-/.test(k)&&!['duration','focus','weekly','resume','goal','level','pace','experience'].includes(k)&&!(/^(oral|step|hint|support|log|test|seen|track|spec|desk|attemptlog|iqlog|iqaid)-/.test(k));
   function graph() {
     const nodes=list.map((u,i)=>{
       const st=progress(data,u);
@@ -95,6 +97,7 @@
       link('lab/'+list[0].lab,'Open lab','btn')+'</div></div>'+
       '<div class="illustration">'+(list[0].lab==='detect'?density({signal:2.1,cut:1.2},true):list[0].lab==='retention'?Retention.chart(Retention.fit(defaults('retention')),true):course.id==='intro'?Daily.compass():map())+'</div></section>'+
       faculty.overview(course)+
+      '<section class="seminar-link">'+tag('Research seminar')+link('research/'+course.id,Seminars[course.id].title+' →')+'</section>'+
       '<div class="layout"><section><div class="heading"><h2>Learning pathway</h2>'+pill(list.length+' lessons')+'</div>'+
       ((CollegeCatalog.dependencies[list[0].id]||[]).map(k=>link('unit/'+k,'Prior study · '+Degree.unit(k).title)).join(' · '))+'<p>Plan roughly '+list.length+'–'+list.length*2+' hours for guided study, plus independent work. Expect a numerical exam and a written defense for human review. Follow the sequence or enter anywhere. Start with a prediction, change one variable and explain what surprised you.</p>'+graph()+
       '<div class="actions">'+link('exam/'+course.id,'Cumulative exam →','btn')+link('project','Design a study →','btn')+'</div></section>'+
@@ -195,11 +198,16 @@
       field('defense-'+course.id,'Derive one answer and explain when it would fail.')+
       '<button class="btn primary">Submit exam</button></form><section id="exam-result" tabindex="-1"></section>';
   }
-  const grade=r=>{
-    const m=Degree.milestones.find(v=>v.id===r.course);
-    return m?m.tasks.map((t,i)=>Math.abs(t[1]-r.answers[i])<.00051):courses.find(c=>c.id===r.course).units.map((k,i)=>correct(units.find(u=>u.id===k),2,r.answers[i]));
-  };
-  const score=r=>grade(r).filter(Boolean).length+' / '+r.answers.length;
+  const {grade,score}=ExamForms;
+  function examHistory(r) {
+    const items=ExamForms.ordered(r);
+    const prompt=items && ExamForms.forms[r.form].scenario;
+    const answers=r.answers.map((answer,i)=>'<li>'+(items?esc(items[i].task[0])+' · ':'')+answer+'</li>').join('');
+    return details(esc(r.course)+' exam · '+date(r.at)+' · '+score(r),
+      (r.form?'<p>'+esc(r.form)+(r.source?' · migrated from '+esc(r.source):'')+'</p>':'')+
+      (prompt?'<p>'+esc(prompt)+'</p>':'')+'<ol>'+answers+'</ol>'+
+      (r.writing?'<p>Submitted writing · '+esc(r.writing)+'</p>':''));
+  }
   function library() {
     return title('Read critically','Research library','Original reading guides distinguish findings, methods, theory and open data. The full sources open online. Write a prediction before revealing the guide.')+
       '<label>Search by title, topic or author<input id="search" type="search"></label><div id="books" class="cards">'+Object.entries(papers).map(([k,q])=>'<a href="#paper/'+k+'" class="block">'+tag(q[3])+'<h2>'+esc(q[0])+'</h2><p>'+esc(q[1])+'</p><small>'+(text('critique-'+k)?'Response saved':'Open guide →')+'</small></a>').join('')+'</div><p id="none" hidden>No matches. Try another term.</p>'+
@@ -321,16 +329,25 @@
       else lines.push('Incomplete session');
     }
     for(const r of data.recalls) lines.push('## Recall · '+date(r.at),r.prediction,r.end===null?'Incomplete':Recall.csv(r)+'\nExact randomization p = '+Recall.analyze(r).p);
-    for(const r of data.checks) lines.push('## Diagnostic · '+date(r.at)+' · '+r.id,Assessment.item(r.id,r.index)[0],r.explanation,r.answer+' · predicted '+r.confidence+'% · '+(r.helped?'assisted':'unaided'),Assessment.feedback(r));
+    for(const r of data.checks) lines.push('## Diagnostic · '+date(r.at)+' · '+r.id,Assessment.resolve(r)[0],Assessment.conditions(r),r.explanation,r.answer+' · predicted '+r.confidence+'% · '+(r.helped?'assisted':'unaided'),Assessment.feedback(r));
     lines.push('## Written work');
     lines.push(inquiry.report(),faculty.report());
     for(const [name,v] of Object.entries(data.notes)) if(v.trim()&&visibleNote(name)) lines.push('### '+name,v);
     lines.push('## Calculations');
     for(const r of data.results) {
-      const u=units.find(x=>x.id===r.id);
-      lines.push(date(r.at)+' · '+u.title+' · '+u.tasks[r.form][0]+' → '+r.value+' · '+(correct(u,r.form,r.value)?'pass':'revisit'));
+      const result=ExamForms.practice(r);
+      lines.push(date(r.at)+' · '+result.title+' · '+result.prompt+' → '+r.value+' · '+(result.correct?'pass':'revisit')+(r.assisted?' · assisted':''));
     }
-    for(const r of data.exams) lines.push(date(r.at)+' · '+r.course+' exam · '+score(r)+' · '+r.answers.join(', '));
+    for(const r of data.exams) {
+      lines.push(date(r.at)+' · '+r.course+' exam · '+score(r)+' · '+r.answers.join(', '));
+      if (r.form) {
+        lines.push(r.form+(r.source?' · migrated from '+r.source:''));
+        const scenario=ExamForms.forms[r.form].scenario;
+        if (scenario) lines.push(scenario);
+        ExamForms.ordered(r).forEach((item,i)=>lines.push(item.id+' · '+item.task[0]+' → '+r.answers[i]));
+      }
+      if (r.writing) lines.push('Submitted writing',r.writing);
+    }
     lines.push('## Code drafts · not independently verified');
     for(const [k,v] of Object.entries(data.code)) lines.push('### '+StudyExercises[k][0],v);
     lines.push('## Source register');
@@ -338,25 +355,33 @@
     return lines.join('\n\n');
   }
   function notebook() {
+    let rollback='';
+    try {
+      if(store?.rollback()) rollback='<p>The first pre-upgrade Study file remains on this device. Use that copy with its original app. Later work stays in your current backup.</p>'+button('rollback','Download pre-upgrade JSON');
+    } catch {warning.hidden=false;}
     return title('Local archive','Research notebook','Review your evidence and save a copy before clearing this browser. The field station has its own notebook and separate saved progress.')+
       '<div class="actions">'+link('transcript','View transcript →','btn')+link('today','Today →')+'</div><div class="layout"><div>'+box('Written work',Object.entries(data.notes).filter(([k,v])=>v.trim()&&visibleNote(k)).map(([k,v])=>details(k.replaceAll('-',' '),field(k,'Edit note',5))).join('')||'<p>Predictions, critiques and project drafts will appear here as you write.</p>')+
       box('Run log',data.runs.map((r,i)=>details('#'+(i+1)+' · '+labs[r.lab].title+' · '+date(r.at),'<p>'+esc(r.prediction)+'</p><p>'+esc(settings(r.params))+'</p><p>'+esc(describe(r))+'</p>'+button('restore-'+i,'Replay in lab')+(labs[r.lab].run(r.params).rows?button('csv-'+i,'Export CSV'):''))).reverse().join('')||'<p>Record a run in a lesson or lab.</p>')+
       box('Calculation history',units.map(u=>{
         const s=progress(data,u);
         return '<p>'+link('unit/'+u.id,u.title)+' · '+s.status+(s.due?' · '+date(s.due):'')+'</p>';
-      }).join('')+data.exams.map(r=>'<p>'+date(r.at)+' · '+esc(r.course)+' exam · '+score(r)+'</p>').join(''))+'</div>'+
+      }).join('')+data.exams.map(examHistory).join(''))+'</div>'+
       '<aside>'+box('Evidence','<div class="sources">'+link('assessment',data.checks.length+' diagnostic attempts →')+link('recall',data.recalls.length+' personal recall sessions →')+'</div>')+box('Your files','<p>Portfolio includes written work, sources, plans, run settings, results and code drafts. The JSON backup restores this entire Study workspace on another device.</p><div class="actions">'+
-      button('portfolio','Portfolio · TXT','btn primary')+button('backup','Backup · JSON')+'</div><label>Import a study backup<input type="file" id="import" accept=".json"></label>'+
+      button('portfolio','Portfolio · TXT','btn primary')+button('backup','Backup · JSON')+'</div>'+rollback+'<label>Import a study backup<input type="file" id="import" accept=".json"></label>'+
       '<p id="import-status" role="status"></p><div id="confirm"></div>')+
       box('Privacy','<p>Files may contain sensitive notes. Keep them private. Import replaces study work only after confirmation. Review imported code before running it.</p><a href="../?field">Return to field station →</a>')+'</aside></div>';
   }
-  function render() {
+  function render(options) {
     compute.stop();
     cleanup?.();
     pending=null;cell=null;
     if(el('mentor').open)el('mentor').close();
     const [route,k,c,section]=location.hash.slice(1).split('/');
-    const pages={defense:()=>faculty.defense(k),academy:inquiry.home,inquiry:()=>inquiry.read(k),trial:()=>inquiry.trial(k),paths:mentor.paths,work:()=>depth.view(k,c,section),standards:depth.standards,campus:campus.campus,program:campus.program,contribute:campus.contribute,challenge:campus.challenge,profile:()=>campus.profile(k),coverage:campus.coverage,bench:bench.view,compute:()=>compute.view(k,c),practicum:()=>Practicum.render(k,ui),today:daily.today,catalog:daily.catalog,questions:daily.questions,transcript:daily.transcript,milestone:()=>daily.milestone(k),...Object.fromEntries(Object.entries(academy).map(([name,fn])=>[name,()=>fn(k)])),builder:()=>Builder.render(k,ui,assignment),recall:()=>Recall.render(data.recalls,ui),search:()=>SearchStudy.render(data.searches,button,esc),course:overview,unit:lesson,lab:labPage,exam,library,paper,code:codePage,project,notebook};
+    const pages={
+      specialize:()=>specialization.view(k),schools:university.schools,preparation:university.prep,school:()=>university.school(k),
+      research:()=>university.coursePage(k),reading:()=>university.reading(k),response:()=>university.response(k,c),
+      pathway:()=>university.pathway(k),downloads:university.downloads,
+      defense:()=>faculty.defense(k),academy:inquiry.home,inquiry:()=>inquiry.read(k),trial:()=>inquiry.trial(k),paths:mentor.paths,work:()=>depth.view(k,c,section),standards:depth.standards,campus:campus.campus,program:campus.program,contribute:campus.contribute,challenge:campus.challenge,profile:()=>campus.profile(k),coverage:campus.coverage,bench:bench.view,compute:()=>compute.view(k,c),practicum:()=>Practicum.render(k,ui),today:()=>daily.today()+university.queue(),catalog:daily.catalog,questions:daily.questions,transcript:daily.transcript,milestone:()=>daily.milestone(k),...Object.fromEntries(Object.entries(academy).map(([name,fn])=>[name,()=>fn(k)])),builder:()=>Builder.render(k,ui,assignment),recall:()=>Recall.render(data.recalls,ui),search:()=>SearchStudy.render(data.searches,button,esc),course:overview,unit:lesson,lab:labPage,exam,library,paper,code:codePage,project,notebook};
     page=Object.hasOwn(pages,route)?route:'today';
     unit=page==='unit'?units.find(u=>u.id===k):null;
     if(!unit&&page==='unit') page='course';
@@ -367,10 +392,12 @@
     lab=unit?.lab||(page==='work'&&Object.hasOwn(Workshops,k)?Workshops[k].lab:selection(labs,k));
     params={...(data.params[lab]||defaults(lab))};
     if(unit&&(data.notes.resume!==unit.id||!text('seen-'+unit.id))) {data.notes['seen-'+unit.id]='opened';data.notes.resume=unit.id;save();}
-    const active=({defense:'catalog',paths:'catalog',work:'campus',standards:'campus',program:'today',challenge:'campus',coverage:'campus',contribute:'campus',profile:'today',bench:'lab',compute:'code',practicum:'catalog',course:'catalog',questions:'catalog',milestone:'catalog',transcript:'today',guide:'today',assessment:'today',check:'today',history:'atlas',seminar:'seminar',inquiry:'academy',trial:'academy',builder:'project',recall:'lab',search:'lab',unit:'catalog',exam:'catalog',paper:'library'})[page]||page;
+    const active=({specialize:'catalog',research:'catalog',reading:'catalog',response:'catalog',schools:'catalog',school:'catalog',pathway:'catalog',defense:'catalog',paths:'catalog',work:'campus',standards:'campus',program:'today',challenge:'campus',coverage:'campus',contribute:'campus',profile:'today',bench:'lab',compute:'code',practicum:'catalog',course:'catalog',questions:'catalog',milestone:'catalog',transcript:'today',guide:'today',assessment:'today',check:'today',history:'atlas',seminar:'seminar',inquiry:'academy',trial:'academy',builder:'project',recall:'lab',search:'lab',unit:'catalog',exam:'catalog',paper:'library'})[page]||page;
     nav.innerHTML=['academy','catalog','lab','atlas','seminar','today'].map(k=>'<a href="#'+k+'"'+(active===k?' aria-current="page"':'')+'>'+({academy:'Academy',catalog:'Courses',lab:'Labs',atlas:'Knowledge Atlas',seminar:'Seminar',today:'My study'}[k])+'</a>').join('');
     main.dataset.page=page;
-    main.innerHTML=pages[page]();
+    // Do not expose a new form just because the previous answer was submitted.
+    main.innerHTML=page==='check'?academy.check(k,options?.afterCheck):pages[page]();
+    if((page==='check'&&!options?.afterCheck)||el('mix'))save();
     inquiry.enhance(page,unit,course);faculty.enhance(page);
     if(el('assignment')) Builder.levels(el('assignment'),assignment);
     if(el('round')) el('round').innerHTML=SearchStudy.round(data.searches.at(-1));
@@ -409,6 +436,12 @@
     if(node.id==='unknown-count')return ResearchEthics.update(node);
     if(node.id==='standard-search')return depth.search(node.value);
     if(node.id==='catalog-search') {daily.search(node.value);return;}
+    if(node.dataset.aid) {
+      const key='outside-'+node.dataset.aid;
+      if(node.checked)data.notes[key]='yes';
+      else delete data.notes[key];
+      save();return;
+    }
     if(note) {
       data.notes[note]=node.value;
       if(note.startsWith('debate-')){
@@ -442,6 +475,7 @@
   main.addEventListener('submit',e=>{
     e.preventDefault();
     const form=e.target;
+    if(specialization.submit(form)||university.submit(form)||university.experiment(form))return;
     if(faculty.submit(form)||inquiry.submit(form))return;
     if(form.id==='defend')return depth.submit(form);
     if(['mix','curriculum'].includes(form.id))return campus.submit(form);
@@ -454,7 +488,7 @@
       const m=Degree.milestones.find(x=>x.id===form.dataset.id);
       const out=el('case-result');
       if(!text('case-'+m.id)) {out.textContent='Write a defense before submitting.';form.querySelector('textarea').focus();return;}
-      const r={course:m.id,answers:m.tasks.map((_,i)=>form.elements['q'+i].valueAsNumber),at:Date.now()};
+      const r=ExamForms.attempt(m.id,m.tasks.map((_,i)=>form.elements['q'+i].valueAsNumber),data.notes['case-'+m.id]||'');
       data.exams.push(r);data.notes['submitted-'+m.id+'-'+data.exams.length]=text('case-'+m.id);save();
       el('case-rubric').hidden=false;
       out.innerHTML='<h3>Calculations · '+score(r)+'</h3>'+m.tasks.map((t,i)=>'<p>'+(grade(r)[i]?'Correct':'Revisit')+' · '+esc(t[2])+'</p>').join('')+'<p>Defense saved for human review. A repeat uses the same case.</p>';
@@ -472,12 +506,11 @@
     }
     if(form.id==='diagnostic') {
       const {answer,confidence}=form.elements,k=form.dataset.id;
-      const r={id:k,index:Assessment.record(data,k).attempts.length,at:Date.now(),answer:answer.valueAsNumber,confidence:confidence.valueAsNumber,helped:text('hint-'+k)==='used'||!!form.querySelector('details[open]')};
-      r.explanation=text('explain-'+k);
-      delete data.notes['explain-'+k];delete data.notes['hint-'+k];
-      data.checks.push(r);save();render();
+      const r=Assessment.submit(data,k,answer.valueAsNumber,confidence.valueAsNumber,
+        form.elements.aided.checked||!!form.querySelector('details[open]'));
+      save();render({afterCheck:true});
       const out=el('feedback');
-      out.innerHTML=box(Assessment.correct(r)?'Calculation holds':'Try a different approach','<p>'+esc(Assessment.feedback(r))+'</p><p>Confidence '+r.confidence+'% · '+(r.helped?'assisted':'unaided')+' · delayed check '+date(r.at+Assessment.week)+'</p>'+
+      out.innerHTML=box(Assessment.correct(r)?'Calculation holds':'Try a different approach','<p>'+esc(Assessment.feedback(r))+'</p><p>Confidence '+r.confidence+'% · '+(r.helped?'assisted':'unaided')+' · '+esc(Assessment.record(data,k).state)+' · next delay ends '+date(r.at+Assessment.week)+'</p>'+
         link('unit/'+k,'Work through the lesson →')+'<p>'+link('assessment','Next recommended check →')+'</p>');
       out.focus();return;
     }
@@ -511,7 +544,7 @@
         button('practice','Practice again')+'</div>';
       el('practice').firstChild.focus();
     } else if(form.id==='exam') {
-      const r={course:course.id,answers:list.map(u=>Number(form.elements.namedItem(u.id).value)),at:Date.now()};
+      const r=ExamForms.attempt(course.id,list.map(u=>form.elements.namedItem(u.id).valueAsNumber),data.notes['defense-'+course.id]||'');
       data.exams.push(r);
       save();
       el('exam-result').innerHTML=box('Calculations · '+score(r),grade(r).map((ok,i)=>'<p>'+(ok?'Correct':'Revisit')+' · '+link(path(list[i]),list[i].title)+' · '+esc(list[i].tasks[2][2])+'</p>').join('')+'<p>Repeat attempts reuse these questions. Explain each step to someone else before claiming mastery.</p>');
@@ -535,20 +568,26 @@
       return;
     }
     if(e.target.id!=='import') return;
-    const file=e.target.files[0], target=el('import-status'), confirm=el('confirm');
+    const file=e.target.files[0], target=el('import-status'), confirm=el('confirm'), seq=++importSequence;
     pending=null;
-    confirm.textContent='';
+    confirm.textContent='';target.textContent='';
     if(!file) return;
     try {
       if(file.size>20000000) throw Error();
       const parsed=validate(JSON.parse(await file.text()));
-      if(!target.isConnected) return;
+      if(!target.isConnected || seq!==importSequence) return;
+      if(locked) {target.textContent='Storage is locked. Export current work and reload before importing.';return;}
       pending=parsed;
-      target.textContent=parsed.runs.length+' runs, '+parsed.results.length+' answers. Back up your current work before replacing it.';
+      const unknown=parsed.exams.filter(r=>!r.form).length;
+      target.textContent=parsed.runs.length+' runs, '+parsed.results.length+' answers, '+parsed.exams.length+' exams. '+
+        (unknown?unknown+' exams will be preserved without a score because their original forms are unavailable. ':'')+
+        'Back up your current work before replacing it.';
       confirm.innerHTML=button('replace','Replace study data');
-    } catch {target.textContent='Invalid or incompatible backup. No changes made.';}
+    } catch {if(seq===importSequence) target.textContent='Invalid or incompatible backup. No changes made.';}
   });
   main.addEventListener('click',async e=>{
+    if(e.target.dataset.pack)return university.install(e.target.dataset.pack);
+    if(e.target.dataset.table)return university.exportRuns(e.target.dataset.table);
     const branch=e.target.closest('[data-branch]');
     if(branch){main.querySelector('[data-note="'+branch.dataset.branch+'"]').focus();return;}
     const tile=e.target.closest('[data-tile]');
@@ -567,6 +606,7 @@
     const action=e.target.closest('button')?.dataset.action;
     if(!action) return;
     if(action.startsWith('depth-'))return depth.action(action);
+    if(action==='next-diagnostic')return render();
     if(action==='graph-export')return campus.exportGraph();
     if(page==='bench')return bench.action(action);
     if(page==='compute')return compute.action(action);
@@ -628,11 +668,20 @@
     }
     if(action==='portfolio') download('portfolio.txt',portfolio());
     if(action==='backup') download('study.json',JSON.stringify(data),'application/json');
-    if(action==='replace'&&pending) {
+    if(action==='rollback') {
       try {
-        localStorage.setItem(key,JSON.stringify(pending));data=pending;locked=false;warning.hidden=true;render();
-        el('import-status').textContent='Study backup restored.';
-      } catch {el('import-status').textContent='Storage unavailable. Existing data kept.';}
+        const previous=store.rollback();
+        if(!previous) throw Error();
+        download('pre-upgrade.json',previous,'application/json');
+      } catch {el('import-status').textContent='Pre-upgrade file unavailable.';}
+    }
+    if(action==='replace'&&pending) {
+      if(locked) {el('import-status').textContent='Storage is locked. No changes made.';return;}
+      try {data=store.replace(pending);}
+      catch {el('import-status').textContent='Storage changed or unavailable. Existing data kept.';return;}
+      warning.hidden=true;
+      render();
+      el('import-status').textContent='Study backup restored.';
     }
     if(action==='run-code') runCode();
     if(action==='custom') runCode(true);

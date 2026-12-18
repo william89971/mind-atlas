@@ -238,7 +238,7 @@
       return '<section class="cover"><div>'+tag('Featured pathway')+
         '<h1>How do minds learn <br><em>from experience?</em></h1>'+
         p('Explore cognitive science through six disciplines. Run experiments, build models and follow the evidence from your first question to an independent study.')+
-        '<div class="actions"><a class="btn primary" href="#inquiry/'+resume()+'">'+(text('iq-current')?'Resume':'Begin')+' pathway <span aria-hidden="true">→</span></a>'+link('inquiry','View syllabus')+'</div></div>'+
+        '<div class="actions"><a class="btn primary" href="#inquiry/'+resume()+'">'+(text('iq-current')?'Resume':'Begin')+' pathway <span aria-hidden="true">→</span></a>'+link('inquiry','View syllabus')+link('schools','Eight schools →')+'</div></div>'+
         '<figure><img alt="" src="brain.webp" width="1250" style="height:auto"><figcaption>Fig. 01 &nbsp; · &nbsp; The human brain, lateral view</figcaption></figure></section>'+
         '<section><div class="section-title"><h2>Explore by discipline</h2>'+link('catalog','All courses →')+'</div><div class="departments">'+
         departments.map(([k,name],i)=>'<a href="#course/'+k+'"><span class="plate" style="--pos:'+50*(i%3)+'% '+(i>2?100:0)+'%"></span>'+name+'</a>').join('')+

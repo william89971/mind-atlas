@@ -102,21 +102,34 @@
       const order=Array.from({length:Math.max(...all.map(v=>v.units.length))},(_,i)=>all.map(v=>byId(v.units[i])).filter(Boolean)).flat();
       for(const u of units) if(!order.includes(u)) order.push(u);
       const plan=Assessment.priority(data,order);
-      const s=Assessment.calibration(data.checks.filter(r=>!r.helped));
+      const s=Assessment.calibration(Assessment.independent(data.checks));
+      const allUnaided=Assessment.calibration(data.checks.filter(r=>!r.helped));
+      const comparison=allUnaided&&allUnaided.n!==(s?.n||0)?
+        '<p>Including repeated, reopened or ambiguous practice, the Brier score for all '+allUnaided.n+' unaided responses is '+allUnaided.brier.toFixed(3)+'. This summary includes familiar material.</p>':'';
       const recommend=plan?'<p>'+(plan.due?'Seven-day check due':plan.miss?'Revisit a miss or try without hints':'Try a baseline problem')+' · '+esc(plan.next.title)+'</p>'+
         (plan.prerequisite?'<p>Check the foundation first · '+lesson(plan.prerequisite)+'</p>':'')+
         link('check/'+plan.next.id,'Open check →','btn primary'):'<p>No new checks due. Try a cumulative assessment or defend a claim in seminar.</p>';
       return title('Examination center','What can you explain?','Take a baseline before each lesson. Return after seven days for another calculation. Interleaved suggestions alternate between pathways. All routes stay open.')+
-        '<div class="cards">'+box('Next problem',recommend)+box('Confidence & accuracy',s?'<p>Across '+s.n+' unaided checks you predicted '+s.confidence.toFixed(1)+'% success and answered '+s.accuracy.toFixed(1)+'% correctly.</p><p>Mean squared probability error (Brier score) '+s.brier.toFixed(3)+'. Zero is best. Topic mix and small samples limit interpretation.</p>':'<p>Predict your chance of success before checking an answer. Unaided checks will appear here.</p>')+'</div>'+
+        '<div class="cards">'+box('Next problem',recommend)+box('Confidence & accuracy',comparison+(s?'<p>Across '+s.n+' first-exposure, unaided checks you predicted '+s.confidence.toFixed(1)+'% success and answered '+s.accuracy.toFixed(1)+'% correctly.</p><p>Mean squared probability error (Brier score) '+s.brier.toFixed(3)+'. Zero is best. Topic mix and small samples limit interpretation.</p>':'<p>Predict your chance of success before checking an answer. First-exposure unaided checks will appear here.</p>'))+'</div>'+
         courses.map(v=>box(v.title,v.units.map(k=>{
           const r=Assessment.record(data,k);
-          return '<div class="evidence-row">'+link('check/'+k,byId(k).title)+pill(r.state)+'<small>'+(r.ready?'Due now':r.due?'Next · '+date(r.due):'Baseline available')+'</small></div>';
+          return '<div class="evidence-row">'+link('check/'+k,byId(k).title)+pill(r.state)+'<small>'+(r.exhausted?'Reader case available':r.ready?'Due now':r.due?'Next · '+date(r.due):'Baseline available')+'</small></div>';
         }).join('')+'<div class="actions">'+link('exam/'+v.id,'Cumulative exam','btn')+link('course/'+v.id,'Pathway →')+'</div>')).join('')+
-        details('How to interpret this record','<p>Checks cycle through up to 22 combinations. A repeated prompt or a correct number indistinguishable from a common error cannot establish a fresh delayed pass. The first attempt is a local baseline, even if you have studied before. A delayed attempt follows the previous one by at least seven days. Early retries restart that interval. Assistance is recorded when hints are opened. The lesson schedule is separate. Scores are descriptive and editable on this device.</p>');
+        details('How to interpret this record','<p>New diagnostics alternate familiar operations with two changed tasks. New numbers can test calculation, but applying an idea to a new situation requires a separate explanation. A repeated prompt or a correct number indistinguishable from a common error cannot establish a fresh delayed pass. The first attempt is a local baseline, even if you have studied before. A delayed attempt must start at least seven days after the previous submission. Leaving a case open cannot satisfy that delay. Reopening a case makes it practice. Early retries restart that interval. Assistance is recorded when hints are opened. The lesson schedule is separate. Scores are descriptive and editable on this device.</p>');
     }
-    function check(k) {
+    function check(k,afterCheck=false) {
       const u=topic(k),data=get(),r=Assessment.record(data,u.id),a=r.attempts.length;
-      const [question]=Assessment.item(u.id,a),st=StudyCore.progress(data,u);
+      const v=afterCheck?Assessment.next(data,u.id):Assessment.open(data,u.id);
+      const st=StudyCore.progress(data,u);
+      const exhausted=!v.available&&(afterCheck||v.practice);
+      const debrief=exhausted?box('A fresh case for a human reader',
+        '<p>You have seen the available calculations. Repeats are practice. Ask a reader to supply an unfamiliar instance of this task before you begin.</p>'+
+        '<p>'+esc(u.write)+'</p><p>Change one assumption that matters. Derive a prediction and a competing prediction. Identify an observation that would distinguish them.</p>'+
+        field('review-diagnostic-'+u.id,'Record the new case, your reasoning, assistance and date.',5)+
+        details('For the reader','<p>'+esc(u.rubric)+'</p><p>Check the assumptions and counterexample. Quote the reasoning behind each judgment and request a correction. This record never awards automatic credit.</p>'+
+          field('reader-diagnostic-'+u.id,'Reader, date, evaluation and corrections',4))):'';
+      const heading=v.practice?'Practice only':r.ready?'Delayed check':a?'New practice case':'Baseline';
+      const question=afterCheck?'':v.item[0];
       const evidence=[
         ['Recognition','Not assessed separately'],
         ['Written explanation',r.attempts.some(v=>v.explanation.trim())?'Draft for review':'No draft'],
@@ -127,13 +140,19 @@
         ['Investigation',data.plans.length?'Workspace plan exists · verify relevance':'No research plan']
       ];
       return link('assessment','← All evidence')+title('Diagnostic  /  '+u.stage,u.title,'Explain first, then calculate. A correct number supports a narrow claim about this problem.')+
-        '<div class="layout"><div>'+box(r.ready?'Delayed check':a?'New practice case':'Baseline',
-          '<form id="diagnostic" data-id="'+u.id+'"><p>'+esc(question)+'</p>'+field('explain-'+u.id,'Without looking, explain your reasoning.')+'<label>Answer · decimal within 0.0005<input required name="answer" type="number" step="any"></label>'+
-          '<label>Chance your answer is correct · 0 to 100%<input required name="confidence" type="number" min="0" max="100"></label>'+
+        '<div class="layout"><div><section id="feedback" tabindex="-1" aria-live="polite"></section>'+debrief+
+        box(afterCheck?'Next opportunity':heading,
+          (afterCheck?(exhausted?'<p>All calculations have been seen. Continue with the reader case or practice a previous calculation.</p>':'<p>'+v.available+' unseen calculations remain. Wait until '+date(r.due)+' for a delayed check. Early attempts restart the interval.</p>')+
+            button('next-diagnostic',exhausted?'Repeat for practice':'Open another calculation'):
+            '<p><small>'+v.available+' more unseen calculations · '+(v.practice?'This case has been seen. Submit it for practice.':'Reopening this case makes it practice.')+'</small></p>')+
+          '<form id="diagnostic" data-id="'+u.id+'"'+(afterCheck?' hidden':'')+'><p>'+esc(question)+'</p>'+
+          field('explain-'+u.id,'Without looking, explain your reasoning.')+
+          '<label>Answer · absolute error below 0.00051<input required name="answer" type="number" step="any" data-note="draftanswer-'+u.id+'" value="'+esc(text('draftanswer-'+u.id))+'"></label>'+
+          '<label>Chance your answer is correct · 0 to 100%<input required name="confidence" type="number" min="0" max="100" data-note="draftchance-'+u.id+'" value="'+esc(text('draftchance-'+u.id))+'"></label>'+
+          '<label><input type="checkbox" name="aided" data-aid="'+u.id+'"'+(text('outside-'+u.id)==='yes'?' checked':'')+'> I used outside help on this problem.</label>'+
           '<div id="tutor">'+details('Hint 1 · Question the setup','<p>'+esc(u.predict)+'</p>'+details('Hint 2 · Inspect the rule','<p>'+esc(u.formula)+'</p>'))+'</div>'+
           '<p><small>'+(text('hint-'+u.id)==='used'?'A hint was used. This attempt is assisted.':'Opening a hint marks this attempt as assisted.')+'</small></p><button class="btn primary">Check and explain</button></form>')+
-          '<section id="feedback" tabindex="-1" aria-live="polite"></section>'+
-          box('Attempt history',r.attempts.slice().reverse().map(v=>details(date(v.at)+' · '+(Assessment.correct(v)?'Correct':'Revisit')+(v.helped?' · assisted':''),'<p>'+esc(Assessment.item(v.id,v.index)[0])+'</p><p>Answer '+v.answer+' · confidence '+v.confidence+'%</p><p>'+esc(v.explanation)+'</p><p>'+esc(Assessment.feedback(v))+'</p>')).join('')||'<p>No checks yet.</p>')+'</div><aside>'+
+          box('Attempt history',r.attempts.slice().reverse().map(v=>details(date(v.at)+' · '+(Assessment.correct(v)?'Correct':'Revisit')+(v.helped?' · assisted':v.resumed?' · practice':''),'<p>'+esc(Assessment.resolve(v)[0])+'</p><p>'+esc(Assessment.conditions(v))+'</p><p>Answer '+v.answer+' · confidence '+v.confidence+'%</p><p>'+esc(v.explanation)+'</p><p>'+esc(Assessment.feedback(v))+'</p>')).join('')||'<p>No checks yet.</p>')+'</div><aside>'+
           box('Evidence by skill',link('profile/'+u.id,'Inspect evidence & misconceptions →')+evidence.map(([name,state])=>'<p><b>'+name+'</b><br>'+state+'</p>').join('')+'<small>These are artifacts and calculations. Reasoning requires human review. The application does not issue mastery levels.</small>')+
           box('Study support',Campus.needs(u).map(v=>'<p>Foundation · '+lesson(v)+'</p>').join('')+lesson(u.id)+'<p>'+link('atlas/'+u.id,'Related ideas →')+'</p>')+'</aside></div>';
     }

@@ -72,10 +72,10 @@
     function open(){
       const {page,id,lab,params,unit:current,course:c,mark}=context();
       const [,,step,part]=location.hash.slice(1).split('/');
-      const secure=['defense','trial','exam','practicum','challenge','milestone','recall','search'].includes(page)||page==='work'&&step==='assess';
+      const secure=['response','defense','trial','exam','practicum','challenge','milestone','recall','search'].includes(page)||page==='work'&&step==='assess';
       const w=page==='work'&&Object.hasOwn(Workshops,id)?Workshops[id]:page==='compute'&&Object.hasOwn(Workshops,step)?Workshops[step]:null;
       const u=current||(['profile','check','atlas','seminar'].includes(page)?unit(id):page==='course'?unit(c.units[0]):page==='compute'?unit(step):units.find(a=>page==='lab'?a.lab===lab:page==='code'?a.code===id:page==='paper'&&a.refs.includes(id)));
-      const diagnostic=page==='check';
+      const diagnostic=page==='check'&&!!document.querySelector('#diagnostic:not([hidden])');
       const investigation=ui.inquiry.mentorStage(page,id,step);
       const close='<button class="btn" id="close-help" type="button" autofocus>Close</button>';
       const heading=document.querySelector('main h1').textContent;
@@ -108,7 +108,16 @@
         modes={'Get oriented':p(guide[page]||'Start with a question you care about. Write a prediction, record two contrasting settings and explain what would weaken your claim. A calculation alone is only one piece of evidence.')+link('course/intro','Begin with foundations')+' · '+link('paths','Research pathways')+' · '+link('assessment','Check prior knowledge'),'Definitions':glossary,'Resume':link('today','Open your study plan')+' · '+link('notebook','Back up your drafts')};
       }
       if(!secure&&page==='compute'&&Object.hasOwn(PythonPath,step))modes=ui.faculty.python(step);
-      else if(!secure&&investigation)modes=ui.inquiry.context(investigation,glossary);
+      else if(page==='specialize'&&Specialization.read(id)){
+        const a=Specialization.read(id);
+        modes={'Foundations':refs(a.needs),'Next question':p(a.stages.find((s,i)=>!ui.text('specialization-v1-'+id+'-'+i+'-saved'))?.hint||'Test the central claim of your project under a changed assumption.'),'Project criteria':p(a.rubric)};
+      }else if(page==='reading'&&University.section(id)){
+        const a=University.section(id);
+        modes={'Get oriented':p(a.teach),'Consider a rival':p(a.predict),'Work an example':p(a.worked),'Check my reasoning':p(a.repair),'Review the lesson':link('unit/'+id,unit(id).title)};
+      }else if(page==='school'&&Object.hasOwn(UniversityCatalog.schools,id)){
+        const a=UniversityCatalog.schools[id];
+        modes={'Explain the model':p(a.concept),'Work an example':p(a.worked),'Question an assumption':p(a.limit),'Predict a result':p(a.predict)};
+      }else if(!secure&&investigation)modes=ui.inquiry.context(investigation,glossary);
       else if(!secure&&page==='seminar')modes=ui.inquiry.seminar(id);
       else if(!secure&&(w||u)){
         const r=u&&Assessment.record(get(),u.id),last=r?.last;
@@ -118,12 +127,12 @@
         });
         const m=StudyModels.labs[w?.lab||u.lab];
         const prior=last?p('Diagnostic '+r.attempts.length+' · '+r.state+' · '+last.confidence+'% confidence. You entered '+last.answer+'.')+
-          p(Assessment.item(u.id,last.index)[0])+p(Assessment.feedback(last))+
+          p(Assessment.resolve(last)[0])+p(Assessment.feedback(last))+
           (r.errors.length>1?p('A predicted distractor has matched '+r.errors.length+' responses. Check the reasoning against the worked case before attempting another form.'):''):'';
         const typed=diagnostic?document.querySelector('#diagnostic [name=answer]')?.valueAsNumber:NaN;
         let signal='';
         if(Number.isFinite(typed)){
-          const [,target,d,problem]=Assessment.item(u.id,r.attempts.length);
+          const [,target,d,problem]=Assessment.next(get(),u.id).item;
           signal=p(Math.abs(target-d)>.00102&&Math.abs(typed-d)<.00051?'One possible error · '+problem:'Check your setup before submitting. '+u.predict);
         }
         const explanation=u&&(ui.text('explain-'+u.id)||ui.text('reason-'+u.id)||ui.text('predict-'+u.id));
@@ -144,7 +153,7 @@
         const session=page==='compute'?p('Run through the first cell. Compare the printed array shape with the column labels before applying the rule.'):page==='code'?p(StudyExercises[id][1]):'';
         const responses=[
           session+modes['In plain language']+modes.Mechanism,
-          (last&&r.errors.includes(last)?p('Check this possible source of the previous difficulty. '+Assessment.item(u.id,last.index)[3]):'')+modes.Hints,
+          (last&&r.errors.includes(last)?p('Check this possible source of the previous difficulty. '+Assessment.resolve(last)[3]):'')+modes.Hints,
           challenge,signal+prior+(prior?'':modes.Mechanism)+prep,
           p(w?.question||u.predict)+p(w?.aim||u.challenge)+details('Inspect the limits',p(m.limit)),
           prep,modes['In plain language']+modes['Worked case'],modes.Extend+p(m.limit),

@@ -28,6 +28,7 @@
   "study/recall.js",
   "study/assessment.js",
   "study/terms.js",
+  "study/exam-forms.js",
   "study/core.js",
   "study/search.js",
   "study/figures.js",
@@ -87,5 +88,16 @@
   "study/plates.webp",
   "study/journal.css",
   "study/eeg-data.js",
-  "study/inquiry.js"
+  "study/inquiry.js",
+  "study/seminars-a.js",
+  "study/seminars-b.js",
+  "study/seminars-c.js",
+  "study/seminars-d.js",
+  "study/schools.js",
+  "study/university.js",
+  "study/advanced-a.js",
+  "study/advanced-b.js",
+  "study/advanced-c.js",
+  "study/advanced-d.js",
+  "study/specialization.js"
 ]

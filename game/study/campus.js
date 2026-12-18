@@ -105,8 +105,8 @@
       const u=unit(k)||unit('crossroads'),id=u.id,data=get(),s=StudyCore.progress(data,u),d=Assessment.record(data,id);
       const tests=text('test-'+u.code),direct=d.last&&!d.last.helped&&Assessment.correct(d.last)&&!d.ambiguous&&!d.repeat;
       const courseId=course(id).id;
-      const exam=data.exams.filter(e=>e.course===courseId);
-      const transfer=exam[0]?.answers[course(id).units.indexOf(id)];
+      const exam=data.exams.find(e=>e.course===courseId);
+      const transfer=exam && ExamForms.transfer(exam,id);
       const dimensions=[
         ['Exposure',text('seen-'+id)||s.level?'Lesson opened or practiced':'No visit logged','unit/'+id],
         ['Recognition','No separate recognition test','atlas/'+id],
@@ -115,7 +115,7 @@
         ['Mechanism',s.compared?'Two settings recorded, reasoning ungraded':'Compare two settings','unit/'+id+'/'+courseId+'/experiment'],
         ['Quantitative application',d.state+(direct?' · distinct unaided item':''),'check/'+id],
         ['Computation',tests==='passed'?'Linked program passed public examples locally':tests==='revisit'?'Revisit public examples':data.code[u.code]?'Code draft':'No linked attempt','code/'+u.code],
-        ['Transfer',transfer===undefined?'First course exam still available':StudyCore.correct(u,2,transfer)?'First exam calculation correct':'Revisit the first exam calculation','exam/'+courseId],
+        ['Transfer',!exam?'First course exam still available':transfer===undefined?'No interpretable first exam calculation for this lesson':transfer?'First exam calculation correct':'Revisit the first exam calculation','exam/'+courseId],
         ['Critical evaluation',u.refs.some(key=>text('critique-'+key))?'Linked source critique drafted':'Read a linked source','paper/'+u.refs[0]],
         ['Synthesis',text('revised-'+courseId)?'Course case revised, awaiting review':'Integrate evidence in a course case','practicum/'+courseId]
       ];
@@ -123,19 +123,19 @@
       return title('Personal evidence record',u.title,'These are different kinds of evidence. Shared programs and source critiques can support several topics. Only the specific numeric responses were scored.')+
         '<div class="layout"><div>'+box('Evidence by capability',dimensions.map(([a,b,r])=>'<div class="record">'+link(r,a+' →')+'<p>'+esc(b)+'</p></div>').join(''))+
         box('Self-review','<p>'+esc(u.write)+'</p><p>'+esc(text('reason-'+id)||'No response yet.')+'</p>'+details('Compare against the criteria','<p>'+esc(u.rubric)+'</p>'+field('selfreview-'+id,'Quote evidence for each criterion. Mark what needs revision and why.',4)))+'</div><aside>'+
-        box('What needs attention?',(d.errors.length>=2?'<p>Repeated error pattern across '+d.errors.length+' distinct items. '+esc(Assessment.item(id,d.errors.at(-1).index)[3])+'</p>':'')+
-        '<p>'+misses.length+' incorrect unaided responses with at least 80% predicted success.</p><p>'+(d.ready?'Check again now':d.due?'Next diagnostic · '+date(d.due):'Try a baseline diagnostic')+'</p>'+task('check/'+id,'Open diagnostic')+
+        box('What needs attention?',(d.errors.length>=2?'<p>Possible distractor matches on '+d.errors.length+' distinct items. Review the latest one. '+esc(Assessment.resolve(d.errors.at(-1))[3])+'</p>':'')+
+        '<p>'+misses.length+' incorrect unaided responses with at least 80% predicted success.</p><p>'+(d.exhausted?'Reader case available':d.ready?'Check again now':d.due?'Next diagnostic · '+date(d.due):'Try a baseline diagnostic')+'</p>'+task('check/'+id,'Open diagnostic')+
         needs(u).map(key=>'<p>'+link('unit/'+key,'Foundation · '+unit(key).title)+' · '+StudyCore.progress(data,unit(key)).status+'</p>').join(''))+
         box('Interpretation','<p>A distinct problem can use a familiar rule. Repeat attempts, visible tests and a written response cannot establish independent mastery. Scheduling and the confidence warning are instructional heuristics.</p>'+link('coverage','All topics →'))+'</aside></div>';
     }
     function challenge(){
       const n=get().checks.length;
       const courses=order(get().notes),start=n%courses.length;
-      const chosen=[...courses.slice(start),...courses.slice(0,start)].map((c,i)=>unit(c.units[(n+i)%c.units.length])).filter(u=>Assessment.record(get(),u.id).attempts.length<11).slice(0,4);
+      const chosen=[...courses.slice(start),...courses.slice(0,start)].map((c,i)=>unit(c.units[(n+i)%c.units.length])).filter(u=>Assessment.next(get(),u.id).available>0).slice(0,4);
       return title('Assessment center','Mixed assessment','A closed-hint set drawn from your course priorities. Each answer enters your diagnostic history. Submit the whole set to see solutions. Work without switching pages.')+
         (chosen.length?'<form id="mix" class="prose">'+chosen.map((u,i)=>{
-          const d=Assessment.record(get(),u.id);
-          return '<section class="block" data-task="'+u.id+'">'+tag(course(u.id).title)+'<h2>Problem '+(i+1)+'</h2><label>'+esc(Assessment.item(u.id,d.attempts.length)[0])+'<input name="answer" required type="number" step="any"></label><label>Confidence · %<input name="confidence" type="number" min="0" max="100" required></label>'+field('explain-'+u.id,'Justify your answer for self-review.',2)+'</section>';
+          const d=Assessment.open(get(),u.id);
+          return '<section class="block" data-task="'+u.id+'">'+tag(course(u.id).title)+'<h2>Problem '+(i+1)+'</h2><label>'+(d.practice?'Reopened practice · ':'')+esc(d.item[0])+'<input name="answer" required type="number" step="any" data-note="draftanswer-'+u.id+'" value="'+esc(text('draftanswer-'+u.id))+'"></label><label>Confidence · %<input name="confidence" type="number" min="0" max="100" required data-note="draftchance-'+u.id+'" value="'+esc(text('draftchance-'+u.id))+'"></label><label><input type="checkbox" name="aided" data-aid="'+u.id+'"'+(text('outside-'+u.id)==='yes'?' checked':'')+'> I used outside help on this problem.</label>'+field('explain-'+u.id,'Justify your answer for self-review.',2)+'</section>';
         }).join('')+'<button class="btn primary">Submit all answers</button></form><div id="mixresult" tabindex="-1"></div>':link('milestone/independent','Continue to the defense'));
     }
     function submit(form){
@@ -146,13 +146,12 @@
         n.program=f.get('program');n.focus=f.get('focus');save();render();return;
       }
       const results=Array.from(form.querySelectorAll('[data-task]'),e=>{
-        const id=e.dataset.task,n=get().notes;
-        const r={id,at:Date.now(),index:Assessment.record(get(),id).attempts.length,answer:e.querySelector('[name=answer]').valueAsNumber,confidence:e.querySelector('[name=confidence]').valueAsNumber,helped:text('hint-'+id)==='used',explanation:text('explain-'+id)};
-        get().checks.push(r);delete n['hint-'+id];delete n['explain-'+id];return r;
+        return Assessment.submit(get(),e.dataset.task,e.querySelector('[name=answer]').valueAsNumber,
+          e.querySelector('[name=confidence]').valueAsNumber,e.querySelector('[name=aided]').checked);
       });
       save();form.hidden=true;
       const out=document.getElementById('mixresult');
-      out.innerHTML=box(results.filter(Assessment.correct).length+' / '+results.length+' calculations',results.map(r=>'<article class="record">'+link('profile/'+r.id,unit(r.id).title)+'<p>'+esc(Assessment.item(r.id,r.index)[0])+'</p><p>'+r.answer+' · confidence '+r.confidence+'%'+(r.helped?' · assisted':'')+'</p><p>'+esc(Assessment.feedback(r))+'</p><p>'+esc(r.explanation)+'</p></article>').join('')+link('assessment','See all attempts →'));out.focus();
+      out.innerHTML=box(results.filter(Assessment.correct).length+' / '+results.length+' calculations',results.map(r=>'<article class="record">'+link('profile/'+r.id,unit(r.id).title)+'<p>'+esc(Assessment.resolve(r)[0])+'</p><p>'+r.answer+' · confidence '+r.confidence+'%'+(r.helped?' · assisted':'')+' · '+esc(Assessment.conditions(r))+'</p><p>'+esc(Assessment.feedback(r))+'</p><p>'+esc(r.explanation)+'</p></article>').join('')+link('assessment','See all attempts →'));out.focus();
     }
     function contribute(){
       return title('Open Educational Resources','Contribute a learning experience','Start with a falsifiable prediction, a primary source or mathematical derivation and an example that defeats a tempting shortcut.')+
