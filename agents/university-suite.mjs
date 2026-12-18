@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 const run=(file,...args)=>execFileSync(process.execPath,['agents/'+file+'.mjs',...args],{stdio:'inherit'});
 if(process.argv[2]==='browser'){
   for(const engine of ['chromium','firefox','webkit']){
-    for(const suite of ['exam-browser','diagnostic-browser','university-browser'])run(suite,engine);
+    for(const suite of ['exam-browser','diagnostic-browser','university-browser','cue-browser'])run(suite,engine);
   }
   run('rehearsals');
   run('written-journey');
@@ -12,8 +12,10 @@ if(process.argv[2]==='browser'){
     await import('./'+suite+'.mjs');
   }
   run('model-a');
+  run('cue-study');
   for(const part of 'abcd'){
     run('seminars-'+part);
     run('advanced-'+part);
+    if(part!=='a')run('bridges-'+part);
   }
 }

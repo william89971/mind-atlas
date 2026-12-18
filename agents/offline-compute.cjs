@@ -11,7 +11,10 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const url='http://127.0.0.1:'+server.address().port+'/';
- try{for(const engine of [chromium,webkit]){
+ const engines=[chromium,webkit].filter(e=>!process.argv[2]||e.name()===process.argv[2]);
+ try{
+  assert(engines.length,'Select chromium or webkit, or omit the engine to test both.');
+  for(const engine of engines){
   const b=await engine.launch(engine===chromium&&process.env.ATLAS_CHROMIUM?{executablePath:process.env.ATLAS_CHROMIUM}:{});
   try{
    const p=await b.newPage(), ctx=p.context();

@@ -41,18 +41,30 @@
       if(!c)return schools();
       const a=Seminars[id];
       return link('course/'+id,'← '+c.title)+title('Research seminar  /  '+c.title,a.title,a.question)+
-        '<div class="folio"><div>'+box('Before you start',p(a.preparation)+p('Work through each original lesson and its experiment, then study the corresponding case. Save your first explanation before inspecting the comparison. Return after seven days to defend a different case.'))+
+        '<div class="folio"><div>'+box('Before you start',p(a.preparation)+(find(Bridges,id)?link('bridge/'+id,'Prepare · '+Bridges[id].title+' →','btn'):'')+p('Work through each original lesson and its experiment, then study the corresponding case. Save your first explanation before inspecting the comparison. Return after seven days to defend a different case.'))+
         a.sections.map((s,i)=>box((i+1)+' · '+s.title,p(Degree.unit(s.unit).objective)+
           '<div class="actions">'+link('unit/'+s.unit+'/'+id,'Original lesson')+link('reading/'+s.unit,'Study the case →','btn primary')+
           link(nextCase(s.unit),progress(s.unit))+'</div>')).join('')+
-        box('Research project',p(a.project)+(id==='signal'?link('downloads','Investigate the original observer table and test rival forecasts →'):'')+field('proposal-v1-'+id,'Prediction, assumptions and an observation that would change your mind')+
+        box('Research project',p(a.project)+(id==='memory'?link('cues','Try a private cue experiment →','btn'):'')+(id==='signal'?link('downloads','Investigate the original observer table and test rival forecasts →'):'')+field('proposal-v1-'+id,'Prediction, assumptions and an observation that would change your mind')+
           (a.followup?details('Reveal the comparison data after saving your forecast',p(a.followup)):'')+
           field('research-v1-'+id,'Analysis, evidence, rival explanation and limitations',7)+details('Review the project',p(a.rubric))+
           field('revision-v1-'+id,'Reader objections, corrections and remaining uncertainty')+
           link('compute/science','Open scientific notebook →'))+
-        box('Read with a question · online',refs(a.sources))+'</div>'+nav(tag('Course evidence')+link('exam/'+id,'Cumulative calculation exam')+
+        box('Read with a question · online',refs(a.sources))+'</div>'+nav(tag('Course evidence')+(id==='memory'?link('cues','Private cue experiment'):'')+link('exam/'+id,'Cumulative calculation exam')+
           link('practicum/'+id,'Independent problem set')+link('notebook','Back up your writing')+
           p('A reader must check the project and both responses for every objective. Submitted writing cannot establish mastery.'))+'</div>';
+    }
+    function bridge(id){
+      const b=find(Bridges,id);
+      if(!b)return schools();
+      const key='bridge-v1-'+id;
+      return link('research/'+id,'← '+course(id).title)+title('Preparation  /  Guided practice',b.title,
+        'Read the explanation and work through the example. Save a solution before opening the comparison. This exercise is practice.')+
+        '<div class="folio"><article class="bridge-text">'+p(b.teach)+box('Worked example',p(b.example))+
+        box('Try a new case',p(b.task)+field(key,'Your approach and reasoning',6)+details('Request a hint',p(b.hint))+
+          details('Compare solutions',p(b.solution)+p(b.reader))+field(key+'-revision','What would you change after comparison?',4))+
+        box('Sources · online',refs(b.sources))+link('research/'+id,'Return to the research seminar →','btn primary')+
+        '</article>'+nav(tag('Supporting lessons')+b.needs.map(unitLink).join('')+link('notebook','Back up your work'))+'</div>';
     }
     function reading(id) {
       const s=section(id);
@@ -360,7 +372,7 @@
           status.textContent='Data exercises saved. Checking scientific Python…';
           await ComputeBook.cacheScience();
           if(!navigator.serviceWorker?.controller)throw Error('No active core');
-          const core=await caches.open('mind-atlas-field-0.15.0-r2');
+          const core=await caches.open('mind-atlas-field-0.15.0-r4');
           const files=await (await core.match('../assets.json')).json();
           for(const path of files)if(!await core.match(new URL('../'+path,location.href)))throw Error('Incomplete core');
           status.textContent='Core files present. All three data exercises and the Python pack verified. Browsers can evict offline files. Keep a separate notebook backup.';
@@ -369,7 +381,7 @@
         status.textContent='Could not verify every requested file. Check the connection and available storage, reload the Academy online and retry. Earlier downloads and notebook entries are retained.';
       }finally{controls.forEach(b=>b.disabled=false);}
     }
-    return {review,report,schools,school,prep,pathway,coursePage,reading,response,submit,experiment,exportRuns,queue,downloads,install};
+    return {bridge,review,report,schools,school,prep,pathway,coursePage,reading,response,submit,experiment,exportRuns,queue,downloads,install};
   }
   globalThis.University={create,section};
 })();

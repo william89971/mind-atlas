@@ -1,6 +1,6 @@
 # Academic sources and external resources
 
-See [curriculum and software decisions](RESEARCH-015.md), [course-specific evidence](COMPLETION-015.md), [visual search provenance](PSYCHOPHYSICS.md) and [scientific exercises](COMPUTING-015.md). Distinguish observed summaries, constructed exercises, simulations and forecasts. License details and correction notices travel with redistributed material. Record units, exclusions and the level of replication. A GitHub metadata label alone is insufficient to authorize reuse.
+See [curriculum and software decisions](RESEARCH-015.md), [course-specific evidence](COMPLETION-015.md), [visual search provenance](PSYCHOPHYSICS.md), [scientific exercises](COMPUTING-015.md), [speech feature rights](BRIDGES-C.md) and [the cued-recall design](CUE-STUDY.md). Distinguish observed summaries, constructed exercises, simulations and forecasts. License details and correction notices travel with redistributed material. Record units, exclusions and the level of replication. A GitHub metadata label alone is insufficient to authorize reuse.
 
 Use this policy when teaching a claim, choosing a medium, selecting data or deciding whether to build or adopt a tool. A source must help a learner do something or let a reviewer verify a consequential decision. Maintain a short learner-facing selection and a fuller contributor record.
 

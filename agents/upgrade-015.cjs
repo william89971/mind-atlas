@@ -76,7 +76,7 @@ const server=http.createServer((req,res)=>{
  assert.equal(await q.evaluate(()=>JSON.parse(localStorage.getItem('mind-atlas-study-v1')).schema),2);
  const restored=await q.evaluate(state);assert.deepEqual(restored.checks,study.checks);assert.deepEqual(restored.runs,study.runs);
  await q.goto(url+'study/#unit/circuits');await q.waitForSelector('#plot svg');
- assert.deepEqual(await q.evaluate(()=>caches.keys()),['mind-atlas-field-0.15.0-r2']);
+ assert.deepEqual(await q.evaluate(()=>caches.keys()),['mind-atlas-field-0.15.0-r4']);
  console.log('Chromium offline upgrade 0.14.0 to 0.15.0 verified. Identical snapshot, lab records and notes.');
  }finally{await b.close();server.close()}
 })()

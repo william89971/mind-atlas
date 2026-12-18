@@ -1,9 +1,9 @@
-// The generated register indexes evidence. Academic judgments are made in the signed review notes.
+// The generated register indexes evidence. Academic judgments are recorded in the dated review notes.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import './academy-check.mjs';
-for(const f of ['schools','specialization','reader-cases','university'])await import('../game/study/'+f+'.js');
+for(const f of ['bridges-b','bridges-c','bridges-d','schools','specialization','reader-cases','university'])await import('../game/study/'+f+'.js');
 const read=file=>readFileSync(file,'utf8');
 const json=file=>JSON.parse(read(file));
 const base=json('docs/handoff/continuation.json'),{courses,units}=StudyProgram;
@@ -51,10 +51,23 @@ function paper(id){
   const url='#response/'+id;
   return {first:'paper-v1-'+id+'-initial',initialRoute:url,later:'paper-v1-'+id+'-delayed',delayedRoute:url+'/delayed',delayDays:7,review:'human',result:'no automatic credit'};
 }
+const decisions=json('docs/decisions-015.json');
 const catalog=base.courses.map(c=>{
   const a=Seminars[c.id], part=original[c.id], review=reviews[c.id];
   check(a,'title question preparation project rubric');
   const readerSample=a.sections[0].unit;
+  const decision=decisions[c.id];
+  if(decision){
+    // Explicit follow-up judgment, never awarded by a count or by a test run.
+    assert.equal(review.gates[10],'open');
+    assert(review.gates.every((v,i)=>i===10||v==='met'),c.id+' has unresolved content gates');
+    review.priorRemaining=review.remaining;
+    review.gates[10]='met';
+    review.integrationEvidence=['agents/rehearsals.mjs','agents/written-journey.mjs','docs/VERIFICATION.md'];
+    review.remaining='External scientific review, real learner evidence and broader scope remain open.';
+    review.boundedDecision=decision;
+  }
+  const status=decision?'bounded-internal-design':'partial';
   assert(ReaderCases[readerSample]?.length===3&&ReaderCases[readerSample].every(x=>x.trim()));
   assert.equal(Object.keys(ReaderCases).length,courses.length);
   same(c.units,a.sections.map(t=>t.unit));
@@ -65,16 +78,32 @@ const catalog=base.courses.map(c=>{
     assert.equal(University.section(t.unit),t);
     assert.notEqual(t.independent,t.delayed);
     assert(index.evidence[t.unit]?.assessment==='#response/'+t.unit+'/delayed',t.unit);
-    node(t.unit,Campus.needs(u),{course:c.id,objective:u.objective,teaching:'#reading/'+t.unit,
+    node(t.unit,Campus.needs(u),{course:c.id,status,objective:u.objective,teaching:'#reading/'+t.unit,
       investigation:'#unit/'+t.unit+'/'+c.id+'/experiment',exampleAndCriteria:'docs/subjects.json#/evidence/'+t.unit,
       case:paper(t.unit),diagnostic:Assessment.bank[t.unit]?'diagnostic:'+t.unit:null,review:review.file});
   }
   const carried=['calculuslab','intro'].includes(c.id);
-  return {id:c.id,readerSample,status:'partial',priorDecision:carried?'bounded design only, see docs/COMPLETION-014.md':c.status,
+  return {id:c.id,readerSample,status,priorDecision:carried?'bounded design only, see docs/COMPLETION-014.md':c.status,
     project:'#research/'+c.id,exam:'#exam/'+c.id,units:c.units,originalTeachingGap:c.teachingGap,originalAssessmentGap:c.assessmentGap,
     sources:sources(a.sources),test:'agents/seminars-'+part+'.mjs',review};
 });
 assert.equal(keys(nodes).length,units.length);
+for(const id of keys(decisions))assert(original[id]&&decisions[id].trim());
+for(const c of catalog)if(c.status==='partial')assert(Bridges[c.id]);
+same(keys(Bridges),'language mind culture psych memory origins computation parsinglab decode'.split(' '));
+for(const [id,b] of Object.entries(Bridges)){
+  check(b,'title teach example task hint solution reader');
+  assert(Array.isArray(b.needs)&&b.needs.every(k=>Degree.unit(k)));
+  node('bridge-v1-'+id,b.needs,{course:id,teaching:'#bridge/'+id,example:b.example,task:b.task,rubric:b.reader,
+    sources:sources(b.sources),kind:'guided practice',test:'agents/bridges-'+original[id]+'.mjs'});
+}
+assert(core.includes('study/cue-study.js')&&route.includes('cues:cues.view'));
+node('cue-study-v1',['savings','assignment'],{
+  course:'memory',kind:'optional private experiment',status:'partial',teaching:'#cues',
+  objective:'Estimate an individual item-level contrast and defend the randomization unit.',
+  exampleAndCriteria:'docs/CUE-STUDY.md',test:'agents/cue-study.mjs',browser:'agents/cue-browser.mjs',
+  limitation:'One list and one person. A category can improve guessing.'
+});
 const schools=Object.entries(UniversityCatalog.schools).map(([id,s])=>{
   const a=Advanced[id],part=advanced[id];
   check(a,'title project rubric defense standard');
@@ -107,7 +136,7 @@ const programs=Object.entries(UniversityCatalog.programs).map(([id,[title,areas,
 });
 keys(nodes).forEach(walk);
 assert(schools.length===8&&programs.length===7);
-for(const f of ['schools','specialize','response','pathway','reading','downloads','research','school','preparation'])assert(route.includes(f+':'));
+for(const f of ['bridge','review','schools','specialize','response','pathway','reading','downloads','research','school','preparation'])assert(route.includes(f+':'));
 const packs={};
 for(const [,id,digest] of read('game/study/university.js').matchAll(/(\w+):\['[^']+','([0-9a-f]{64})'\]/g)){
   const file='game/packs/'+id+'.json', bytes=readFileSync(file),a=json(file);
@@ -130,7 +159,7 @@ const register={base:'517ee7f64ff76dcea40bc15624a06c52bd15311b',version:StudyPro
  phase:'Course remediation, school pilots and verification',execution:'docs/execution.jsonl',technicalEvidence:'docs/VERIFICATION.md',
  academicEvidence:'Course and school review files describe selected checks. All expanded scopes require further validation.',
  independentReview:'pending',learnerOutcomes:'unmeasured',gates,decision:'Any open, missing or unverified gate blocks advancement. The prior bounded decisions do not extend to the new material.',
- next:'Begin with signal in the course array. Address open gates and collect adversarial reader judgments on joint model comparisons.',
+ next:'Start with memory and its assessment gate. Seek a governed, independent participant-level comparison of retrieval conditions. Audit the other eight partial courses, then expand the subject map.',
  defects:base.defects.map(({id,title})=>({id,title,status:'regression-tested',evidence:id==='D1'?'docs/EXAM-HISTORY.md':'docs/DIAGNOSTICS.md'})),
  requirements,courses:catalog,schools,programs,packs,subjects:'docs/subjects.json',nodes};
 const file='docs/completion.json',output=JSON.stringify(register,null,2)+'\n';

@@ -72,7 +72,7 @@
     function open(){
       const {page,id,lab,params,unit:current,course:c,mark}=context();
       const [,,step,part]=location.hash.slice(1).split('/');
-      const secure=['response','defense','trial','exam','practicum','challenge','milestone','recall','search'].includes(page)||page==='work'&&step==='assess';
+      const secure=['cues','response','defense','trial','exam','practicum','challenge','milestone','recall','search'].includes(page)||page==='work'&&step==='assess';
       const w=page==='work'&&Object.hasOwn(Workshops,id)?Workshops[id]:page==='compute'&&Object.hasOwn(Workshops,step)?Workshops[step]:null;
       const u=current||(['profile','check','atlas','seminar'].includes(page)?unit(id):page==='course'?unit(c.units[0]):page==='compute'?unit(step):units.find(a=>page==='lab'?a.lab===lab:page==='code'?a.code===id:page==='paper'&&a.refs.includes(id)));
       const diagnostic=page==='check'&&!!document.querySelector('#diagnostic:not([hidden])');
@@ -108,7 +108,10 @@
         modes={'Get oriented':p(guide[page]||'Start with a question you care about. Write a prediction, record two contrasting settings and explain what would weaken your claim. A calculation alone is only one piece of evidence.')+link('course/intro','Begin with foundations')+' · '+link('paths','Research pathways')+' · '+link('assessment','Check prior knowledge'),'Definitions':glossary,'Resume':link('today','Open your study plan')+' · '+link('notebook','Back up your drafts')};
       }
       if(!secure&&page==='compute'&&Object.hasOwn(PythonPath,step))modes=ui.faculty.python(step);
-      else if(page==='pathway'&&Object.hasOwn(UniversityCatalog.programs,id)){
+      else if(page==='bridge'&&Object.hasOwn(Bridges,id)){
+        const a=Bridges[id];
+        modes={'Review prerequisites':refs(a.needs),'Ask for a hint':p(a.hint),'Inspect the example':p(a.example),'Show the reasoning':p(a.solution)};
+      }else if(page==='pathway'&&Object.hasOwn(UniversityCatalog.programs,id)){
         const [,schools,needs,,rubric]=UniversityCatalog.programs[id];
         modes={'Review prerequisites':refs(needs.split(' ')),'Compare methods':schools.split(' ').map(k=>p(UniversityCatalog.schools[k].limit)+link('school/'+k,UniversityCatalog.schools[k].lesson)).join(''),'Check the argument':p(rubric)};
       }else if(page==='specialize'&&Specialization.read(id)){

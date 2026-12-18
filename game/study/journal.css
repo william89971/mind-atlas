@@ -165,3 +165,6 @@ main[data-page=downloads] td,main[data-page=downloads] th{padding:8px 3px;white-
 .uni-records details p{white-space:pre-wrap;overflow-wrap:anywhere}
 main:is([data-page=specialize],[data-page=review],[data-page=pathway]) :is(article,section,pre,form,div){min-width:0;overflow-wrap:anywhere}
 main[data-page=pathway] pre{white-space:pre-wrap}
+
+.bridge-text,.bridge-text .block{min-width:0;overflow-wrap:anywhere}
+.bridge-text p{white-space:pre-wrap;line-height:1.65}

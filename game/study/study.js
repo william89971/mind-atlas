@@ -42,6 +42,7 @@
   const selection=(collection,k)=>Object.hasOwn(collection,k)?k:Object.keys(collection)[0];
   const ui={get:()=>data,link,button,title,tag,esc,box,field,text,details,date,pill,sources};
   const specialization=Specialization.create({...ui,save,render});
+  const cues=CueStudy.create({...ui,save,render,download});
   const university=University.create({...ui,save,render,download});
   const inquiry=Inquiry.create({...ui,save,render,download});
   const faculty=Faculty.create({...ui,save,render});
@@ -388,7 +389,7 @@
     if(el('mentor').open)el('mentor').close();
     const [route,k,c,section]=location.hash.slice(1).split('/');
     const pages={
-      review:university.review,specialize:()=>specialization.view(k),schools:university.schools,preparation:university.prep,school:()=>university.school(k),
+      cues:cues.view,bridge:()=>university.bridge(k),review:university.review,specialize:()=>specialization.view(k),schools:university.schools,preparation:university.prep,school:()=>university.school(k),
       research:()=>university.coursePage(k),reading:()=>university.reading(k),response:()=>university.response(k,c),
       pathway:()=>university.pathway(k),downloads:university.downloads,
       defense:()=>faculty.defense(k),academy:inquiry.home,inquiry:()=>inquiry.read(k),trial:()=>inquiry.trial(k),paths:mentor.paths,work:()=>depth.view(k,c,section),standards:depth.standards,campus:campus.campus,program:campus.program,contribute:campus.contribute,challenge:campus.challenge,profile:()=>campus.profile(k),coverage:campus.coverage,bench:bench.view,compute:()=>compute.view(k,c),practicum:()=>Practicum.render(k,ui),today:()=>daily.today()+university.queue(),catalog:daily.catalog,questions:daily.questions,transcript:daily.transcript,milestone:()=>daily.milestone(k),...Object.fromEntries(Object.entries(academy).map(([name,fn])=>[name,()=>fn(k)])),builder:()=>Builder.render(k,ui,assignment),recall:()=>Recall.render(data.recalls,ui),search:()=>SearchStudy.render(data.searches,button,esc),course:overview,unit:lesson,lab:labPage,exam,library,paper,code:codePage,project,notebook};
@@ -402,7 +403,7 @@
     lab=unit?.lab||(page==='work'&&Object.hasOwn(Workshops,k)?Workshops[k].lab:selection(labs,k));
     params={...(data.params[lab]||defaults(lab))};
     if(unit&&(data.notes.resume!==unit.id||!text('seen-'+unit.id))) {data.notes['seen-'+unit.id]='opened';data.notes.resume=unit.id;save();}
-    const active=({review:'today',specialize:'catalog',research:'catalog',reading:'catalog',response:'catalog',schools:'catalog',school:'catalog',pathway:'catalog',defense:'catalog',paths:'catalog',work:'campus',standards:'campus',program:'today',challenge:'campus',coverage:'campus',contribute:'campus',profile:'today',bench:'lab',compute:'code',practicum:'catalog',course:'catalog',questions:'catalog',milestone:'catalog',transcript:'today',guide:'today',assessment:'today',check:'today',history:'atlas',seminar:'seminar',inquiry:'academy',trial:'academy',builder:'project',recall:'lab',search:'lab',unit:'catalog',exam:'catalog',paper:'library'})[page]||page;
+    const active=({cues:'lab',bridge:'catalog',review:'today',specialize:'catalog',research:'catalog',reading:'catalog',response:'catalog',schools:'catalog',school:'catalog',pathway:'catalog',defense:'catalog',paths:'catalog',work:'campus',standards:'campus',program:'today',challenge:'campus',coverage:'campus',contribute:'campus',profile:'today',bench:'lab',compute:'code',practicum:'catalog',course:'catalog',questions:'catalog',milestone:'catalog',transcript:'today',guide:'today',assessment:'today',check:'today',history:'atlas',seminar:'seminar',inquiry:'academy',trial:'academy',builder:'project',recall:'lab',search:'lab',unit:'catalog',exam:'catalog',paper:'library'})[page]||page;
     nav.innerHTML=['academy','catalog','lab','atlas','seminar','today'].map(k=>'<a href="#'+k+'"'+(active===k?' aria-current="page"':'')+'>'+({academy:'Academy',catalog:'Courses',lab:'Labs',atlas:'Knowledge Atlas',seminar:'Seminar',today:'My study'}[k])+'</a>').join('');
     main.dataset.page=page;
     // Do not expose a new form just because the previous answer was submitted.
@@ -485,7 +486,7 @@
   main.addEventListener('submit',e=>{
     e.preventDefault();
     const form=e.target;
-    if(specialization.submit(form)||university.submit(form)||university.experiment(form))return;
+    if(cues.submit(form)||specialization.submit(form)||university.submit(form)||university.experiment(form))return;
     if(faculty.submit(form)||inquiry.submit(form))return;
     if(form.id==='defend')return depth.submit(form);
     if(['mix','curriculum'].includes(form.id))return campus.submit(form);

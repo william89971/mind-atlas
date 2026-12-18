@@ -2,9 +2,11 @@
 
 **Current development checkpoint · 0.15.0** on `codex/mind-atlas-university`. The [execution record](execution.jsonl) tracks test results and follow-up. The [register](completion.json) maps 38 directive sections, 14 refinements, six decisions, original competencies, school investigations and advanced work. The [topic audit](subjects.json) identifies 92 missing topics, 180 partial and 57 strong for bounded skills.
 
-The original course and milestone forms now survive expanded curricula. The diagnostic selector retains historical meanings and avoids ambiguous keys. New [case studies](COMPLETION-015.md) accompany every original unit. The two old bounded decisions remain limited to the scopes defined in 0.14. All expanded courses, eight school sequences, shared foundations and seven interdisciplinary programs remain partial. No outside accreditation, independent human evaluation or measured learning gain is claimed.
+The original course and milestone forms now survive expanded curricula. The diagnostic selector retains historical meanings and avoids ambiguous keys. New [case studies](COMPLETION-015.md) accompany every original unit. The follow-up accepts 12 limited course designs internally, including the two original introductory scopes. Nine courses, all eight school sequences, shared foundations and seven interdisciplinary programs remain partial. No outside accreditation, independent human evaluation or measured learning gain is claimed.
 
 [Open the school index](../game/study/index.html#schools) for projects, offline materials and preparation. The [original Field Station](../game/index.html?field) is preserved. Production and the main branch are unchanged.
+
+The [reader review](../game/study/index.html#review) exports submitted arguments, criteria and revisions for human judgment. The [optional private cue experiment](CUE-STUDY.md) compares retrieval with and without category hints. Personal results are not general evidence about memory.
 
 ## Previous checkpoint
 

@@ -2,7 +2,7 @@
 
 ## Current priorities after the first university cycle
 
-Use [the execution log](execution.jsonl) for the latest verified result and [the register](completion.json) for open gates. First close course-specific gaps, beginning with Signal & Noise. Validate novice prerequisites, reviewed reasoning and new transfer work. Develop the shared core and the remaining [subject inventory](subjects.json) without counting a project as a complete program. Extend empirical labs, human feedback, open resources and selective offline delivery. Keep independent review and learner studies separate from internal tests. Recheck all 38 directive sections and 14 refinements before release.
+Use [the execution log](execution.jsonl) for the latest verified result and [the register](completion.json) for open gates. First close course-specific gaps, beginning with the transfer and measurement gaps in Memory. Validate novice prerequisites, reviewed reasoning and new transfer work. Develop the shared core and the remaining [subject inventory](subjects.json) without counting a project as a complete program. Extend empirical labs, human feedback, open resources and selective offline delivery. Keep independent review and learner studies separate from internal tests. Recheck all 38 directive sections and 14 refinements before release.
 
 ## Earlier roadmap
 

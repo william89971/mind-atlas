@@ -2,7 +2,7 @@
 
 **0.15.0 development checkpoint** · [Schools and programs](game/study/index.html#schools) · [Berkeley preparation](game/study/index.html#preparation) · [Offline downloads](game/study/index.html#downloads) · [Status](docs/PROJECT_STATUS.md)
 
-Study a [research seminar](game/study/index.html#research/signal), investigate a case in [human decision-making](game/study/index.html#pathway/decision) or explore an [economics specialization](game/study/index.html#specialize/economics). Written cases unlock a different problem after seven days. Projects require a human reader. Save a separate JSON backup of your notebook. All course and school expansions remain under review.
+Study a [research seminar](game/study/index.html#research/signal), investigate a case in [human decision-making](game/study/index.html#pathway/decision) or explore an [economics specialization](game/study/index.html#specialize/economics). Written cases unlock a different problem after seven days. Projects require a human reader. Save a separate JSON backup of your notebook. Twelve course designs have bounded internal acceptance. Nine courses and all school expansions remain partial.
 
 ## Original study environment
 
@@ -49,4 +49,7 @@ The classifier includes a transformed subset of R. Fisher (1936), [Iris, UCI Mac
 
 The [grouped grade data](game/study/grades.js) adapt Paulo Cortez, [Student Performance](https://doi.org/10.24432/C5TG7T), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only Portuguese-course grade triples and frequencies are included. See [processing and limits](docs/REFERENCES-014.md#empirical-table-and-reproducibility).
 
-The retention lab adapts two series from Murre & Dros (2015), [Table 3](https://doi.org/10.1371/journal.pone.0120644.t003), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Delays were converted to hours and Mind Atlas added two original fitted models. Preserve attribution and the license link when sharing figures and data.
+The prepared memory exercise and the retention lab adapt series from Murre & Dros (2015), [Table 3](https://doi.org/10.1371/journal.pone.0120644.t003), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Delays were converted to hours and Mind Atlas added two original fitted models. Preserve attribution and the license link when sharing figures and data.
+
+
+The [speech annotation table](docs/BRIDGES-C.md) transforms eight recordings from the Free Spoken Digit Dataset by Zohar Jackson and contributors. The table is separately licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Retain the attribution, license and modification description. The [visual search pack](docs/PSYCHOPHYSICS.md) adapts Table 2 of Barrett and Zobay (2014) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the linked notes and in-app notices for provenance and changes.

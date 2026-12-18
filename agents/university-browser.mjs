@@ -75,6 +75,11 @@ try{
   await go('course/signal');
   await el('a[href="#research/signal"]').click();
   await page.waitForSelector('main[data-page=research]');
+  await go('research/computation');
+  await el('a[href="#bridge/computation"]').click();
+  await el('[data-note=bridge-v1-computation]').fill('Trace a small input.');
+  await el('main details').click();
+  await audit('bridge');
   await go('reading/rates');
   await audit('seminar');
   await el('[data-note=forecast-v1-rates]').fill('A prediction <i>literal</i>');
@@ -199,6 +204,7 @@ try{
       await visit('research/'+id,c.project);
       for(const s of c.sections)await visit('reading/'+s.unit,s.worked);
     }
+    for(const [id,b] of Object.entries(Bridges))await visit('bridge/'+id,b.solution);
     for(const [id,s] of Object.entries(UniversityCatalog.schools))await visit('school/'+id,s.task);
     for(const [id,a] of Object.entries(Advanced))await visit('specialize/'+id,a.project);
     for(const [id,a] of Object.entries(UniversityCatalog.programs))await visit('pathway/'+id,a[3]);
@@ -207,6 +213,7 @@ try{
   assert.deepEqual(failed,[]);
   await page.reload();
   const data=await page.evaluate(()=>StudyCore.validate(JSON.parse(localStorage.getItem('mind-atlas-study-v1'))));
+  assert.equal(data.notes['bridge-v1-computation'],'Trace a small input.');
   assert.equal(data.notes['hypothesis-v1-decision'],'A rival explanation.');
   assert.equal(JSON.parse(data.notes['observations-v1-economics']).length,2);
   assert.equal(JSON.parse(data.notes['paper-v1-rates-initial']).answer,draft);
