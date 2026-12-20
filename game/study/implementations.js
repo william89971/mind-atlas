@@ -1,0 +1,23 @@
+(() => {
+  const {project:add}=CollegeCatalog;
+  add('quadrature','Integrate a rate','Return left and right rectangle estimates of the integral of a + bt² on [0,T] using n equal intervals. Include one constant-rate test. Explain why the gap shrinks.','a,b,T,n',
+    'const h=T/n, f=i=>a+b*(i*h)**2; let left=0;\n  for(let i=0;i<n;i++) left+=h*f(i);\n  return [left,left+h*(f(n)-f(0))];',[[[1,1,2,2],[3,7]],[[4,0,3,12],[12,12]],[[0,1,1,2],[.125,.625]]]);
+  add('bits','Measure information','Given an input probability p and symmetric flip probability e return [output A probability, mutual information in bits]. Define the zero term by continuity. Test a deterministic reversal.','p,e',
+    'const term=x=>x>0?-x*Math.log2(x):0;\n  const H=x=>term(x)+term(1-x);\n  const q=p*(1-e)+(1-p)*e; return [q,H(q)-H(e)];',[[[.5,1],[.5,1]],[[.2,.5],[.5,0]],[[.25,0],[.25,.811278124]],[[1,.75],[.25,0]]]);
+  add('linearfit','Build a linear decoder','Given rows of features and matching targets, start all weights at zero. For each epoch visit rows in order, updating immediately by gradient descent on half squared error. Return final weights. Reserve a new row to measure generalization.','X,y,rate,epochs',
+    'let w=X[0].map(()=>0);\n  for(let t=0;t<epochs;t++) X.forEach((row,i)=>{\n    const d=row.reduce((s,x,j)=>s+x*w[j],0)-y[i];\n    w=w.map((v,j)=>v-rate*d*row[j]);\n  }); return w;',[[[[[1,0],[0,1]],[2,4],.5,2],[1.5,3]],[[[[1,1],[1,0]],[2,0],.5,1],[.5,1]],[[[[0,0]],[1],1,4],[0,0]]]);
+  add('ode','Implement Euler integration','Return a voltage array including the initial sample. At each step of duration h relax toward the next supplied equilibrium with time constant tau. Test a sign alternation and bound the error against an exact step.','v,tau,h,targets',
+    'const out=[v]; for(const s of targets){v+=h*(s-v)/tau;out.push(v);} return out;',[[[-70,10,5,[-50,-50]],[-70,-60,-55]],[[1,1,2,[0,0]],[1,-1,1]],[[0,2,2,[4,6]],[0,4,6]]]);
+  add('oja','Normalize a plastic readout','For each incoming vector compute the dot product z with current weights w. Update all weights simultaneously by ηz(x − zw) and return the final vector. Check the fixed point and a zero response.','w,inputs,eta',
+    'for(const x of inputs){const z=x.reduce((s,v,i)=>s+w[i]*v,0);w=w.map((v,i)=>v+eta*z*(x[i]-z*v));} return w;',[[[[1,0],[[1,0],[0,1]],.5],[1,0]],[[[.5,0],[[1,1]],.4],[.65,.2]],[[[0,0],[[1,1]],1],[0,0]]]);
+  add('passage','Time a first passage','For supplied standard normal draws z use increments drift·dt + noise·√dt·z from zero. Stop at the first inclusive crossing of either symmetric bound. Return choice (−1, 0 for timeout, +1) and elapsed seconds. Test a path that later reverses.','draws,drift,noise,dt,bound',
+    'let v=0;for(const [i,z] of draws.entries()){v+=drift*dt+noise*Math.sqrt(dt)*z;if(Math.abs(v)>=bound)return [Math.sign(v),(i+1)*dt];}return [0,draws.length*dt];',[[[[1,1,-5],0,1,.25,1],[1,.5]],[[[-2],0,1,.25,1],[-1,.25]],[[[1,2],1,0,.1,1],[0,.2]]]);
+  add('adjust','Standardize a contrast','Each row gives [treated rate, control rate, target weight]. Normalize positive weights by their sum, then return the weighted mean of within-stratum contrasts. Explain the danger of an unobserved cell.','rows',
+    'return rows.reduce((s,[a,b,w])=>s+w*(a-b),0)/rows.reduce((s,r)=>s+r[2],0);',[[[[[.9,.7,3],[.2,.4,1]]],.1],[[[[.4,.4,2]]],0],[[[[0,1,1],[1,0,1]]],0]]);
+  add('ring','Simulate a network','Update a ring simultaneously for n rounds. Each estimate retains 1 − s of itself and receives s/2 from each adjacent node. Return the final vector. Test conservation and alternating states.','x,s,n',
+    'const m=x.length;for(let t=0;t<n;t++)x=x.map((v,i)=>(1-s)*v+s*(x[(i+1)%m]+x[(i+m-1)%m])/2);return x;',[[[[1,0,0,0],1,2],[.5,0,.5,0]],[[[1,0,1,0],1,1],[0,1,0,1]],[[[1,0,0],.5,1],[.5,.25,.25]]]);
+  add('counttrees','Write a chart counter','For n identical tokens return the number of full ordered binary parses with left spans at most k tokens. Fill a table by length, with exactly one parse of a single token. Explain when lengths alone cease to identify a subproblem.','n,k',
+    'const a=[0,1];for(let m=2;m<=n;m++){a[m]=0;for(let i=1;i<m&&i<=k;i++)a[m]+=a[i]*a[m-i];}return a[n];',[[[4,4],5],[[5,2],5],[[7,1],1],[[1,1],1]]);
+  add('lottery','Compare risky actions','Each row is [probability, nonnegative payoff]. Compute expected utility with positive exponent a. Invert the power function to return the certainty equivalent. Explain which utility transformations preserve choice.','rows,a',
+    'return rows.reduce((s,[p,x])=>s+p*x**a,0)**(1/a);',[[[[[.5,64],[.5,0]],.5],16],[[[[.25,100],[.75,0]],1],25],[[[[1,9]],2],9]]);
+})();

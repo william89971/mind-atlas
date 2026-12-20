@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mind Atlas assignment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "unit",
+    "prompt",
+    "variable",
+    "first",
+    "second"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.8.0"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200,
+      "pattern": "\\S"
+    },
+    "variable": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "first": {
+      "type": "number"
+    },
+    "second": {
+      "type": "number"
+    }
+  }
+}

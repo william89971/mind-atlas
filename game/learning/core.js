@@ -40,6 +40,14 @@
     return entry.lastCorrect ? 'waiting' : 'retry';
   }
 
+  function nextVariant(entry, now) {
+    // A due check contrasts with the first pass, even after early practice.
+    // After a miss always switch away from the actual example just attempted.
+    const previous = entry?.lastCorrect && entry.dueAt <= now
+      ? entry.baselineVariant : entry?.history.at(-1)?.variant;
+    return [0,1].includes(previous) ? 1 - previous : (entry?.attempts || 0) % 2;
+  }
+
   function orderFor(id, attempts) {
     const index = Object.keys(content).indexOf(id);
     const correctPosition = (index + attempts) % 3;
@@ -96,5 +104,5 @@
     return records;
   }
 
-  window.AtlasReviewCore = { record, readiness, orderFor, nextQueue, readRecords };
+  window.AtlasReviewCore = { record, readiness, nextVariant, orderFor, nextQueue, readRecords };
 })();

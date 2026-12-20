@@ -1,0 +1,19 @@
+# Comparing measures and models across settings
+
+Internal instructional review, 18 December 2026, workspace clock. [Source](../game/study/advanced-b.js) and [calculation checks](../agents/advanced-b.mjs). All numerical cases are synthetic, including the project comparison sets. The comparison is accessible on demand and any prior exposure matters for interpreting the work. No learner outcomes or credential claims follow.
+
+## Psychology
+
+[Does the measure grow with the child?](../game/study/index.html#specialize/psychology) links stable between-child variation, session effects, reliability of change, scale alignment and standardization. Ask for each assumption in prose as well as the number. An excellent response explains why changing visit counts cannot rescue a drifting measurement scale, identifies the age-by-method reversal and designs a bridge between forms with appropriate consent and privacy. The follow-up example distinguishes mean change from precision of individual differences. The project’s fixed shift is a sensitivity calculation at the level of the mean. A bounded response scale and missing outcomes could defeat it.
+
+Online source checks included [Hedge, Powell and Sumner](https://pmc.ncbi.nlm.nih.gov/articles/PMC5990556/) on differences between reliability and reliable group effects, [Putnick and Bornstein](https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/) on the sequence of invariance tests, and the [ManyBabies MB1 project report](https://manybabies.org/MB1/) on methods and population comparisons. MB1 is used for qualitative context from the public report. The anchor example presumes known loadings. Empirical latent-model estimation, response process studies, age-valid norms and supervised developmental work remain outside this sequence.
+
+## Cognitive science
+
+[Can a learned convention travel?](../game/study/index.html#specialize/cognition) connects cue production, posterior inference, one-way cultural transmission, order-sensitive learning and predictive scoring. A defensible project compares three frozen forecasts, specifies a negotiated label and sampling unit, distinguishes individual choices from group frequencies and proposes an observation that separates mechanisms. The duplicate-row defense shows why a correct score need not reflect independent evidence. The sequence 110 tests count and recency rules away from a tie.
+
+Method checks used scikit-learn’s [categorical conditional probabilities and smoothing](https://scikit-learn.org/stable/modules/naive_bayes.html) and [binary scoring convention](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html), [Wilson and Collins](https://pmc.ncbi.nlm.nih.gov/articles/PMC6879303/) on model recovery, [Mesoudi’s migration model](https://amesoudi-abmtutorial.share.connect.posit.cloud/model7.html) to contrast migration with observation, and [Nelson’s fieldwork chapter](https://pressbooks.pub/perspectives/chapter/doing-fieldwork-methods-in-cultural-anthropology/) on ethics. No outside code or third-party datasets were added. Real cross-community prediction and interpretation require partner governance, model recovery under noise, validation across new sites and evidence that the response model applies.
+
+## Verification
+
+Run `node agents/advanced-b.mjs`. This passed for all ten numeric keys including rounded responses, preparation IDs, the two projects and defense comparisons. Reference computations use pairwise differences, trial-level covariance sums, orthogonal sign combinations, missing-total enumeration, forward bisection, exponential history weights and explicit duplicated rows. A first run exposed a test error in passing a whole array to the extrema functions. The test now passes each element. Programmatic checks cover selected numerical and structural claims. Written analysis still needs reader judgment.

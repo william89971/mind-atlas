@@ -1,0 +1,28 @@
+// Term, definition, diagnostic question or common error, linked lesson, source key.
+globalThis.StudyTerms=[
+  ['Conditional probability','P(A | B) is the fraction of B cases that are also A, provided B has positive probability.','Switch the condition. Which cases enter the new denominator?','rates','heeger'],
+  ['Operational definition','A rule connecting a concept to an observable action or measurement. A yes response operationalizes a report of detection.','Is silence evidence of failing to hear, or reluctance to respond?','rates','wolfe'],
+  ['False positive','A yes response on a trial with no signal. The false positive rate divides this count by all noise trials.','This differs from the fraction of yes responses that are wrong.','rates','methods'],
+  ['Specificity','The probability of correctly rejecting a noise trial. It equals 1 − F.','Increasing specificity can decrease the hit rate.','rates','methods'],
+  ['Base rate','How often a target occurs before considering individual evidence. Often called prevalence.','A balanced laboratory sample may have a very different base rate from the field.','bayes','wolfe'],
+  ['Gaussian distribution','A symmetric bell-shaped probability density determined by a mean and variance. Areas under the curve give probabilities.','The height at one point is a density, not the probability of that exact value.','criterion','heeger'],
+  ['Standard deviation','A measure of spread in the original units, obtained by taking the square root of the variance.','How does doubling every observation change the variance? It multiplies it by four.','sampling','wilson'],
+  ['z score','Subtract the mean, then divide by the standard deviation. A z of 2 is two standard deviations above the mean.','In the model z(p) denotes the standard normal quantile with area p to its left.','criterion','methods'],
+  ['Discriminability','In the equal-variance model, d′ measures separation of the two means in shared standard deviation units.','A high hit rate can coexist with low d′. Inspect false alarms.','criterion','heeger'],
+  ['Criterion','The cutoff for saying yes. Here k is measured from the noise mean. The relative criterion c uses the midpoint instead.','Changing the origin changes the numerical criterion.','criterion','methods'],
+  ['ROC curve','A receiver operating characteristic traces hit rate against false alarm rate across cutoffs.','One observed pair of rates is a point. It cannot establish the whole curve without assumptions.','criterion','heeger'],
+  ['Standard error','The spread of an estimator over repeated samples. For independent binary outcomes its expression depends on p and n.','A smaller standard error need not reduce systematic bias.','sampling','wilson'],
+  ['Coverage','The proportion of repeated intervals that include the fixed parameter in the specified sampling process.','A nominal 95% interval does not promise exactly 95 successes in every 100 experiments.','sampling','wilson'],
+  ['Likelihood','For fixed observed evidence, compare how much probability or density each candidate model assigns to it.','A likelihood needs prior weights and normalization to give a posterior.','bayes','heeger'],
+  ['Posterior','A probability after conditioning on observed evidence.','Which other hypotheses were omitted when normalizing?','bayes','heeger'],
+  ['Logarithm','The natural log asks which exponent of e yields a positive input. It changes products into sums.','The log of odds 1 is zero. What would negative log odds mean?','bayes','heeger'],
+  ['Dot product','Multiply corresponding components of two equal-length vectors, then sum the products.','[1, 2] dotted with [3, −1] gives 1. The order of features matters.','learning','iris'],
+  ['Gradient','A vector of partial derivatives giving the local direction of fastest increase in Euclidean coordinates.','A large step opposite the gradient can overshoot a minimum.','learning','mit'],
+  ['Generalization','Performance on examples beyond those used to build or select a model.','An unseen individual and an unseen population are different tests.','learning','iris'],
+  ['Prediction error','In a one-step reward learner, the difference between observed reward and expected reward.','With zero prediction error a value update makes no change.','learning','rl'],
+  ['Time constant','Under exponential decay the remaining fraction after one time constant is 1/e, about 37%.','A longer time constant makes widely separated pulses more likely to overlap.','criterion','neuron'],
+  ['Lexical ambiguity','A word form can have several interpretations, such as the river and financial senses of bank.','Does the context change an early expectation or a later revision?','bayes','tan'],
+  ['Underdetermination','The available observations may be compatible with more than one theoretical account.','Give a possible observation where two currently equivalent rules disagree.','inquiry','sep'],
+  ['Sampling unit','The independently sampled entity. With repeated trials from the same person, variation between people is not measured by variation across that person’s trials.','What was randomized in your study, a trial, a person or a group?','inquiry','crowd'],
+  ['Social influence','Information about others can change a judgment. Convergence can arise from sharing information or from pressure to agree.','Would a public answer and a private estimate change together?','inquiry','crowd']
+];

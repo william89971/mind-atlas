@@ -1,0 +1,28 @@
+name: Mind Atlas checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: python3 agents/solutions-014.py
+      - run: npm run test:university
+      - run: npm run test:studio
+      - run: npm run test:offline
+      - run: npm run test:workshops
+      - run: npm run test:paths
+      - run: npm run test:inquiry
+      - run: npm run test:courses
+      - run: |
+          export ATLAS_CHROMIUM="$(node -p 'require("playwright").chromium.executablePath()')"
+          npm run test:field

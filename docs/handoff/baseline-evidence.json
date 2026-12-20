@@ -1,0 +1,588 @@
+{
+  "version": "0.14.0",
+  "verifiedFiles": 181,
+  "rejected": [
+    {
+      "course": "signal",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "memory",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "intro",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "neuro",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "language",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "mind",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "culture",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "psych",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "computation",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "calculuslab",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "informationlab",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "vectors",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "neuralmath",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "decisions",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "estimation",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "collective",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "parsinglab",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "choice",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "decode",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "inferences",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    },
+    {
+      "course": "origins",
+      "message": "Incompatible or damaged study file. Current work was kept."
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "rates",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "criterion",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "sampling",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "bayes",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "learning",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "inquiry",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "savings",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "decay",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "fit",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "plasticity",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "transfer",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "crossroads",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "symbols",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "levels",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "ions",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "impulses",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "vesicles",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "circuits",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "localize",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "phonology",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "structure",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "meaning",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "logicform",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "rolesmind",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "awareness",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "categories",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "conventions",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "artifacts",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "selection",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "control",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "monitor",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "features",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "optimize",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "explore",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "functions",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "slope",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "tangent",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "integral",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "partition",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "inverse",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "surprise",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "mutual",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "dotread",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "nullspace",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "gradient",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "stepbound",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "relax",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "euler",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "stability",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "hebb",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "drift",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "bounds",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "censoring",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "identify",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "mixture",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "standardize",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "assignment",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "paired",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "edges",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "conserve",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "period",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "witnesses",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "constituent",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "treecount",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "chartwork",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "valuation",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "equivalent",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "independence",
+      "unique": 11,
+      "repeats": true
+    },
+    {
+      "id": "columns",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "readout",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "slices",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "pathslope",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "shrink",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "reconstruct",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "resampling",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "backdoor",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "collide",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "preempt",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "habituate",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "boundaries",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "copyroutes",
+      "unique": 22,
+      "repeats": true
+    },
+    {
+      "id": "inheritance",
+      "unique": 22,
+      "repeats": true
+    }
+  ],
+  "collisions": [
+    {
+      "id": "rates",
+      "index": 3,
+      "question": "A bird census flags 16 of 20 real targets and 4 of 80 distractors. Find the hit rate.",
+      "correct": 0.8,
+      "misconception": 0.8
+    },
+    {
+      "id": "rates",
+      "index": 14,
+      "question": "A transcription service flags 16 of 20 real targets and 4 of 80 distractors. Find the hit rate.",
+      "correct": 0.8,
+      "misconception": 0.8
+    },
+    {
+      "id": "bayes",
+      "index": 5,
+      "question": "A spam filter detects 15 of 20 targets and falsely flags 5 other cases. What fraction of flags are true targets?",
+      "correct": 0.75,
+      "misconception": 0.75
+    },
+    {
+      "id": "bayes",
+      "index": 16,
+      "question": "A scanner detects 15 of 20 targets and falsely flags 5 other cases. What fraction of flags are true targets?",
+      "correct": 0.75,
+      "misconception": 0.75
+    },
+    {
+      "id": "savings",
+      "index": 8,
+      "question": "A learner relearns a route in 10 minutes after an initial 20. Find the savings fraction.",
+      "correct": 0.5,
+      "misconception": 0.5
+    },
+    {
+      "id": "savings",
+      "index": 19,
+      "question": "A dancer relearns steps in 10 minutes after an initial 20. Find the savings fraction.",
+      "correct": 0.5,
+      "misconception": 0.5
+    },
+    {
+      "id": "crossroads",
+      "index": 3,
+      "question": "Two route planners agree on 10 of 20 inputs. What fraction separates them?",
+      "correct": 0.5,
+      "misconception": 0.5
+    },
+    {
+      "id": "crossroads",
+      "index": 14,
+      "question": "Two readers agree on 10 of 20 inputs. What fraction separates them?",
+      "correct": 0.5,
+      "misconception": 0.5
+    },
+    {
+      "id": "control",
+      "index": 8,
+      "question": "On 20 switch trials, 10 give the same response under both rules. How many distinguish the rules?",
+      "correct": 10,
+      "misconception": 10
+    },
+    {
+      "id": "control",
+      "index": 19,
+      "question": "On 20 sorting trials, 10 give the same response under both rules. How many distinguish the rules?",
+      "correct": 10,
+      "misconception": 10
+    },
+    {
+      "id": "bounds",
+      "index": 6,
+      "question": "Drift 1 and no noise. When is a bound of 1 reached in continuous time?",
+      "correct": 1,
+      "misconception": 1
+    },
+    {
+      "id": "bounds",
+      "index": 17,
+      "question": "Drift 1 and no noise. When is a bound of 1 reached in continuous time?",
+      "correct": 1,
+      "misconception": 1
+    }
+  ]
+}

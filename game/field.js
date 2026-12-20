@@ -1,4 +1,28 @@
-(() => {
+(async function startStation() {
+  // One retry per missing reading asset. Never initialize with an incomplete
+  // registry, which could overwrite a saved reading with an unrelated page.
+  function retry(file) {
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.onload=resolve;
+      script.onerror=reject;
+      script.src=file+'?station-retry';
+      document.head.append(script);
+    });
+  }
+  try {
+    if (!window.AtlasResearch) await retry('learning/research.js');
+    if (!window.AtlasTeaching) {
+      if (window.AtlasInstallTeaching) window.AtlasInstallTeaching();
+      else await retry('learning/teaching.js');
+    }
+    if (!window.AtlasTeaching) throw Error('Incomplete reading library');
+  } catch {
+    const scene=document.getElementById('scene');
+    scene.innerHTML='<h1>Reading library unavailable</h1><p role="alert">The station could not load its reading files. Your saved work has not been changed. Reconnect and try again.</p><button type="button" data-retry-field>Retry loading</button>';
+    scene.querySelector('button').onclick=()=>location.reload();
+    return;
+  }
   const chapters = window.AtlasChapters;
   const relay = window.AtlasRelay;
   const { byId, investigations, evidenceCount, hasSixLenses, posterior, samples, thresholds, samePredictions, requiredContrasts } = window.AtlasField;
@@ -25,7 +49,11 @@
   let actionFocus = null;
 
   const number = n => String(n).padStart(2, '0');
-  const percent = n => Math.round(n * 100) + '%';
+  // Rounding up to a cut-off can make an ineligible report look ready.
+  const percent = n => {
+    const rounded = Math.round(n * 100);
+    return (thresholds.some(t => n < t && rounded === Math.round(t * 100)) ? '<' : '') + rounded + '%';
+  };
   const kicker = label => '<span class="kicker">' + label + '</span>';
   const marker = (chap) => '<span class="marker" aria-hidden="true">' + chap.icon + '</span>';
   const button = (label, attrs, tone = 'secondary') =>
@@ -76,10 +104,12 @@
   }
 
   function relayCard(s) {
+    const board = s.screen === 'relay' ? s.relay : store.paused.relay?.relay;
+    const complete = chapters.filter((_,i) => s.cleared.some(id => byId[id].chapterIndex === i)).length;
     return '<section class="relay-card"><div><span class="kicker">Final operation</span><h2>Signal Relay</h2><p>' +
       (hasSixLenses(s.cleared) ? 'Three shifts. Two problems per shift. Deploy the right tools before the deadline.' :
-        'Clear one investigation in each discipline to unlock the operation.') + '</p></div>' +
-      (hasSixLenses(s.cleared) ? button(s.relayDone ? 'Replay operation →' : 'Open operation →', 'data-open="relay"', 'primary') :
+        complete + ' / 6 disciplines cleared. Clear one investigation in each to unlock the operation.') + '</p></div>' +
+      (hasSixLenses(s.cleared) ? button(board ? 'Resume shift ' + (board.shift + 1) + ' →' : s.relayDone ? 'Replay operation →' : 'Open operation →', 'data-open="relay"', 'primary') :
         '<span class="locked">Locked</span>') + '</section>';
   }
 
@@ -88,17 +118,24 @@
       model.name + '</span><strong>' + percent(weights[i]) + '</strong></div>' + meter(weights[i]) + '</div>').join('') + '</div>';
   }
 
-  function contextPanel(entry, chap, mission) {
+  function caseStatus(entry, mission) {
     const completed = evidenceCount(mission, entry);
-    return '<aside class="context"><div class="panel case-notes">' + kicker('Field report · ' + entry.setting) +
-      '<p>' + entry.incident + '</p><h3>' + entry.question + '</h3></div><div class="panel credit-card">' + kicker('Research budget') +
-      '<strong class="number">' + mission.credits + '</strong><span>credits left</span><div class="credit-pips" aria-hidden="true">' +
-      Array.from({ length: [6, 5, 4][mission.difficulty - 1] }, (_, i) => '<i' + (i < mission.credits ? ' class="live"' : '') + '></i>').join('') +
-      '</div></div><div class="panel objective">' + kicker('Clear conditions') + '<ul><li>' +
-      completed + ' / ' + requiredContrasts(mission.difficulty) + ' informative contrasts</li><li>' + percent(thresholds[mission.difficulty - 1]) +
-      ' support under these models</li><li>Choose an effective field intervention</li></ul></div>' +
-      '<details class="panel reference"><summary>About ' + chap.name + '</summary><p>' + chap.concept +
-      '</p><p>' + source(chap) + '</p></details></aside>';
+    const required = requiredContrasts(mission.difficulty);
+    const support = Math.max(...posterior(entry, mission.evidence));
+    const threshold = thresholds[mission.difficulty - 1];
+    const ready = completed >= required && support >= threshold;
+    const status = (met, value, label) => '<span class="' + (met ? 'met' : '') + '"><b>' +
+      (met ? '✓ ' : '') + value + '</b> ' + label + '</span>';
+    return '<button type="button" data-board class="case-status">' +
+      status(false,mission.credits,mission.credits === 1 ? 'credit' : 'credits') +
+      status(completed >= required,completed + '/' + required,'contrasts') +
+      status(support >= threshold,percent(support) + ' / ' + percent(threshold),'top support') +
+      '<strong>' + (ready ? 'File report' : 'Evidence') + ' ↓</strong></button>';
+  }
+
+  function contextPanel(entry) {
+    return '<div class="panel case-notes">' + kicker('Field report · ' + entry.setting) +
+      '<p>' + entry.incident + '</p><h3>' + entry.question + '</h3></div>';
   }
 
   function header(chap, entry, suffix = '') {
@@ -111,7 +148,14 @@
   function evidencePanel(entry, mission, legal) {
     const weights = posterior(entry, mission.evidence);
     const target = requiredContrasts(mission.difficulty);
-    const enough = evidenceCount(mission, entry) >= target;
+    const remaining = Math.max(0, target - evidenceCount(mission, entry));
+    const threshold = thresholds[mission.difficulty - 1];
+    const enough = !remaining && Math.max(...weights) >= threshold;
+    const canStudy = [...legal].some(id => id.startsWith('study-'));
+    const guidance = enough ? 'Choose the response backed by at least ' + percent(threshold) + ' support. The station will test it on a fresh batch.' :
+      !canStudy ? 'No more studies fit the budget. File your best conclusion to see the result and try again.' :
+      remaining ? 'Run ' + remaining + ' more informative ' + (remaining === 1 ? 'study' : 'studies') + ' and reach ' + percent(threshold) + ' support for one model. Filing early risks a failed report.' :
+      'No model has reached ' + percent(threshold) + ' support yet. Try a study where the leading models disagree.';
     return '<section class="panel evidence"><div class="section-top"><h2>Evidence board</h2><span>' + mission.evidence.length +
       ' / 5 studies</span></div>' + supportBars(entry, weights) +
       '<p class="hint">Bars show relative support among these three models, starting with equal weight. They update when the observed counts are more likely under one model.</p>' +
@@ -122,8 +166,7 @@
           '</small>', 'data-study-log="' + item.index + '"', 'log-item');
       }).join('') + '</div>' : '<p class="empty">Run a study to build the evidence record.</p>') +
       '<div class="report-options"><h3>Send an intervention</h3><p>' +
-      (enough ? 'Choose the response your evidence supports. The station will test it on a fresh batch.' :
-        'Collect ' + target + ' informative contrasts for a defensible report. An early intervention risks an inconclusive report.') + '</p>' +
+      guidance + '</p>' +
       (mission.revising ? '<p>Guided revision opens an intervention when two informative studies and its model weight meet the evidence requirement. If the budget runs out, file your best conclusion.</p>' : '') +
       entry.models.map((model, i) => choice('file-' + i, model.response, model.name, false, legal.has('file-' + i))).join('') +
       '</div></section>';
@@ -137,9 +180,9 @@
     const run=currentRun();
     const picker='<label class="protocol-select">Study protocol <select id="protocol">'+entry.tests.map((t,i)=>'<option value="'+i+'"'+(i===selectedTest?' selected':'')+'>'+t.title+(mission.evidence.some(e=>e.index===i)?' · recorded':'')+'</option>').join('')+'</select></label>';
     return '<article class="case-page" style="--lens:'+chap.color+'">'+header(chap,entry)+(entry.id==='psych-1' && selectedTest===0 ? '' : '<p class="bench-question">'+entry.question+'</p>')+
-      '<div class="museum-bench"><div class="worktop">'+museum.study(entry,mission,selectedTest,run,legal)+picker+
-      window.AtlasBenches.render(entry.id,run?.instrument||0)+evidencePanel(entry,mission,legal)+'</div><aside class="case-sidebar">'+
-      contextPanel(entry,chap,mission)+museum.reference(entry.id)+'</aside></div></article>';
+      '<div class="museum-bench"><div class="worktop">'+caseStatus(entry,mission)+museum.study(entry,mission,selectedTest,run,legal)+picker+
+      window.AtlasBenches.render(entry.id,run?.instrument||0)+'</div><aside class="case-sidebar">'+
+      contextPanel(entry)+evidencePanel(entry,mission,legal)+museum.reference(entry.id)+'</aside></div></article>';
   }
 
   function report(s) {
@@ -168,6 +211,8 @@
         : act('retry-case', 'Rerun with fresh samples →', 'primary') + act('return-map', 'Return to campaign')) +
       '</div></div><div class="panel transfer">' + kicker('Field journal') + '<h2>Take it outside the game.</h2><p>' +
       entry.transfer + '</p><p>' + source(chap, entry.id) + '</p>' +
+      (entry.id==='psych-1'?'<p><a href="study/#course/memory">Investigate memory with published data →</a></p>':
+        entry.id==='neuro-3'?'<p><a href="study/#unit/criterion">Separate sensitivity from response bias →</a></p>':'') +
       (outcome.cleared ? '<p class="learn-status">' + review.stateLabel(entry.id, Date.now()) + '</p>' : '') +
       '<details><summary>Review the evidence you collected</summary>' +
       supportBars(entry, posterior(entry, s.mission.evidence)) + '</details></div></div></article>';
@@ -213,6 +258,7 @@
       '<details><summary>Read the calculation</summary><p>If a model predicts a rate p and you observe k events in n trials, its relative likelihood for that count is proportional to p<sup>k</sup>(1−p)<sup>n−k</sup>. The game multiplies likelihoods across conditions and normalizes the three weights.</p></details>' +
       '<h2>Practice the transfer</h2><p>After a case, explain the idea from memory. Then apply it in a fresh setting and compare your reasoning with the feedback. Review Lab schedules a new check on a later day.</p>' +
       '<p>The station cases use invented rates. The journal links to the underlying concepts, and the review lab separately tracks application and delayed checks.</p>' +
+      '<p><a href="study/#guide">Plan an independent study session →</a></p>' +
       '<ul class="source-list"><li><a href="https://cogsci.berkeley.edu/node/7" target="_blank" rel="noopener">UC Berkeley · The Cognitive Hexagon ↗</a></li>' +
       chapters.map(chap => '<li>' + source(chap) + '</li>').join('') +
       '<li><a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">Game-Anything · HKUDS ↗</a></li></ul></article></div></section>';
@@ -227,7 +273,8 @@
     reviewCount.hidden = reviewStats.due === 0;
     reviewCount.textContent = String(reviewStats.due);
     reviewCount.setAttribute('aria-label', reviewStats.due + ' ready');
-    progress.innerHTML = '<span><b>' + number(available.length) + '</b> / 18 investigated</span>' + meter(available.length / 18);
+    progress.setAttribute('aria-label',available.length+' of 18 investigated');
+    progress.innerHTML = '<span><b>' + number(available.length) + '</b> / 18 <span>investigated</span></span>' + meter(available.length / 18);
     nav.querySelectorAll('button').forEach(node => {
       if (node.dataset.ui === (['world','reading'].includes(page) ? 'home' : page)) node.setAttribute('aria-current', 'page');
       else node.removeAttribute('aria-current');
@@ -268,11 +315,12 @@
   }
   function open(id) {
     page='world';
-    if (kernel.S.active===id && kernel.S.screen==='lab') { render({toTop:true}); persist(); return; }
+    if ((id==='relay' && kernel.S.screen==='relay') || (kernel.S.active===id && kernel.S.screen==='lab')) { render({toTop:true}); persist(); return; }
     if (kernel.S.mission?.outcome?.provisional) kernel.api.step('revise-report');
     if (kernel.S.screen==='lab') {
       store.paused[kernel.S.active]={mission:kernel.S.mission,rng:kernel.S._rng,run:store.activeRun,protocol:selectedTest};
     }
+    if (kernel.S.screen==='relay') store.paused.relay={relay:kernel.S.relay};
     const paused=store.paused[id];
     if (kernel.S.screen!=='map') kernel.api.step('return-map');
     store.activeRun=null;
@@ -281,10 +329,13 @@
     kernel.api.step('open-'+id);
     if (paused) {
       const snapshot=kernel.api.snapshot();
-      snapshot.mission=paused.mission;
-      snapshot._rng=paused.rng;
-      store.activeRun=paused.run;
-      selectedTest=paused.protocol;
+      if (id==='relay') snapshot.relay=paused.relay;
+      else {
+        snapshot.mission=paused.mission;
+        snapshot._rng=paused.rng;
+        store.activeRun=paused.run;
+        selectedTest=paused.protocol;
+      }
       delete store.paused[id];
       kernel.api.restore(snapshot);
     }
@@ -301,11 +352,20 @@
     install.showModal();
   }
 
+  function reveal(selector) {
+    const target=main.querySelector(selector);
+    if (!target) return;
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+
   document.addEventListener('click', event => {
     const target = event.target.closest('button');
     if (!target) return;
     const { ui: view, open: entryId, test, studyLog: logIndex, predict, gaAction, transfer, review: reviewAction } = target.dataset;
     const d=target.dataset;
+    if (d.board!==undefined) { reveal(d.board==='report'?'.report-options h3':'.evidence h2'); return; }
     if (d.reading && Object.hasOwn(window.AtlasResearch,d.reading)) {
       store.reading=d.reading;
       store.readings[d.reading] ||= {};
@@ -354,7 +414,15 @@
     if (d.claim!==undefined || d.instrument!==undefined) {
       if (d.claim!==undefined) studyLog(selectedTest).claim=Number(d.claim);
       else currentRun(true).instrument=Number(d.instrument);
-      persist(); render(); main.querySelector(d.claim!==undefined?'[data-claim="'+d.claim+'"]':'[data-instrument="'+d.instrument+'"]')?.focus({preventScroll:true}); return;
+      persist();
+      render();
+      const selected=d.claim!==undefined?'[data-claim="'+d.claim+'"]':'[data-instrument="'+d.instrument+'"]';
+      main.querySelector(selected)?.focus({preventScroll:true});
+      const feedback=main.querySelector('.reason');
+      if (d.claim!==undefined && feedback?.getBoundingClientRect().top>innerHeight-150) {
+        feedback.scrollIntoView({block:'center'});
+      }
+      return;
     }
     if (transfer || reviewAction) {
       const advance = transfer ? review.enter(transfer) : review.handle(reviewAction);
@@ -380,7 +448,7 @@
     if (test !== undefined || logIndex !== undefined) {
       selectedTest = Number(test ?? logIndex); persist();
       render();
-      if (logIndex !== undefined) main.querySelector('.laboratory').scrollIntoView({ block: 'nearest' });
+      reveal('.laboratory h2');
     }
     if (predict !== undefined) {
       pick(Number(predict));
@@ -389,7 +457,10 @@
     if (gaAction) {
       if (gaAction === 'retry-case') { selectedTest = 0; store.activeRun=null; }
       page = 'world';
-      if (kernel.api.step(gaAction) && gaAction.startsWith('study-')) {
+      const changed=kernel.api.step(gaAction);
+      if (changed && ['dispatch','refit-shift','next-shift'].includes(gaAction)) window.scrollTo(0,0);
+      if (changed && gaAction.startsWith('study-')) {
+        if (main.querySelector('.laboratory')?.getBoundingClientRect().top < 0) reveal('.laboratory h2');
         const counts = Array.from(main.querySelectorAll('.count-line'), line =>
           line.querySelector('span').textContent + ', ' + line.querySelector('strong').textContent);
         announcement.textContent = 'Study recorded. ' + counts.join('. ') + '. The evidence board has updated.';

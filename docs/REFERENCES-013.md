@@ -1,0 +1,39 @@
+# Evidence and reuse decisions for the Academy of Inquiry
+
+This register supplements the [course sources](REFERENCES-012.md). All linked pages are optional internet resources. Local explanations, examples and questions are original. No lecture, article, teaching figure or external script is embedded. Source and license checks apply to the use described here. They do not authorize general redistribution.
+
+## Benchmarks revisited
+
+- [Berkeley Cognitive Science requirements](https://cogsci.berkeley.edu/undergraduate-program/major-program/degree-requirements) list programming, statistical thinking and calculus foundations. The pathway now works through conditional counts in Python and the gradient lesson derives partial derivatives from finite changes. Formal calculus and programming sequences remain open.
+- [MIT 18.02SC partial derivatives](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/) and [MIT 9.40 lecture notes](https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes/) motivate holding other features fixed and testing numerical stability. Neural integrators, principal components and recurrent memory require deeper work.
+- [Stanford CS109](https://web.stanford.edu/class/cs109/) treats conditional probability and Bayes alongside programming. The alarm notebook includes reversed denominators and undefined edge cases. Distribution theory and independent probabilistic modeling remain partial.
+- [Carnegie Mellon psychology](https://coursecatalog.web.cmu.edu/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentofpsychology/) describes experimental design and interpretation in 85-310 and method selection in 85-314. The baseline study asks what a recording can settle. Real supervised data collection and review are outside this release.
+
+These are comparisons with selected public descriptions. Use the [complete baseline task register](COMPETENCIES-012.md) and [current changes](CURRICULUM.md#academy-of-inquiry) together.
+
+## Learning resources
+
+| Resource and access | Entry skills and instructional use | Limits and rights |
+| --- | --- | --- |
+| [McDermott & Roediger, Memory (Encoding, Storage, Retrieval)](https://nobaproject.com/modules/memory-encoding-storage-retrieval) · Noba, text | After rates in investigation 1, use the retrieval section to design cue reinstatement. Explain why better retrieval leaves the storage mechanism uncertain. | CC BY-NC-SA 4.0 linked on page. Link only. No figure reuse. |
+| [Buzsáki, Anastassiou & Koch, The origin of extracellular fields and currents](https://pmc.ncbi.nlm.nih.gov/articles/PMC4907333/) · Nature Reviews Neuroscience (2012), text and figures | After the EEG comparison in investigation 4, examine Figure 1 and separate electrode location, current sources and the measured field. | Advanced synthesis. PMC access does not grant blanket reuse. Local prose covers mixing and geometry. |
+| [Gilbert Strang, The geometry of linear equations](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/) · MIT OCW 18.06 lecture 1 | After weighted pairs in investigation 5, compare rows and columns for inconsistent equations. The English transcript and download are listed on OCW. | OCW links CC BY-NC-SA 4.0 with exceptions. The [YouTube player](https://www.youtube.com/watch?v=J7DzL2_Na80) was identified from the official page. Direct YouTube access returned 403 here. Playback, caption timing and regional access remain unverified. Link to MIT. |
+| [Grant Sanderson, Linear transformations and matrices](https://www.3blue1brown.com/lessons/linear-transformations/) · 3Blue1Brown, text and visual exercises | After ordered pairs, predict a shear of (2,3) and check whether the origin moves. Use linear combination of the two columns to justify the result. | Link only, copyright retained. Text accessible in the inspected page. Interaction and video playback not independently audited. |
+
+The remaining chapters refer to existing reading guides by stable keys in [inquiry.js](../game/study/inquiry.js). Key distinctions include the [habituation review](https://pmc.ncbi.nlm.nih.gov/articles/PMC2758574/) and a [specific artificial language study](https://doi.org/10.1126/science.274.5294.1926). The synthetic looking times, encounter probabilities and training effects in this route are constructed teaching examples. Existing abstract-only and restricted-access qualifications still apply.
+
+## Empirical excerpt and transformation
+
+Gerwin Schalk (2009). [EEG Motor Movement/Imagery Dataset, version 1.0.0](https://physionet.org/content/eegmmidb/1.0.0/). PhysioNet. [DOI 10.13026/C28G6P](https://doi.org/10.13026/C28G6P). [Open Data Commons Attribution License 1.0](https://physionet.org/content/eegmmidb/view-license/1.0.0/). The database and extracted observations retain their own terms. Retain this attribution with redistributed copies and exports. See also Schalk et al. (2004), [BCI2000](https://pubmed.ncbi.nlm.nih.gov/15188875/). For platform attribution see the citation instructions on PhysioNet.
+
+The [extractor](../agents/extract-eeg.py) reads S001R01 and S001R02 from that version into memory, checks EDF channel label, unit, duration and rate, rescales using digital and physical header ranges and selects Oz seconds 5 through 44 inclusive. It outputs [two numeric arrays](../game/study/eeg-data.js), URLs and full source SHA-256 hashes. [MNE EEGBCI run definitions](https://mne.tools/stable/generated/mne.datasets.eegbci.load_data.html) corroborate eyes open followed by eyes closed. The fixed excerpt avoids a full recording download at study time. It is a convenience sample without artifact rejection or a randomized condition order.
+
+One-second windows use a direct discrete Fourier calculation in the browser. The mean is removed, the bin sums are squared, multiplied by 2/160² and summed over positive whole bins away from DC and Nyquist. The [NumPy rfft documentation](https://numpy.org/doc/stable/reference/generated/numpy.fft.rfft.html) describes the independent implementation. Equal time indices are descriptive alignments of different runs. Neither a population estimate nor a learning outcome is justified.
+
+## Repositories and feasibility
+
+- [MNE-Python](https://github.com/mne-tools/mne-python), [BSD 3-clause license](https://github.com/mne-tools/mne-python/blob/main/LICENSE.txt), [Welch API](https://mne.tools/stable/generated/mne.time_frequency.psd_array_welch.html). Consulted current run metadata, license and spectral documentation. A full toolkit brings substantial scientific dependencies and browser packaging requirements. Its Welch defaults include a different window. Keep the small direct calculation and independent NumPy comparison. No MNE code bundled.
+- [WebLLM](https://github.com/mlc-ai/web-llm), [Apache 2.0 code license](https://github.com/mlc-ai/web-llm/blob/main/LICENSE). Reviewed WebGPU and model cache requirements. Device compatibility, weight licenses, download size, context privacy and grounded feedback quality would need separate review. No model or remote tutor integration. Any later experiment needs opt-in, a local fallback, verified citations and tests for solution leakage, unsupported claims and sensitive notes.
+- [NumPy](https://github.com/numpy/numpy) and [Pyodide](https://github.com/pyodide/pyodide) already ship under the [existing notices](REFERENCES-011.md). Reuse the vendored runtime for the analyses. No new execution permissions, hosted service or additional wheel was required. See [prior software comparisons](REFERENCES-012.md) for other candidates.
+
+The repository checks above concern interfaces, license texts and fit. They are not security audits or ongoing maintenance guarantees. The two generated WebP engravings are decorative assets made for the Academy. They have no scientific evidentiary role.

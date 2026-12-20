@@ -1,0 +1,11 @@
+{
+  "title":"Who pays for a clean river?",
+  "source":"Constructed policy exercise. Prices in dollars per unit and quantity in units per week. All data invented. For further practice use Jonathan Gruber’s MIT 14.01 problem sets.",
+  "url":"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/pages/syllabus/",
+  "task":"Local firms can discharge waste during production. Every unit causes five dollars of damage downstream. Predict whether a tax of seven dollars per unit makes total surplus larger than under no tax. Explain who cares about the transfer.",
+  "columns":["Units","Demand price","Supply price"],
+  "rows":[[0,32,2],[2,30,6],[4,28,10],[6,26,14],[8,24,18],[10,22,22],[12,20,26]],
+  "investigate":"Assume linear schedules between the tabulated points, continuous output, full competition and costless enforcement. Derive the quantity with taxes of zero, five and seven. Integrate net marginal benefit including damage. Compute incidence and defend or reject a rebate to residents.",
+  "answer":"The gap is 30 − 3Q. Set it equal to tax. Output is 10, 25/3 and 23/3. Net surplus equals 25Q − 1.5Q², giving 100, 625/6 and 621/6. Seven improves on no tax while missing the optimum. Buyers pay one third of the tax through higher prices, producers absorb two thirds. Rebate design requires an explicit distributive argument.",
+  "extension":"Replace constant harm with marginal damage Q. Recompute the optimum. Show why using average rather than marginal damage misprices the last unit and propose a measurement that distinguishes the models."
+}

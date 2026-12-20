@@ -1,0 +1,31 @@
+(() => {
+  function exercise(id,name,goal,args,solution,tests) {
+    StudyExercises[id]=[name,goal,'function solve('+args+') {\n  // Trace a small case first.\n  return null;\n}','function solve('+args+') {\n  '+solution.split('\n').join('\n  ')+'\n}',tests];
+  }
+  exercise('consensus','Simultaneous consensus','Return the updated vector. Everyone moves fraction a toward the original mean. Never mutate the incoming values. Try reversing the array to detect sequential updates.','values, a',
+    'const sum = values.reduce((s,x) => s+x, 0);\nconst mean = sum / values.length;\nreturn values.map(x => x + a*(mean-x));',[[[[10,12,20],.5],[12,13,17]],[[[2,4],1],[3,3]]]);
+  exercise('leak','Solve a passive circuit','For [conductance, reversal] pairs with positive total conductance return the steady voltage. Verify the result lies between the extreme reversals.','channels',
+    'let current=0, total=0;\nfor (const [g,e] of channels) {\n  current += g*e;\n  total += g;\n}\nreturn current/total;',[[[[[9,-90],[1,60]]],-75],[[[[10,-70],[5,0],[5,-70]]],-52.5]]);
+  exercise('spikes','Write a spike simulator','Start at zero. At each millisecond multiply the stored voltage by exp(−1/tau), add the corresponding input, store the pre-reset value and reset to zero if it reaches one. Return [trace, spikeIndices] with indices from zero. Compare two pulse intervals and a sustained drive. Explain why a reset differs from refractoriness.','inputs, tau',
+    'let v=0;\nconst trace=[], spikes=[];\nfor (const [i,input] of inputs.entries()) {\n  v=v*Math.exp(-1/tau)+input;\n  trace.push(v);\n  if(v>=1) {spikes.push(i);v=0;}\n}\nreturn [trace,spikes];',[[[[1,1,0],5],[[1,1,0],[0,1]]],[[[.6,.6,0],10],[[.6,1.14290245,0],[1]]],[[[.5,0],1],[[.5,.18393972],[]]]]);
+  exercise('quanta','Estimate release failures','Given independent but unequal release probabilities return [expected count, chance of zero]. Explain which part of the result needs independence.','probs',
+    'return [probs.reduce((s,p)=>s+p,0),\n  probs.reduce((z,p)=>z*(1-p),1)];',[[[[.5,.5]],[1,.25]],[[[0,.25,1]],[1.25,0]]]);
+  exercise('boundaries','Trace category probabilities','Return one logistic probability for each cue. Check symmetry about the boundary.','cues, boundary, scale',
+    'return cues.map(t => 1/(1+Math.exp((boundary-t)/scale)));',[[[[10,20,30],20,10],[.26894142,.5,.73105858]],[[[5],5,1],[.5]]]);
+  exercise('parses','Rank alternative parses','Rows contain [prior, cue likelihood]. Normalize the products across any number of candidate trees. Assume positive sum. Explain what happens when two trees predict the same cue.','rows',
+    'const weights=rows.map(([p,l])=>p*l);\nconst total=weights.reduce((a,b)=>a+b,0);\nreturn weights.map(x=>x/total);',[[[[[.25,.75],[.75,.25]]],[.5,.5]],[[[[.2,1],[.3,0],[.5,.4]]],[.5,0,.5]]]);
+  exercise('counter','Automate a validity test','Each row is [first premise, second premise, conclusion], coded 0 or 1. Return zero-based indices of countermodels. Run all rows from each lab argument and construct a new argument to falsify.','rows',
+    'return rows.flatMap(([p,q,c],i)=>p&&q&&!c?[i]:[]);',[[[[[1,0,0],[1,1,0],[1,1,1]]],[1]],[[[[0,0,0],[1,1,1]]],[]]]);
+  exercise('agreement','Audit a coding table','Rows are [frequency, label A, label B]. Return the fraction of episodes with agreement, including jointly excluded cases. Weight each row by frequency.','rows',
+    'let both=0,total=0;\nfor (const [n,a,b] of rows) {\n  total+=n;\n  if(a===b) both+=n;\n}\nreturn both/total;',[[[[[4,1,0],[3,0,1],[2,1,1],[1,0,0]]],.3],[[[[9,0,0],[1,0,1]]],.9]]);
+  exercise('diffusion','Iterate cultural transmission','Implement a deterministic population map. With probability m copy the majority of three independent draws, otherwise copy one. Reverse the copied variant with chance e. Return the trajectory including the initial share. Locate fixed points and compare to a finite simulated population.','p, m, e, steps',
+    'const path=[p];\nfor (let i=0;i<steps;i++) {\n  const q=(1-m)*p+m*(3*p*p-2*p**3);\n  p=e+(1-2*e)*q;\n  path.push(p);\n}\nreturn path;',[[[.6,1,0,1],[.6,.648]],[[1,0,.1,2],[1,.9,.82]],[[.4,1,.5,2],[.4,.5,.5]]]);
+  exercise('scan','Predict serial latency','For N items, target probability q, fixed time b and inspection cost t, return expected uncensored latency.','N, q, b, t',
+    'return b+t*(q*(N+1)/2+(1-q)*N);',[[[6,1,300,40],440],[[6,0,300,40],540],[[6,.5,300,40],490]]);
+  exercise('brier','Score probability forecasts','Given [forecast, actual] pairs with binary outcomes return mean squared loss. Compare a constant forecast with forecasts stratified by group.','rows',
+    'return rows.reduce((s,[p,y])=>s+(p-y)**2,0)/rows.length;',[[[[[.9,0],[.9,1]]],.41],[[[[1,1],[0,0]]],0]]);
+  exercise('train','Train and evaluate a learner','Start at zero. Predict each example before observing it, record squared error and update toward its target. After training freeze the weight. Return [final weight, mean training error before updates, mean test error] for two nonempty sequences. Compare reversed order and two learning rates without changing your test list. Defend a split in the notebook.','train, test, rate',
+    'let w=0, loss=0;\nfor(const y of train) {\n  loss+=(y-w)**2;\n  w+=rate*(y-w);\n}\nconst evaluation=test.reduce((s,y)=>s+(y-w)**2,0);\nreturn [w,loss/train.length,evaluation/test.length];',[[[[1,1,0],[1,0],.5],[.375,.6041666667,.265625]],[[[0,1],[1,1],1],[1,.5,0]],[[[1],[0],0],[0,1,0]]]);
+  exercise('bandit','Replay a learning policy','Each row is [explore flag, exploratory arm, potential reward A, potential reward B]. If exploring, take the given arm (0 or 1). Otherwise choose the higher estimate, breaking ties toward A. Use the sample mean for each chosen arm, starting at zero. Return [choices, final estimates, total reward]. Compare with a constant step size and explain why a log without potential rewards would limit the comparison.','rows',
+    'const q=[0,0], n=[0,0], choices=[];\nlet total=0;\nfor(const [explore,pick,a,b] of rows) {\n  const k=explore?pick:Number(q[1]>q[0]);\n  const r=k?b:a;\n  choices.push(k);\n  total+=r;\n  n[k]++;\n  q[k]+=(r-q[k])/n[k];\n}\nreturn [choices,q,total];',[[[[[0,1,0,1],[1,1,0,1],[0,0,1,0]]],[[0,1,1],[0,.5],1]],[[[[0,1,1,1],[0,1,0,1]]],[[0,0],[.5,0],1]]]);
+})();

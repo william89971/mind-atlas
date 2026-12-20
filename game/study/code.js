@@ -1,0 +1,26 @@
+// Public test cases are feedback, not secure grading. Each snippet defines solve.
+globalThis.StudyExercises={
+  rate:['Count detections','Rows contain [truth, score]. Return [hits, false alarms] using score ≥ k. In JavaScript let declares a variable, ++ adds one and === checks equality.',
+    'function solve(rows, k) {\n  let hits = 0, falseAlarms = 0;\n  for (const [truth, score] of rows) {\n    // Count a yes in the appropriate group.\n  }\n  return [hits, falseAlarms];\n}',
+    'function solve(rows,k) {\n  let h=0, f=0;\n  for (const [truth,x] of rows) {\n    if (x >= k) { if (truth === 1) h++; else f++; }\n  }\n  return [h,f];\n}',
+    [[[[[1,1],[1,2],[0,2]],1],[2,1]],[[[[1,-1],[0,1],[0,.3]],.5],[0,1]]]],
+  bayes:['Bayesian update','Return P(signal | yes). Compute the joint probability of signal and yes, then divide by the probability of yes. Inputs are fractions. Use * to multiply.',
+    'function solve(prior, H, F) {\n  const hits = prior * H;\n  return hits; // normalize\n}',
+    'function solve(prior,H,F) {\n  const a=prior*H;\n  return a/(a+(1-prior)*F);\n}',[[[.1,.9,.1],.5],[[.2,.6,.1],.6],[[.5,.9,.3],.75]]],
+  network:['Train a neuron','One sigmoid neuron with a vector input. Compute the dot product plus bias, then σ(s) = 1/(1+exp(−s)). Return [new weights, new bias] after one cross-entropy step. map transforms each item. reduce sums products.',
+    'function solve(x,w,b,y,eta) {\n  const s = w.reduce((sum,v,i)=>sum+v*x[i], b);\n  const p = 1/(1+Math.exp(-s));\n  // update w and b\n  return [w,b];\n}',
+    'function solve(x,w,b,y,eta) {\n  const s = w.reduce((sum,v,i)=>sum+v*x[i],b);\n  const e = eta*(y-1/(1+Math.exp(-s)));\n  return [w.map((v,i)=>v+e*x[i]), b+e];\n}',
+    [[[[2,-1],[0,0],0,1,.1],[[.1,-.05],.05]],[[[1,2],[1,0],-1,0,.2],[[.9,-.2],-1.1]],[[[1],[1],0,1,.1],[[1.026894142],.026894142]]]],
+  layers:['Two-layer network','Implement a two-layer network for exclusive OR. Each hidden unit outputs 1 when its score is at least zero. Use an OR unit (x+y−0.5) and a NAND unit (1.5−x−y). Combine them with AND. This is a constructed solution, not a trained network.',
+    'function solve(x,y) {\n  const step=s=>Number(s>=0);\n  // construct hidden units and return an output\n}',
+    'function solve(x,y) {\n  const step=s=>Number(s>=0);\n  const a=step(x+y-.5), b=step(1.5-x-y);\n  return step(a+b-1.5);\n}',
+    [[[0,0],0],[[0,1],1],[[1,0],1],[[1,1],0]]],
+  reward:['Learn from rewards','Implement a two-armed bandit learner on a fixed history of [action, reward]. For the chosen action only, add α × (reward − current estimate). Start at zero and return both estimates. Compare learning rates. This evaluates updates, not exploration.',
+    'function solve(history, alpha) {\n  const q=[0,0];\n  for (const [action, reward] of history) {\n    // update q[action]\n  }\n  return q;\n}',
+    'function solve(history,alpha) {\n  const q=[0,0];\n  for (const [a,r] of history) q[a]+=alpha*(r-q[a]);\n  return q;\n}',
+    [[[[[0,1],[1,2],[0,0]],.5],[.25,1]],[[[[1,-1],[1,1]],1],[0,1]]]],
+  accumulate:['Evidence accumulator','A minimal process model has a memory register and two stopping rules. Add each observation to memory. Stop at ±bound and return [decision, steps], using +1, −1 or 0 for undecided. This deterministic example omits timing noise and nondecision time.',
+    'function solve(stream, bound) {\n  let memory=0;\n  for (let i=0;i<stream.length;i++) {\n    // integrate, then check both bounds\n  }\n  return [0,stream.length];\n}',
+    'function solve(stream,bound) {\n  let memory=0;\n  for (let i=0;i<stream.length;i++) {\n    memory+=stream[i];\n    if(Math.abs(memory)>=bound) return [Math.sign(memory),i+1];\n  }\n  return [0,stream.length];\n}',
+    [[[[1,-1,2,2],2],[1,3]],[[[-1,-2,4],3],[-1,2]],[[[1,-1],2],[0,2]]]]
+};
