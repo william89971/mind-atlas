@@ -1,0 +1,3 @@
+9e20937722c28b36603136bf4263bb34e571eb917ec112fee0e6c5324b356c47  Mind-Atlas-university.zip
+cfca60c071365df9b6135aab53b31ccf5d7581af79f8b1393320c2ed21574c54  Mind-Atlas-university.bundle
+b314c35f7d67cd1505095a144106bdb94c51ec45998293f311ba7f30f49032ba  Mind-Atlas-verification.zip
